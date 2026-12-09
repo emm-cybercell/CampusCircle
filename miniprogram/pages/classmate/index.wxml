@@ -1,0 +1,102 @@
+<view class="cc-page cc-classmate-page cc-safe-bottom">
+  <!-- Loading Skeleton -->
+  <view wx:if="{{loading}}" class="cc-classmate-loading">
+    <view class="cc-card cc-classmate-hero-skel"></view>
+    <view class="cc-masonry-grid">
+      <view class="cc-masonry-col">
+        <cc-skeleton ratio="3:4" count="{{1}}" />
+      </view>
+      <view class="cc-masonry-col">
+        <cc-skeleton ratio="1:1" count="{{1}}" />
+      </view>
+    </view>
+  </view>
+
+  <!-- Error State -->
+  <view wx:elif="{{errorMsg}}" class="cc-card cc-empty-state">
+    <view class="cc-empty-icon">
+      <text>!</text>
+    </view>
+    <text class="cc-empty-title">无法加载同学主页</text>
+    <text class="cc-empty-desc">{{errorMsg}}</text>
+    <button class="cc-btn cc-btn-primary cc-back-btn" hover-class="cc-press-active" hover-stay-time="120" bindtap="onGoBack">返回</button>
+  </view>
+
+  <!-- Classmate Profile + Approved Posts -->
+  <view wx:else>
+    <view class="cc-card cc-classmate-hero" wx:if="{{classmate}}">
+      <view class="cc-classmate-top">
+        <image class="cc-classmate-avatar" src="{{classmate.avatarUrl}}" mode="aspectFill" />
+        <view class="cc-classmate-info">
+          <text class="cc-h2 cc-classmate-name">{{classmate.nickname}}</text>
+          <view class="cc-classmate-meta-row">
+            <text class="cc-classmate-badge">学号 {{classmate.studentNo || '保密'}}</text>
+            <text class="cc-classmate-badge">{{classmate.className || '软工2401'}} · 同班圈层</text>
+          </view>
+          <text class="cc-muted cc-classmate-bio">{{classmate.bio || '该同学暂未填写个人简介'}}</text>
+        </view>
+      </view>
+
+      <view class="cc-classmate-stats">
+        <view class="cc-stat-cell">
+          <text class="cc-stat-num">{{stats.postCount}}</text>
+          <text class="cc-stat-label">已发布动态</text>
+        </view>
+        <view class="cc-stat-divider"></view>
+        <view class="cc-stat-cell">
+          <text class="cc-stat-num cc-stat-num--gold">{{stats.avgRatingText}}</text>
+          <text class="cc-stat-label">获评均分</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="cc-section-head">
+      <text class="cc-section-head-title">TA 的公开动态 ({{posts.length}})</text>
+      <text class="cc-muted">仅展示审核通过且未删除内容</text>
+    </view>
+
+    <!-- Zero-post Empty State -->
+    <view wx:if="{{posts.length === 0}}" class="cc-card cc-empty-state">
+      <view class="cc-empty-icon">
+        <text>✦</text>
+      </view>
+      <text class="cc-empty-title">暂无公开动态</text>
+      <text class="cc-empty-desc">该同学暂未在班级圈发布公开动态</text>
+    </view>
+
+    <!-- 2-Column Masonry Approved Posts -->
+    <view wx:else class="cc-masonry-grid">
+      <view class="cc-masonry-col">
+        <cc-feed-card
+          wx:for="{{leftList}}"
+          wx:key="id"
+          post="{{item}}"
+          bind:cardTap="onCardTap"
+          bind:rateTap="onOpenRateSheet"
+          bind:likeTap="onToggleLike"
+        />
+      </view>
+      <view class="cc-masonry-col">
+        <cc-feed-card
+          wx:for="{{rightList}}"
+          wx:key="id"
+          post="{{item}}"
+          bind:cardTap="onCardTap"
+          bind:rateTap="onOpenRateSheet"
+          bind:likeTap="onToggleLike"
+        />
+      </view>
+    </view>
+  </view>
+
+  <cc-rate-sheet
+    visible="{{rateSheet.visible}}"
+    postId="{{rateSheet.postId}}"
+    postExcerpt="{{rateSheet.postExcerpt}}"
+    avgRating="{{rateSheet.avgRating}}"
+    ratingCount="{{rateSheet.ratingCount}}"
+    myScore="{{rateSheet.myScore}}"
+    bind:confirm="onConfirmRate"
+    bind:close="onCloseRateSheet"
+  />
+</view>

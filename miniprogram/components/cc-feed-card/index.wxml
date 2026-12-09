@@ -1,0 +1,63 @@
+<view class="cc-feed-card cc-pressable" hover-class="cc-press-active" hover-stay-time="120" bindtap="onCardTap">
+  <!-- Layer 1: Cover Media OR Editorial Text Card -->
+  <view wx:if="{{normalizedType === 'text'}}" class="cc-editorial-cover cc-editorial-tone-{{editorialThemeIndex}}">
+    <text class="cc-editorial-tag">{{firstTag || '#校园随笔'}}</text>
+    <text class="cc-editorial-quote">{{excerptText}}</text>
+  </view>
+
+  <view wx:else class="cc-card-cover {{ratioClass}}">
+    <view class="cc-card-skel {{imageLoaded ? 'is-loaded' : ''}}" wx:if="{{displayCover}}">
+      <cc-skeleton ratio="{{post.aspectRatio || '3:4'}}" count="{{1}}" compact="{{true}}" />
+    </view>
+    <image
+      wx:if="{{displayCover}}"
+      class="cc-card-img"
+      src="{{displayCover}}"
+      mode="aspectFill"
+      lazy-load="true"
+      bindload="onImageLoad"
+      binderror="onImageError"
+    />
+    <view wx:if="{{!displayCover}}" class="cc-card-placeholder">
+      <text class="cc-card-placeholder-txt">{{normalizedType === 'video' ? '视频处理中' : '校园动态'}}</text>
+    </view>
+
+    <!-- Max 1-2 subtle cover pills -->
+    <view wx:if="{{mediaBadgeText}}" class="cc-cover-pill-tr">
+      <text class="cc-cover-pill-tr-txt">{{mediaBadgeText}}</text>
+    </view>
+
+    <view wx:if="{{transcodeLabel}}" class="cc-cover-pill-bl cc-cover-pill-bl--{{transcodeTone}}">
+      <text class="cc-cover-pill-bl-txt">{{transcodeLabel}}</text>
+    </view>
+  </view>
+
+  <!-- Layer 2: Scannable Title/Excerpt & Quiet Single Tag (Omitted on Editorial Text Card) -->
+  <view wx:if="{{normalizedType !== 'text'}}" class="cc-card-body">
+    <view class="cc-card-title cc-text-clamp-2">
+      <text wx:if="{{post.aiSummary}}" class="cc-a4-badge">AI 摘要</text>
+      <text class="cc-card-title-txt">{{post.content}}</text>
+    </view>
+    <text wx:if="{{firstTag}}" class="cc-card-tag">{{firstTag}}</text>
+  </view>
+
+  <!-- Layer 3: Quiet Single-Row Footer -->
+  <view class="cc-card-footer">
+    <view class="cc-card-author cc-pressable" hover-class="cc-press-active" hover-stay-time="120" catchtap="onAuthorTap">
+      <image class="cc-card-avatar" src="{{authorAvatar}}" mode="aspectFill" />
+      <text class="cc-card-author-name">{{authorName}}</text>
+    </view>
+
+    <view class="cc-card-actions">
+      <view wx:if="{{showRateTrigger}}" class="cc-card-rate-btn cc-pressable" hover-class="cc-press-active" hover-stay-time="120" catchtap="onRateTap">
+        <text class="cc-card-star {{hasRating ? 'is-rated' : ''}}">★ {{ratingLabel}}</text>
+      </view>
+      <view class="cc-card-like-btn cc-pressable" hover-class="cc-press-active" hover-stay-time="120" catchtap="onLikeTap">
+        <view class="cc-heart-wrap">
+          <text class="cc-heart-icon {{post.isLiked ? 'is-liked' : ''}} {{isLikePopping ? 'is-popping' : ''}}">{{post.isLiked ? '♥' : '♡'}}</text>
+        </view>
+        <text class="cc-like-num">{{post.likeCount || 0}}</text>
+      </view>
+    </view>
+  </view>
+</view>

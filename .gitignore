@@ -1,0 +1,22 @@
+# OS generated files
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# IDE and editor temporary files
+.vscode/
+.idea/
+*.swp
+*.swo
+.project
+.classpath
+.settings/
+
+# Build outputs and temporary artifacts (keep campus-admin.war, *.zip, *.pptx, docs/, tests/)
+**/target/
+node_modules/
+npm-debug.log*
+.mimosa/
+*.log
+tmp/
+.temp/

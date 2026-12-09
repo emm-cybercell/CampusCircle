@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>校园圈 CampusCircle · 图文瀑布流</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 1. Mobile Filter Sheet Dialog (placed before .app-shell in DOM so mobile filterByTag/resetFilters target sheet controls first) -->
+  <div id="mobileFilterDialog" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="筛选与检索" hidden>
+    <div class="modal-panel modal-sheet">
+      <div class="drawer-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 class="modal-title">筛选与检索</h2>
+        <button type="button" class="dialog-close-btn" data-close-dialog="mobileFilterDialog" aria-label="关闭">关闭</button>
+      </div>
+      <div id="mobileFilterMount" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="appShell" class="app-shell">
+    <!-- Normal-flow Top Header (Non-fixed/Non-sticky for scroll-safe zero overlap in E2E) -->
+    <header class="top-header" role="banner">
+      <div class="header-inner">
+        <div class="brand-group">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="34" height="34">
+              <defs>
+                <linearGradient id="ccLogoGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#E11D48"/>
+                  <stop offset="100%" stop-color="#4F46E5"/>
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="32" height="32" rx="10" fill="url(#ccLogoGrad)"/>
+              <circle cx="13" cy="14" r="3.5" fill="#FFFFFF"/>
+              <path d="M8 26c1.5-4 5-6 10-6s8.5 2 10 6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="25" cy="12" r="2.5" fill="#FDE68A"/>
+            </svg>
+          </span>
+          <div class="brand-titles">
+            <h1 class="brand-name">校园圈 · 发现</h1>
+            <span class="class-badge">软工2401 · 封闭班级圈</span>
+          </div>
+        </div>
+
+        <form id="semanticSearchForm" class="search-pill" role="search">
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M20 20l-3.5-3.5"/>
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="semanticSearchInput"
+            role="searchbox"
+            class="search-input"
+            aria-label="A4 自然语言语义检索"
+            placeholder="AI 语义检索：试试「期末图书馆复习」或「班级聚餐」..."
+          >
+          <button type="submit" id="semanticSearchBtn" class="btn btn-search ripple-host">检索</button>
+        </form>
+
+        <nav class="header-nav" aria-label="主导航">
+          <div id="mainNavGroup" class="liquid-nav-group">
+            <span class="liquid-pill" aria-hidden="true"></span>
+            <button type="button" id="navFeedBtn" class="nav-tab is-active" aria-pressed="true">信息流</button>
+            <button type="button" id="navMyContentBtn" class="nav-tab" aria-pressed="false">我的内容</button>
+          </div>
+
+          <button type="button" id="openComposerBtn" class="btn btn-primary ripple-host">+ 发布动态</button>
+          <button type="button" id="switchAccountBtn" class="btn btn-ghost">切换账号</button>
+
+          <!-- Hover + Focus-within Accessible Quick Tools Menu -->
+          <div id="quickGuideMenuWrap" class="hover-menu-wrap desktop-only-wrap">
+            <button type="button" id="quickGuideTrigger" class="btn btn-ghost hover-menu-trigger" aria-haspopup="true" aria-expanded="false">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.9 4.5L18.5 9l-4.6 1.5L12 15l-1.9-4.5L5.5 9l4.6-1.5L12 3z"/>
+                <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>
+              </svg>
+              <span>导览</span>
+            </button>
+            <div id="quickGuidePopover" class="hover-menu-panel" role="dialog" aria-label="快捷导览菜单">
+              <button type="button" class="hover-menu-item" role="menuitem" data-quick-action="search-sample">
+                <span class="hm-title">A4 语义检索示例</span>
+                <span class="hm-sub">一键检索「期末图书馆复习」</span>
+              </button>
+              <button type="button" class="hover-menu-item" role="menuitem" data-quick-action="open-story">
+                <span class="hm-title">三幕协作流程</span>
+                <span class="hm-sub">发帖 · A1–A4 预审 · 1–5 星互评</span>
+              </button>
+              <button type="button" class="hover-menu-item" role="menuitem" data-quick-action="open-classmate">
+                <span class="hm-title">同班圈层档案</span>
+                <span class="hm-sub">查看林知夏获评均分与 3D 档案卡</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" id="userCenterBtn" class="user-chip-btn" aria-label="个人中心">
+            <img id="headerAvatarImg" class="avatar-xs" alt="当前用户头像" src="">
+            <span id="headerUserLabel" class="user-chip-text">林知夏 · 20240801</span>
+          </button>
+          <button type="button" id="headerLoginBtn" class="btn btn-primary ripple-host" hidden>立即登录</button>
+
+          <!-- Mobile Hamburger-to-X Button (secondary drawer only; primary E2E triggers remain visible) -->
+          <button type="button" id="mobileMenuBtn" class="hamburger-btn mobile-only-btn" aria-label="菜单" aria-expanded="false" aria-controls="mobileUtilityDrawer">
+            <span class="ham-line" aria-hidden="true"></span>
+            <span class="ham-line" aria-hidden="true"></span>
+            <span class="ham-line" aria-hidden="true"></span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Mobile Secondary Utility Drawer -->
+      <div id="mobileUtilityDrawer" class="mobile-utility-drawer" hidden>
+        <div class="mobile-drawer-inner">
+          <div class="mobile-drawer-title">校园圈快捷导览</div>
+          <div class="mobile-drawer-actions">
+            <button type="button" class="btn btn-outline-sm" data-quick-action="search-sample">体验 A4 语义检索</button>
+            <button type="button" class="btn btn-outline-sm" data-quick-action="open-story">查看三幕协作流程</button>
+            <button type="button" class="btn btn-outline-sm" data-quick-action="open-classmate">同班 3D 档案卡</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Utility & Filter Shell (Normal Flow) -->
+    <section id="filterShell" class="filter-shell" aria-label="工具与筛选栏">
+      <!-- Desktop Filter Mount (holds the single #filterControlsPanel on >=768px; placed before utility-bar so resetFilters matches 重置筛选 before 重置演示数据) -->
+      <div id="desktopFilterMount" class="desktop-filter-mount">
+        <div id="filterControlsPanel" class="filter-controls-panel">
+          <div class="filter-row">
+            <span class="filter-label">话题标签</span>
+            <div id="tagFilterList" class="tag-filter-list"></div>
+          </div>
+          <div class="filter-row filter-row-dates">
+            <span class="filter-label">发布时间</span>
+            <div id="datePresetList" class="date-preset-list">
+              <button type="button" class="chip-btn is-active" data-date-preset="all" aria-pressed="true">全部</button>
+              <button type="button" class="chip-btn" data-date-preset="today" aria-pressed="false">今天</button>
+              <button type="button" class="chip-btn" data-date-preset="week" aria-pressed="false">近 7 天</button>
+              <button type="button" class="chip-btn" data-date-preset="month" aria-pressed="false">本月</button>
+            </div>
+            <div class="date-range-inputs">
+              <label class="date-field">
+                <span>开始日期</span>
+                <input type="date" id="filterStartDate" aria-label="开始日期">
+              </label>
+              <label class="date-field">
+                <span>结束日期</span>
+                <input type="date" id="filterEndDate" aria-label="结束日期">
+              </label>
+              <button type="button" id="resetFiltersBtn" class="btn btn-outline-sm">重置筛选</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="utility-bar">
+        <div class="utility-left">
+          <label class="toggle-chip elastic-toggle-chip" for="globalAiTimeoutToggle">
+            <input type="checkbox" id="globalAiTimeoutToggle" class="elastic-checkbox">
+            <span>模拟 AI 超时降级</span>
+          </label>
+          <button type="button" id="resetDemoBtn" class="btn btn-outline-sm">重置演示数据</button>
+          <button type="button" id="openFilterSheetBtn" class="btn btn-outline-sm mobile-only-btn">筛选与检索</button>
+        </div>
+
+        <!-- Horizontal Scroll Classmate Ribbon with Snap & Arrow Controls -->
+        <div class="classmate-ribbon-shell">
+          <div class="classmate-ribbon-head">
+            <span class="classmate-ribbon-label">同学圈</span>
+            <div class="classmate-ribbon-arrows">
+              <button type="button" id="classmatePrevBtn" class="ribbon-arrow-btn" aria-label="向左滚动同学列表">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6"/>
+                </svg>
+              </button>
+              <button type="button" id="classmateNextBtn" class="ribbon-arrow-btn" aria-label="向右滚动同学列表">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18l6-6-6-6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div id="classmateRibbon" class="classmate-ribbon" aria-label="班级同学"></div>
+        </div>
+      </div>
+
+      <div id="activeFilterBanner" class="active-filter-banner" hidden></div>
+    </section>
+
+    <!-- Status / Toast / Auth Guard Banner -->
+    <div class="container">
+      <div id="guestBanner" class="guest-banner" hidden>
+        <span>当前处于未登录浏览模式，登录后可参与点赞、1–5 星评分、评论及发布动态。</span>
+        <button type="button" id="guestLoginBtn" class="btn btn-primary btn-sm ripple-host">立即登录</button>
+      </div>
+      <div id="toastBanner" class="toast-banner" role="status" aria-live="polite" hidden></div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main id="mainContent" class="container main-content">
+      <!-- Feed View -->
+      <section id="feedView" aria-label="校园圈图文瀑布流">
+        <!-- Editorial Campus Hero (Parallax + Marquee + Storytelling + Count-up Pulse) -->
+        <section class="campus-hero cursor-glow-card" aria-label="班级光影精选导览">
+          <div class="hero-parallax-layer hero-layer-back" data-parallax-speed="0.08" aria-hidden="true">
+            <svg viewBox="0 0 600 180" width="600" height="180" preserveAspectRatio="none">
+              <circle cx="520" cy="40" r="84" fill="#FFE4E6" opacity="0.72"/>
+              <circle cx="96" cy="140" r="64" fill="#EEF2FF" opacity="0.8"/>
+              <path d="M0 165 Q 180 110 360 150 T 600 130 L600 180 L0 180 Z" fill="#FFF1F2" opacity="0.9"/>
+            </svg>
+          </div>
+          <div class="hero-parallax-layer hero-layer-mid" data-parallax-speed="0.14" aria-hidden="true">
+            <svg viewBox="0 0 600 180" width="600" height="180" preserveAspectRatio="none">
+              <rect x="440" y="26" width="96" height="96" rx="22" fill="none" stroke="#FDA4AF" stroke-width="1.5" opacity="0.6" transform="rotate(12 488 74)"/>
+              <circle cx="468" cy="112" r="18" fill="#E0E7FF" opacity="0.75"/>
+            </svg>
+          </div>
+
+          <div class="hero-main-row">
+            <div class="hero-copy">
+              <div class="hero-kicker">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+                <span>软工2401 校园光影周刊</span>
+              </div>
+              <h2 class="hero-title">把图书馆灯光、夜跑晚风与食堂热气，留在一面有温度的班级墙</h2>
+            </div>
+
+            <div class="hero-pulse-grid" aria-label="班级动态数据概览">
+              <div class="pulse-stat">
+                <span class="pulse-val tabular-nums" id="pulsePostCount" data-countup="6" data-decimals="0">6</span>
+                <span class="pulse-lbl">公开精选</span>
+              </div>
+              <div class="pulse-stat">
+                <span class="pulse-val tabular-nums" id="pulseLikeCount" data-countup="32" data-decimals="0">32</span>
+                <span class="pulse-lbl">累计点赞</span>
+              </div>
+              <div class="pulse-stat pulse-stat-star">
+                <span class="pulse-val tabular-nums" id="pulseAvgScore" data-countup="4.7" data-decimals="1">4.7</span>
+                <span class="pulse-lbl">互评均分</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Marquee Ticker with WCAG Pause Button -->
+          <div id="campusMarqueeBar" class="marquee-bar">
+            <span class="marquee-badge">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+              <span>班级播报</span>
+            </span>
+            <div class="marquee-viewport">
+              <div id="marqueeTrack" class="marquee-track"></div>
+            </div>
+            <button type="button" id="marqueePauseBtn" class="marquee-pause-btn" aria-label="暂停校园播报" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16"/>
+                <rect x="14" y="4" width="4" height="16"/>
+              </svg>
+              <span>暂停</span>
+            </button>
+          </div>
+
+          <!-- 3-Act Scroll Storytelling Collaboration Strip -->
+          <div id="storytellingStrip" class="story-strip" aria-label="校园圈协作三幕流程">
+            <div class="story-step is-active" data-story-step="1">
+              <span class="story-num">01</span>
+              <div class="story-text">
+                <strong>多元记录</strong>
+                <span>多图画廊、短视频转码与纯文语录海报</span>
+              </div>
+            </div>
+            <div class="story-step" data-story-step="2">
+              <span class="story-num">02</span>
+              <div class="story-text">
+                <strong>AI 辅助与预审</strong>
+                <span>A1 润色 · A2 打标 · A3 双闸门合规 · A4 语义摘要</span>
+              </div>
+            </div>
+            <div class="story-step" data-story-step="3">
+              <span class="story-num">03</span>
+              <div class="story-text">
+                <strong>互评与申诉闭环</strong>
+                <span>点赞与 1–5 星评分严格分离，支持人工复核申诉</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Non-blocking Shimmer Skeleton Strip (flashes briefly on reset/refresh) -->
+        <div id="feedSkeleton" class="feed-skeleton" aria-hidden="true" hidden>
+          <div class="skel-card"><div class="skel-media"></div><div class="skel-line"></div><div class="skel-line short"></div></div>
+          <div class="skel-card"><div class="skel-media tall"></div><div class="skel-line"></div><div class="skel-line short"></div></div>
+          <div class="skel-card"><div class="skel-media"></div><div class="skel-line"></div><div class="skel-line short"></div></div>
+          <div class="skel-card"><div class="skel-media tall"></div><div class="skel-line"></div><div class="skel-line short"></div></div>
+        </div>
+
+        <div id="masonryGrid" class="masonry-grid"></div>
+        <div id="feedEmptyState" class="empty-state" hidden>
+          <div id="emptyIllustration" class="empty-illustration"></div>
+          <h2 class="empty-title">暂无匹配的校园动态</h2>
+          <p class="empty-desc">尝试切换标签、调整日期区间，或清空 A4 语义检索条件恢复全部内容。</p>
+          <button type="button" id="emptyResetBtn" class="btn btn-primary ripple-host">清空筛选</button>
+        </div>
+      </section>
+
+      <!-- My Content View -->
+      <section id="myContentView" aria-label="我的内容管理" hidden>
+        <div class="my-content-header">
+          <div>
+            <h2 class="section-title">我的内容与合规追踪</h2>
+            <p class="section-subtitle">查看个人已发布、人工复核中、未通过申诉及已软删除（审计留痕）动态。</p>
+          </div>
+          <div id="myStatusTabs" class="my-status-tabs liquid-pill-track" role="tablist" aria-label="内容状态筛选">
+            <span class="liquid-pill" aria-hidden="true"></span>
+            <button type="button" role="tab" class="chip-btn is-active" data-my-status="ALL" aria-selected="true">全部</button>
+            <button type="button" role="tab" class="chip-btn" data-my-status="AUTO_PASS" aria-selected="false">已发布</button>
+            <button type="button" role="tab" class="chip-btn" data-my-status="PENDING_REVIEW" aria-selected="false">待人工复核</button>
+            <button type="button" role="tab" class="chip-btn" data-my-status="REJECTED" aria-selected="false">未通过</button>
+            <button type="button" role="tab" class="chip-btn" data-my-status="APPEALING" aria-selected="false">申诉中</button>
+            <button type="button" role="tab" class="chip-btn" data-my-status="DELETED" aria-selected="false">已软删除</button>
+          </div>
+        </div>
+        <div id="myContentGrid" class="my-content-grid"></div>
+        <div id="myEmptyState" class="empty-state" hidden>
+          <h2 class="empty-title">当前分类暂无动态</h2>
+          <p class="empty-desc">点击右上角「+ 发布动态」分享你的校园瞬间，或切换其他状态分类查看。</p>
+          <button type="button" id="myEmptyPublishBtn" class="btn btn-primary ripple-host">+ 发布动态</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="container footer-inner">
+        <span>CampusCircle 校园圈 · Editorial Campus Rose 图文瀑布流</span>
+        <span>软工2401 封闭熟人圈 · 零构建本地/离线兼容版</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 2. Post Detail Split-Pane Lightbox / Mobile Sheet -->
+  <div id="detailDialog" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="动态详情" hidden>
+    <div class="modal-panel lightbox-dialog clip-expand-panel">
+      <div class="drawer-handle mobile-sheet-handle" aria-hidden="true"></div>
+      <div id="detailMediaPane" class="lightbox-media-pane"></div>
+      <div id="detailInfoPane" class="lightbox-info-pane"></div>
+    </div>
+  </div>
+
+  <!-- 3. Publish / Edit Composer Dialog -->
+  <div id="composerDialog" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="发布或编辑动态" hidden>
+    <div class="modal-panel composer-dialog">
+      <div class="drawer-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="composerTitle" class="modal-title">发布校园动态</h2>
+        <button type="button" class="dialog-close-btn" data-close-dialog="composerDialog" aria-label="关闭">关闭</button>
+      </div>
+      <form id="composerForm" class="modal-body composer-body" novalidate>
+        <div id="composerError" class="inline-alert inline-alert-error" hidden></div>
+        <div id="composerNotice" class="inline-alert inline-alert-info" hidden></div>
+
+        <div class="field-group">
+          <label for="composerText" class="field-label">动态正文</label>
+          <textarea id="composerText" class="textarea-control" rows="4" placeholder="分享校园新鲜事、学习心得或活动瞬间..."></textarea>
+        </div>
+
+        <!-- A1 Polish Section -->
+        <div class="ai-box">
+          <div class="ai-box-header">
+            <span class="ai-badge">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.9 4.5L18.5 9l-4.6 1.5L12 15l-1.9-4.5L5.5 9l4.6-1.5L12 3z"/>
+              </svg>
+              <span>A1 文案助手</span>
+            </span>
+            <div class="tone-group liquid-pill-track" role="group" aria-label="润色语气">
+              <span class="liquid-pill" aria-hidden="true"></span>
+              <button type="button" class="chip-btn is-active" data-a1-tone="lively" aria-pressed="true">活泼</button>
+              <button type="button" class="chip-btn" data-a1-tone="simple" aria-pressed="false">简约</button>
+            </div>
+            <button type="button" id="a1PolishBtn" class="btn btn-indigo-sm">AI 扩写/润色</button>
+          </div>
+          <div id="a1ResultBox" class="ai-result-box" hidden>
+            <p id="a1ResultText" class="ai-result-text"></p>
+            <div class="ai-result-actions">
+              <button type="button" id="a1AdoptBtn" class="btn btn-primary btn-sm">采纳替换</button>
+              <button type="button" id="a1DiscardBtn" class="btn btn-outline-sm">放弃</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Media Mode & Always-Accessible File/Preset Controls -->
+        <div id="composerMediaSection" class="media-composer-box">
+          <div class="media-mode-row">
+            <span class="field-label">媒体类型（最多 9 张图片或 1 个短视频）</span>
+            <div class="mode-tabs liquid-pill-track">
+              <span class="liquid-pill" aria-hidden="true"></span>
+              <button type="button" class="chip-btn is-active" data-media-mode="text" aria-pressed="true">纯文本</button>
+              <button type="button" class="chip-btn" data-media-mode="image" aria-pressed="false">图片</button>
+              <button type="button" class="chip-btn" data-media-mode="video" aria-pressed="false">视频</button>
+            </div>
+          </div>
+
+          <div class="media-actions-grid">
+            <div class="media-action-col">
+              <label class="file-btn-label" for="composerImageInput">
+                <span>上传图片（最多 9 张）</span>
+                <input type="file" id="composerImageInput" accept="image/*" multiple>
+              </label>
+              <button type="button" id="presetImageBtn" class="btn btn-outline-sm">预设图片</button>
+            </div>
+            <div class="media-action-col">
+              <label class="file-btn-label" for="composerVideoInput">
+                <span>上传视频</span>
+                <input type="file" id="composerVideoInput" accept="video/*">
+              </label>
+              <button type="button" id="presetVideoBtn" class="btn btn-outline-sm">预设视频</button>
+            </div>
+          </div>
+
+          <div class="composer-toggles-row">
+            <label class="toggle-chip elastic-toggle-chip" for="simulateTranscodeFailToggle">
+              <input type="checkbox" id="simulateTranscodeFailToggle" class="elastic-checkbox">
+              <span>模拟转码失败</span>
+            </label>
+            <label class="toggle-chip elastic-toggle-chip" for="composerAiTimeoutToggle">
+              <input type="checkbox" id="composerAiTimeoutToggle" class="elastic-checkbox">
+              <span>模拟 AI 超时降级</span>
+            </label>
+          </div>
+
+          <div id="composerMediaPreview" class="media-preview-strip" hidden></div>
+        </div>
+
+        <!-- A2 Tags + Manual Tags -->
+        <div class="ai-box">
+          <div class="ai-box-header">
+            <span class="ai-badge">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                <line x1="7" y1="7" x2="7.01" y2="7"/>
+              </svg>
+              <span>A2 标签助手</span>
+            </span>
+            <button type="button" id="a2GenerateBtn" class="btn btn-indigo-sm">AI 生成标签</button>
+            <button type="button" id="a2AdoptAllBtn" class="btn btn-outline-sm" hidden>全部采纳</button>
+          </div>
+          <div id="a2StatusText" class="ai-status-note" hidden></div>
+          <div id="a2CandidateList" class="candidate-tag-list"></div>
+          <div id="a2RewriteRow" class="a2-rewrite-row" hidden>
+            <input type="text" id="a2RewriteInput" class="input-control input-sm" placeholder="改写候选标签" aria-label="改写候选标签">
+            <button type="button" id="a2RewriteApplyBtn" class="btn btn-outline-sm">应用改写</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">话题标签（最多 5 个）</span>
+          <div id="composerRecTags" class="rec-tag-list"></div>
+          <div class="custom-tag-row">
+            <input type="text" id="customTagInput" class="input-control input-sm" placeholder="输入自定义标签" aria-label="输入自定义标签">
+            <button type="button" id="addCustomTagBtn" class="btn btn-outline-sm">添加标签</button>
+          </div>
+          <div id="composerSelectedTags" class="selected-tag-list"></div>
+        </div>
+
+        <!-- A3 Moderation Preview -->
+        <div class="ai-box a3-box">
+          <div class="ai-box-header">
+            <span class="ai-badge">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <span>A3 内容预审</span>
+            </span>
+            <button type="button" id="a3PreviewBtn" class="btn btn-indigo-sm">AI 预审检测</button>
+          </div>
+          <div id="a3PreviewResult" class="a3-preview-result" hidden></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-dialog="composerDialog">取消</button>
+          <button type="submit" id="composerSubmitBtn" class="btn btn-primary ripple-host">确认发布</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Login Dialog (Closed-circle class account only, NO /register) -->
+  <div id="loginDialog" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="班级账号登录" hidden>
+    <div class="modal-panel modal-sm">
+      <div class="drawer-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 class="modal-title">校园圈班级登录</h2>
+        <button type="button" class="dialog-close-btn" data-close-dialog="loginDialog" aria-label="关闭">关闭</button>
+      </div>
+      <form id="loginForm" class="modal-body" novalidate>
+        <p id="loginNotice" class="modal-desc">仅限「软工2401」班级实名账号登录（默认密码 123456）。</p>
+        <div id="loginError" class="inline-alert inline-alert-error" hidden></div>
+        <div class="field-group">
+          <label for="loginAccountInput" class="field-label">学号</label>
+          <input type="text" id="loginAccountInput" class="input-control" placeholder="请输入学号（如 20240801）">
+        </div>
+        <div class="field-group">
+          <label for="loginPasswordInput" class="field-label">密码</label>
+          <input type="password" id="loginPasswordInput" class="input-control" placeholder="请输入登录密码">
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="loginToSwitchBtn" class="btn btn-ghost">切换示范同学</button>
+          <button type="submit" class="btn btn-primary ripple-host">确认登录</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. Demo Account Switcher Dialog -->
+  <div id="accountSwitcherDialog" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="切换示范同学账号" hidden>
+    <div class="modal-panel modal-sm">
+      <div class="drawer-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 class="modal-title">切换示范同学账号</h2>
+        <button type="button" class="dialog-close-btn" data-close-dialog="accountSwitcherDialog" aria-label="关闭">关闭</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">点击任意「软工2401」同学账号一键切换身份体验多角色互动：</p>
+        <div id="demoAccountList" class="demo-account-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. User Center Dialog -->
+  <div id="userCenterDialog" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="个人中心" hidden>
+    <div class="modal-panel modal-sm">
+      <div class="drawer-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 class="modal-title">个人中心</h2>
+        <button type="button" class="dialog-close-btn" data-close-dialog="userCenterDialog" aria-label="关闭">关闭</button>
+      </div>
+      <div class="modal-body user-center-body">
+        <div class="uc-profile-card">
+          <img id="ucAvatarImg" class="avatar-lg" alt="个人头像" src="">
+          <div class="uc-meta">
+            <h3 id="ucName" class="uc-name">林知夏</h3>
+            <p id="ucSub" class="uc-sub">学号 20240801 · 软工2401</p>
+            <p id="ucBio" class="uc-bio"></p>
+          </div>
+        </div>
+        <div class="uc-actions-grid">
+          <button type="button" id="ucEditProfileBtn" class="btn btn-outline">编辑资料</button>
+          <button type="button" id="ucChangePwdBtn" class="btn btn-outline">修改密码</button>
+          <button type="button" id="ucSwitchAccountBtn" class="btn btn-outline">切换账号</button>
+          <button type="button" id="ucLogoutBtn" class="btn btn-danger-soft">退出登录</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Profile Editor Dialog -->
+  <div id="profileDialog" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="编辑个人资料" hidden>
+    <div class="modal-panel modal-md">
+      <div class="drawer-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 class="modal-title">编辑个人资料</h2>
+        <button type="button" class="dialog-close-btn" data-close-dialog="profileDialog" aria-label="关闭">关闭</button>
+      </div>
+      <form id="profileForm" class="modal-body" novalidate>
+        <div id="profileError" class="inline-alert inline-alert-error" hidden></div>
+        <div id="profileSuccess" class="inline-alert inline-alert-success" hidden></div>
+        <div class="profile-avatar-row">
+          <img id="profilePreviewImg" class="avatar-lg" alt="当前头像预览" src="">
+          <div class="profile-avatar-controls">
+            <span class="class-badge">所属班级：软工2401（只读）</span>
+            <label class="file-btn-label" for="profileAvatarInput">
+              <span>上传本地头像</span>
+              <input type="file" id="profileAvatarInput" accept="image/*">
+            </label>
+          </div>
+        </div>
+        <div class="field-group">
+          <span class="field-label">预设校园头像（6 选 1）</span>
+          <div id="presetAvatarGrid" class="preset-avatar-grid"></div>
+        </div>
+        <div class="field-group">
+          <label for="profileNicknameInput" class="field-label">昵称</label>
+          <input type="text" id="profileNicknameInput" class="input-control" placeholder="请输入昵称">
+        </div>
+        <div class="field-group">
+          <label for="profileBioInput" class="field-label">个人简介</label>
+          <textarea id="profileBioInput" class="textarea-control" rows="3" placeholder="介绍一下自己（个人简介）"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-dialog="profileDialog">取消</button>
+          <button type="submit" class="btn btn-primary ripple-host">保存资料</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 8. Password Change Dialog (Supports forced 40302 PWD_CHANGE_REQUIRED) -->
+  <div id="passwordDialog" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="修改密码" hidden>
+    <div class="modal-panel modal-sm">
+      <div class="drawer-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="passwordDialogTitle" class="modal-title">修改登录密码</h2>
+        <button type="button" id="passwordCloseBtn" class="dialog-close-btn" data-close-dialog="passwordDialog" aria-label="关闭">关闭</button>
+      </div>
+      <form id="passwordForm" class="modal-body" novalidate>
+        <div id="passwordForcedBanner" class="inline-alert inline-alert-warn" hidden>
+          40302 PWD_CHANGE_REQUIRED：检测到首次登录，请先设置个人新密码以继续使用校园圈。
+        </div>
+        <div id="passwordError" class="inline-alert inline-alert-error" hidden></div>
+        <div id="passwordSuccess" class="inline-alert inline-alert-success" hidden></div>
+        <div class="field-group">
+          <label for="oldPasswordInput" class="field-label">当前密码</label>
+          <input type="password" id="oldPasswordInput" class="input-control" placeholder="请输入当前密码">
+        </div>
+        <div class="field-group">
+          <label for="newPasswordInput" class="field-label">新密码</label>
+          <input type="password" id="newPasswordInput" class="input-control" placeholder="请输入新密码（至少 6 位）">
+        </div>
+        <div class="field-group">
+          <label for="confirmPasswordInput" class="field-label">确认密码</label>
+          <input type="password" id="confirmPasswordInput" class="input-control" placeholder="请再次输入新密码">
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="passwordCancelBtn" class="btn btn-ghost" data-close-dialog="passwordDialog">取消</button>
+          <button type="submit" class="btn btn-primary ripple-host">保存密码</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 9. Classmate Profile Drawer -->
+  <div id="classmateDialog" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="同学圈层主页" hidden>
+    <div class="modal-panel modal-md">
+      <div class="drawer-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 class="modal-title">同学圈层主页</h2>
+        <button type="button" class="dialog-close-btn" data-close-dialog="classmateDialog" aria-label="关闭">关闭</button>
+      </div>
+      <div id="classmateBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 10. Appeal Dialog -->
+  <div id="appealDialog" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="发起内容申诉" hidden>
+    <div class="modal-panel modal-sm">
+      <div class="drawer-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 class="modal-title">发起内容申诉</h2>
+        <button type="button" class="dialog-close-btn" data-close-dialog="appealDialog" aria-label="关闭">关闭</button>
+      </div>
+      <form id="appealForm" class="modal-body" novalidate>
+        <div id="appealContextBox" class="appeal-context-box"></div>
+        <div id="appealError" class="inline-alert inline-alert-error" hidden></div>
+        <div class="field-group">
+          <label for="appealReasonInput" class="field-label">申诉理由</label>
+          <textarea id="appealReasonInput" class="textarea-control" rows="4" placeholder="请输入申诉理由（10–300 字）"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-dialog="appealDialog">取消</button>
+          <button type="submit" class="btn btn-primary ripple-host">提交申诉</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 11. Confirm Soft-Delete Dialog -->
+  <div id="confirmDeleteDialog" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="确认删除动态" hidden>
+    <div class="modal-panel modal-sm">
+      <div class="drawer-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 class="modal-title">确认删除动态</h2>
+        <button type="button" class="dialog-close-btn" data-close-dialog="confirmDeleteDialog" aria-label="关闭">关闭</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">确认软删除此动态？删除后将立即从公开信息流、标签与语义检索中隐藏，仅在「我的内容」保留审计留痕。</p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-dialog="confirmDeleteDialog">取消</button>
+          <button type="button" id="confirmDeleteBtn" class="btn btn-primary ripple-host">确认删除</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

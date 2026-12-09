@@ -1,0 +1,164 @@
+{
+  "runId": "20261209T041009Z",
+  "suiteName": "miniprogram-static-check",
+  "reportDir": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\reports",
+  "startedAt": "2026-12-09T04:10:09.424Z",
+  "finishedAt": "2026-12-09T04:10:09.481Z",
+  "summary": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 57.27
+  },
+  "suites": [
+    {
+      "name": "Phase 1: project.config.json",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 0.27
+    },
+    {
+      "name": "Phase 2: Root app files (app.json, app.js, app.wxss)",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 2.18
+    },
+    {
+      "name": "Phase 3: Recursive page & component completeness",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 14.41
+    },
+    {
+      "name": "Phase 4: Forbidden cross-platform frameworks & UI libraries scan",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 24.6
+    },
+    {
+      "name": "Phase 5: All JSON files parseability",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 1.15
+    },
+    {
+      "name": "Phase 6: WXML balanced tags, comments & native binding checker",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 6.51
+    },
+    {
+      "name": "Phase 7: WXSS brace balance & @import validation",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 3.03
+    },
+    {
+      "name": "Phase 8: JS syntax check (CommonJS vm.Script)",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 4.95
+    }
+  ],
+  "results": [
+    {
+      "id": "T0001",
+      "suite": "Phase 1: project.config.json",
+      "name": "project.config.json exists, is valid JSON, compileType=miniprogram, appid=touristappid",
+      "meta": {},
+      "status": "passed",
+      "durationMs": 0.27,
+      "error": null
+    },
+    {
+      "id": "T0002",
+      "suite": "Phase 2: Root app files (app.json, app.js, app.wxss)",
+      "name": "app.json, app.js, and app.wxss exist and are non-empty",
+      "meta": {},
+      "status": "passed",
+      "durationMs": 0.32,
+      "error": null
+    },
+    {
+      "id": "T0003",
+      "suite": "Phase 2: Root app files (app.json, app.js, app.wxss)",
+      "name": "app.json defines valid pages, subpackages, and tabBar; app.js calls App()",
+      "meta": {},
+      "status": "passed",
+      "durationMs": 1.86,
+      "error": null
+    },
+    {
+      "id": "T0004",
+      "suite": "Phase 3: Recursive page & component completeness",
+      "name": "every registered page and referenced component has complete valid files",
+      "meta": {},
+      "status": "passed",
+      "durationMs": 14.41,
+      "error": null
+    },
+    {
+      "id": "T0005",
+      "suite": "Phase 4: Forbidden cross-platform frameworks & UI libraries scan",
+      "name": "zero uni-app, Taro, Vant, TDesign, WeUI, or Vue directives anywhere in target",
+      "meta": {},
+      "status": "passed",
+      "durationMs": 24.6,
+      "error": null
+    },
+    {
+      "id": "T0006",
+      "suite": "Phase 5: All JSON files parseability",
+      "name": "every .json file in target parses cleanly",
+      "meta": {},
+      "status": "passed",
+      "durationMs": 1.15,
+      "error": null
+    },
+    {
+      "id": "T0007",
+      "suite": "Phase 6: WXML balanced tags, comments & native binding checker",
+      "name": "all .wxml files have balanced tags, closed comments, and valid native bindings",
+      "meta": {},
+      "status": "passed",
+      "durationMs": 6.51,
+      "error": null
+    },
+    {
+      "id": "T0008",
+      "suite": "Phase 7: WXSS brace balance & @import validation",
+      "name": "all .wxss files have balanced braces and valid local imports",
+      "meta": {},
+      "status": "passed",
+      "durationMs": 3.03,
+      "error": null
+    },
+    {
+      "id": "T0009",
+      "suite": "Phase 8: JS syntax check (CommonJS vm.Script)",
+      "name": "all .js files compile cleanly as CommonJS modules",
+      "meta": {},
+      "status": "passed",
+      "durationMs": 4.95,
+      "error": null
+    }
+  ],
+  "targetDir": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\miniprogram"
+}

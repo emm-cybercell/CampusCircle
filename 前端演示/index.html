@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>校园圈 CampusCircle · 课堂汇报演示台</title>
+  <style>
+    :root {
+      --bg: #FAF8F6;
+      --surface: #FFFFFF;
+      --surface-soft: #F3F4F6;
+      --ink: #18181B;
+      --ink-muted: #52525B;
+      --ink-subtle: #64748B;
+      --border: #E4E4E7;
+      --border-rose: #FECDD3;
+      --rose: #E11D48;
+      --rose-hover: #BE123C;
+      --rose-soft: #FFF1F2;
+      --indigo: #4F46E5;
+      --indigo-soft: #EEF2FF;
+      --emerald: #047857;
+      --emerald-soft: #D1FAE5;
+      --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(880px 380px at 8% -4%, rgba(225, 29, 72, 0.08), transparent 60%),
+        radial-gradient(820px 360px at 95% 0%, rgba(79, 70, 229, 0.08), transparent 58%),
+        var(--bg);
+      min-height: 100vh;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    button, a { font: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+
+    @keyframes ccStageIntro {
+      0% { opacity: 0.88; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    body.is-intro-active .stage-bar,
+    body.is-intro-active .stage-main {
+      animation: ccStageIntro 0.42s var(--ease-out) both;
+    }
+
+    /* Sticky Shrinking Stage Bar */
+    .stage-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      transition: padding 0.2s var(--ease-out), box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .stage-bar.is-scrolled {
+      padding: 8px 24px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 8px 24px -12px rgba(24, 24, 27, 0.16);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 12px rgba(225, 29, 72, 0.24));
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-subtle);
+    }
+
+    /* Liquid Slider Nav Tabs */
+    .nav-tabs {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      max-width: 100%;
+    }
+
+    .nav-liquid-pill {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      border-radius: 9999px;
+      background: var(--ink);
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 0.28s var(--ease-out), width 0.28s var(--ease-out), opacity 0.16s ease;
+      z-index: 0;
+    }
+
+    .nav-tab {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 8px 16px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: color 0.16s ease, transform 0.2s var(--ease-spring);
+      white-space: nowrap;
+    }
+
+    .nav-tab:active { transform: scale(0.96); }
+
+    .nav-tab.is-active {
+      color: #FFFFFF;
+    }
+
+    .nav-tabs.no-pill .nav-tab.is-active {
+      background: var(--ink);
+    }
+
+    .bar-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-ghost, .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.2s var(--ease-spring), box-shadow 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn-ghost:active, .btn-primary:active { transform: scale(0.96); }
+
+    .btn-primary {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px -4px rgba(225, 29, 72, 0.45);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-soft);
+      border-color: #D4D4D8;
+    }
+
+    .btn-primary:hover {
+      background: var(--rose-hover);
+      border-color: var(--rose-hover);
+    }
+
+    /* Main Container */
+    .stage-main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.is-active { display: block; }
+
+    /* Tab 1: Live Interactive Demo */
+    .live-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 390px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .live-layout.is-wide {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .live-layout.is-wide .cue-panel {
+      display: none;
+    }
+
+    .stage-canvas {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 10px 30px -12px rgba(24, 24, 27, 0.08);
+    }
+
+    .canvas-toolbar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: var(--rose-soft);
+      border: 1px solid var(--border-rose);
+      color: var(--rose-hover);
+    }
+
+    .device-frame {
+      width: 406px;
+      max-width: 100%;
+      background: #18181B;
+      border-radius: 42px;
+      padding: 12px;
+      box-shadow: 0 24px 48px -16px rgba(24, 24, 27, 0.42);
+      transition: width 0.25s var(--ease-out), border-radius 0.25s ease;
+    }
+
+    .device-frame.is-desktop-mode {
+      width: 100%;
+      border-radius: 18px;
+      padding: 8px;
+      background: #27272A;
+    }
+
+    .device-notch {
+      width: 112px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #09090B;
+      margin: 0 auto 8px;
+    }
+
+    .device-frame.is-desktop-mode .device-notch {
+      display: none;
+    }
+
+    .device-screen {
+      width: 100%;
+      height: 760px;
+      border-radius: 30px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .device-frame.is-desktop-mode .device-screen {
+      height: 760px;
+      border-radius: 12px;
+    }
+
+    .device-screen iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* Cue Card Panel */
+    .cue-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 10px 30px -12px rgba(24, 24, 27, 0.06);
+    }
+
+    .cue-panel h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .cue-sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .cue-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cue-item {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.2s var(--ease-out);
+    }
+
+    .cue-item.is-current,
+    .cue-item:hover {
+      background: var(--rose-soft);
+      border-color: var(--border-rose);
+      transform: translateX(2px);
+    }
+
+    .cue-step {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      padding: 2px 8px;
+      border-radius: 9999px;
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cue-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .cue-desc {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* Tab 2: Miniprogram 15 Screenshots Gallery */
+    .shots-layout {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .shots-sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .metric-box {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-lbl {
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .shots-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 620px;
+      overflow-y: auto;
+    }
+
+    .shot-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .shot-btn.is-active {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      color: var(--rose-hover);
+    }
+
+    .shot-btn-title {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .shot-btn-sub {
+      font-size: 11.5px;
+      color: var(--ink-subtle);
+    }
+
+    .shots-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .shot-viewer-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .shot-viewer-phone {
+      width: 390px;
+      max-width: 100%;
+      background: #18181B;
+      border-radius: 38px;
+      padding: 10px;
+      box-shadow: 0 22px 44px -16px rgba(24, 24, 27, 0.36);
+    }
+
+    .shot-viewer-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 28px;
+      background: #F6F7F9;
+    }
+
+    /* Tab 3: Scroll Storytelling + 3D Card Flip + Architecture */
+    .story-banner {
+      background: var(--surface);
+      border: 1px solid var(--border-rose);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .story-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .story-act-card {
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease-out);
+    }
+
+    .story-act-card.is-active {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      transform: translateY(-2px);
+    }
+
+    .story-act-num {
+      display: inline-flex;
+      width: fit-content;
+      padding: 2px 9px;
+      border-radius: 9999px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .arch-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .arch-card h3 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .arch-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+
+    /* 3D Card Flip in Tab 3 */
+    .stage-flip-scene {
+      perspective: 1000px;
+      margin-top: 20px;
+    }
+
+    .stage-flip-inner {
+      display: grid;
+      transform-style: preserve-3d;
+      transition: transform 0.48s var(--ease-out);
+    }
+
+    .stage-flip-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .stage-flip-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .stage-flip-back {
+      transform: rotateY(180deg);
+      visibility: hidden;
+      background: linear-gradient(135deg, #FFF1F2 0%, #EEF2FF 100%);
+      border-color: var(--border-rose);
+    }
+
+    .stage-flip-inner.is-flipped .stage-flip-front {
+      visibility: hidden;
+    }
+
+    .stage-flip-inner.is-flipped .stage-flip-back {
+      visibility: visible;
+    }
+
+    .flip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .motion-pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .motion-pill {
+      padding: 5px 11px;
+      border-radius: 9999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    code {
+      font-family: Consolas, Menlo, monospace;
+      font-size: 12px;
+      background: #F1F5F9;
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #0F172A;
+    }
+
+    @media (max-width: 1080px) {
+      .live-layout,
+      .shots-layout,
+      .arch-grid,
+      .story-steps-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 767px) {
+      .stage-bar {
+        padding: 10px 12px;
+      }
+      .stage-main {
+        padding: 14px 12px 28px;
+      }
+      .stage-canvas,
+      .cue-panel,
+      .shots-stage {
+        padding: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="stageBar" class="stage-bar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="38" height="38">
+          <defs>
+            <linearGradient id="stageLogoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E11D48"/>
+              <stop offset="100%" stop-color="#4F46E5"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="32" height="32" rx="10" fill="url(#stageLogoGrad)"/>
+          <circle cx="13" cy="14" r="3.5" fill="#FFFFFF"/>
+          <path d="M8 26c1.5-4 5-6 10-6s8.5 2 10 6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="25" cy="12" r="2.5" fill="#FDE68A"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">校园圈 CampusCircle · 课堂汇报演示台</div>
+        <div class="brand-sub">Editorial Campus Rose · 离线解压即演示 · 小红书风格图文瀑布流</div>
+      </div>
+    </div>
+
+    <div id="stageNavTabs" class="nav-tabs" role="tablist" aria-label="演示模式切换">
+      <span class="nav-liquid-pill" aria-hidden="true"></span>
+      <button type="button" role="tab" aria-selected="true" class="nav-tab is-active" data-tab="live">1. 实时可交互演示</button>
+      <button type="button" role="tab" aria-selected="false" class="nav-tab" data-tab="shots">2. 原生小程序实拍 (15帧)</button>
+      <button type="button" role="tab" aria-selected="false" class="nav-tab" data-tab="arch">3. 工程结构与设计规范</button>
+    </div>
+
+    <div class="bar-actions">
+      <a class="btn-primary" href="./app/index.html" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          <polyline points="15 3 21 3 21 9"/>
+          <line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+        <span>全屏独立打开交互页</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="stage-main">
+    <!-- Tab 1: Live Interactive Frame + Cue Card -->
+    <section id="tab-live" class="tab-panel is-active">
+      <div id="liveLayout" class="live-layout">
+        <div class="stage-canvas">
+          <div class="canvas-toolbar">
+            <span class="status-chip">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/>
+              </svg>
+              <span>当前交互：小红书双列瀑布流（100% 离线可点击）</span>
+            </span>
+            <div class="bar-actions">
+              <button type="button" id="btnToggleViewport" class="btn-ghost">切换宽屏展开</button>
+              <button type="button" id="btnToggleCue" class="btn-ghost">隐藏提词卡</button>
+              <button type="button" id="btnReloadFrame" class="btn-ghost">刷新演示画面</button>
+            </div>
+          </div>
+
+          <div id="deviceFrame" class="device-frame">
+            <div class="device-notch"></div>
+            <div class="device-screen">
+              <iframe id="demoIframe" src="./app/index.html" title="校园圈小红书风格交互演示"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <aside class="cue-panel">
+          <h2>2 分钟课堂演示路线</h2>
+          <p class="cue-sub">按下面 6 步点击左侧实时界面，点击提词卡可标记当前讲解进度：</p>
+          <ol id="cueList" class="cue-list">
+            <li class="cue-item is-current">
+              <span class="cue-step">STEP 1 · 首页瀑布流</span>
+              <div class="cue-title">双列错落卡片 + 纸感留白</div>
+              <div class="cue-desc">滑动浏览校园图文、视频与纯文语录卡；在顶部搜索框输入 <code>期末图书馆复习</code> 演示 <strong>A4 自然语言语义检索</strong>。</div>
+            </li>
+            <li class="cue-item">
+              <span class="cue-step">STEP 2 · 同班圈层主页</span>
+              <div class="cue-title">点击任意作者头像或 3D 翻面</div>
+              <div class="cue-desc">查看「软工2401」同班同学主页聚合与获评统计，点击「翻转卡片」展示背面圈层数据分布。</div>
+            </li>
+            <li class="cue-item">
+              <span class="cue-step">STEP 3 · 详情与 1–5 星评分</span>
+              <div class="cue-title">点进任一卡片打开详情</div>
+              <div class="cue-desc">展示多图堆叠/轮播、视频播放、<strong>A4 摘要</strong>、<strong>1–5 星评分实时重算均分</strong>与二级回复评论。</div>
+            </li>
+            <li class="cue-item">
+              <span class="cue-step">STEP 4 · AI 辅助发帖</span>
+              <div class="cue-title">点击「+ 发布动态」</div>
+              <div class="cue-desc">输入一句话点击 <strong>A1 扩写润色</strong>（切换活泼/简约语气）+ <strong>A2 智能打标</strong>（勾选/改写标签）+ <strong>A3 预审</strong>。</div>
+            </li>
+            <li class="cue-item">
+              <span class="cue-step">STEP 5 · 我的内容与申诉</span>
+              <div class="cue-title">进入「我的内容」页</div>
+              <div class="cue-desc">展示已发布/待人工/未通过状态流转、编辑重审、<strong>发起申诉</strong>与软删除。</div>
+            </li>
+            <li class="cue-item">
+              <span class="cue-step">STEP 6 · 原生工程与重置</span>
+              <div class="cue-title">切换上方 Tab 2 展示原生真机截图</div>
+              <div class="cue-desc">如多人轮流试用，点界面内「重置演示数据」可一键恢复干净初始状态。</div>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Tab 2: 15 Miniprogram Screenshots Gallery -->
+    <section id="tab-shots" class="tab-panel">
+      <div class="shots-layout">
+        <aside class="shots-sidebar">
+          <div class="metrics-row">
+            <div class="metric-box">
+              <div class="metric-val tabular-nums" data-stage-count="9" data-suffix=" / 9">9 / 9</div>
+              <div class="metric-lbl">原生语法检查</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val tabular-nums" data-stage-count="15" data-suffix=" / 15">15 / 15</div>
+              <div class="metric-lbl">390×844 视觉</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val tabular-nums" data-stage-count="7" data-suffix=" / 7">7 / 7</div>
+              <div class="metric-lbl">全链路功能</div>
+            </div>
+          </div>
+          <div id="shotsList" class="shots-list"></div>
+        </aside>
+
+        <div class="shots-stage">
+          <div class="shot-viewer-head">
+            <div>
+              <strong id="shotTitle">pages/feed/index · 发现页瀑布流</strong>
+              <div id="shotSub" class="brand-sub">原生微信小程序 WXML/WXSS 实拍（390×844）</div>
+            </div>
+            <div class="bar-actions">
+              <button type="button" id="btnPrevShot" class="btn-ghost">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6"/>
+                </svg>
+                <span>上一张</span>
+              </button>
+              <button type="button" id="btnNextShot" class="btn-ghost">
+                <span>下一张</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18l6-6-6-6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="shot-viewer-phone">
+            <img id="shotImg" class="shot-viewer-img" src="./shots/pages-feed-index.png" alt="小程序实拍截图">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Engineering Architecture, Scroll Storytelling & 3D Flip Card -->
+    <section id="tab-arch" class="tab-panel">
+      <div class="story-banner">
+        <div class="flip-head">
+          <div>
+            <h3 style="margin:0; font-size:17px;">CampusCircle 三幕式班级协作流程</h3>
+            <div class="brand-sub">点击或滚动高亮当前协作阶段，直观展示从内容创作到审核互评的完整闭环</div>
+          </div>
+        </div>
+        <div id="stageStoryGrid" class="story-steps-grid">
+          <div class="story-act-card is-active" data-stage-act="1">
+            <span class="story-act-num">ACT 01 · 创作记录</span>
+            <strong>纯文本语录 / 多图画廊 / 短视频</strong>
+            <span class="brand-sub">支持本地图片最多 9 张、短视频转码态模拟及 4 种长宽比贪心瀑布流排布。</span>
+          </div>
+          <div class="story-act-card" data-stage-act="2">
+            <span class="story-act-num">ACT 02 · A1–A4 AI 辅助</span>
+            <strong>扩写润色 · 智能打标 · 双闸门预审</strong>
+            <span class="brand-sub">Gate 1 DFA 敏感词实时拦截（42201）+ Gate 2 语义风险分级，支持超时降级回退。</span>
+          </div>
+          <div class="story-act-card" data-stage-act="3">
+            <span class="story-act-num">ACT 03 · 熟人互评闭环</span>
+            <strong>点赞与 1–5 星评分分离 · 申诉复核</strong>
+            <span class="brand-sub">一人一帖可改分实时重算均分，支持被拒/待审申诉与软删除审计留痕。</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-grid">
+        <div class="arch-card">
+          <h3>原生微信小程序工程架构（<code>miniprogram/</code>）</h3>
+          <ul>
+            <li><strong>技术栈</strong>：严格纯原生 WXML / WXSS / JS，零第三方 UI 库、零跨端框架。</li>
+            <li><strong>7 个核心页面</strong>：<code>feed</code>（双列瀑布流）、<code>detail</code>（图文/视频详情与评分评论）、<code>publish</code>（发布与 A1/A2/A3）、<code>my-content</code>（状态与申诉闭环）、<code>profile</code>（资料头像改密）、<code>login</code>（首登强改密）、<code>classmate</code>（同班主页）。</li>
+            <li><strong>6 个自定义组件</strong>：<code>cc-feed-card</code>、<code>cc-filter-sheet</code>、<code>cc-rate-sheet</code>、<code>cc-ai-sheet</code>、<code>cc-status-pill</code>、<code>cc-skeleton</code>。</li>
+          </ul>
+        </div>
+
+        <div class="arch-card">
+          <h3>前后端解耦与联调架构（<code>config/env.js</code>）</h3>
+          <ul>
+            <li><strong>一键切换真实后端</strong>：已封装 <code>config/env.js</code> + <code>services/request.js</code> + <code>services/api.js</code>，覆盖 19 个 REST/JWT 接口；后端就绪后修改 <code>USE_MOCK: false</code> 与 <code>BASE_URL</code> 即可联调。</li>
+            <li><strong>JSP 管理后台联动</strong>：支持 <code>校园圈后台-JSP联调版/</code>（JDK 17 + Tomcat 10.1 + MySQL 8）人工复核、申诉裁决与软删除审计。</li>
+            <li><strong>双端零外网离线可演示</strong>：Web 演示端支持 <code>file://</code> 与 <code>http://</code> 双协议独立运行。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3D Flip Showcase Card -->
+      <div class="stage-flip-scene">
+        <div id="stageFlipInner" class="stage-flip-inner">
+          <div class="stage-flip-face stage-flip-front">
+            <div class="flip-head">
+              <div>
+                <h3 style="margin:0; font-size:17px;">Editorial Campus Rose 视觉与动效体系</h3>
+                <div class="brand-sub">零外网 CDN · 全量 inline SVG 图标 · WCAG AA 对比度 · prefers-reduced-motion 兼容</div>
+              </div>
+              <button type="button" id="btnStageFlipToBack" class="btn-ghost">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                  <path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                </svg>
+                <span>翻转卡片</span>
+              </button>
+            </div>
+            <div class="motion-pill-grid">
+              <span class="motion-pill">纸感暖白 #FAF8F6</span>
+              <span class="motion-pill">珊瑚玫瑰 #E11D48</span>
+              <span class="motion-pill">AI 靛蓝 #4F46E5</span>
+              <span class="motion-pill">评分琥珀 #B45309</span>
+              <span class="motion-pill">24×24 SVG 线性图标</span>
+            </div>
+          </div>
+
+          <div class="stage-flip-face stage-flip-back">
+            <div class="flip-head">
+              <div>
+                <h3 style="margin:0; font-size:17px;">21 项网页动效与微交互已落地清单</h3>
+                <div class="brand-sub">9 项页面级动效 + 12 项交互控件微反馈（背面统计视图）</div>
+              </div>
+              <button type="button" id="btnStageFlipToFront" class="btn-ghost">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                  <path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                </svg>
+                <span>翻转卡片</span>
+              </button>
+            </div>
+            <div class="motion-pill-grid">
+              <span class="motion-pill">1. 开场微序列</span>
+              <span class="motion-pill">2. 演示台吸顶收缩</span>
+              <span class="motion-pill">3. 卡片滚动渐显</span>
+              <span class="motion-pill">4. 几何视差滚动</span>
+              <span class="motion-pill">5. 三幕滚动叙事</span>
+              <span class="motion-pill">6. 无障碍悬停菜单</span>
+              <span class="motion-pill">7. 班级热点跑马灯</span>
+              <span class="motion-pill">8. 同班带横向滚动</span>
+              <span class="motion-pill">9. Lightbox 遮罩展开</span>
+              <span class="motion-pill">10–21. 回弹/开关/波纹/点赞炸裂/描边/液态滑块/滚动计数/骨架屏/翻面/汉堡叉/堆叠/抽屉</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var reduced = false;
+      try {
+        reduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      } catch (e) {}
+
+      if (!reduced) {
+        try {
+          if (window.sessionStorage.getItem('cc_stage_intro') !== '1') {
+            window.sessionStorage.setItem('cc_stage_intro', '1');
+            document.body.classList.add('is-intro-active');
+            window.setTimeout(function () {
+              document.body.classList.remove('is-intro-active');
+            }, 460);
+          }
+        } catch (err) {}
+      }
+
+      var stageBar = document.getElementById('stageBar');
+      window.addEventListener('scroll', function () {
+        if (!stageBar) return;
+        stageBar.classList.toggle('is-scrolled', (window.scrollY || window.pageYOffset || 0) > 18);
+      }, { passive: true });
+
+      var navTabs = document.getElementById('stageNavTabs');
+      var navPill = navTabs ? navTabs.querySelector('.nav-liquid-pill') : null;
+      var tabBtns = document.querySelectorAll('.nav-tab');
+      var panels = document.querySelectorAll('.tab-panel');
+
+      function updateNavLiquid() {
+        if (!navTabs || !navPill) return;
+        var active = navTabs.querySelector('.nav-tab.is-active');
+        if (!active || active.offsetWidth <= 0) {
+          navTabs.classList.add('no-pill');
+          navPill.style.opacity = '0';
+          return;
+        }
+        navTabs.classList.remove('no-pill');
+        navPill.style.width = active.offsetWidth + 'px';
+        navPill.style.height = active.offsetHeight + 'px';
+        navPill.style.top = active.offsetTop + 'px';
+        navPill.style.transform = 'translateX(' + active.offsetLeft + 'px)';
+        navPill.style.opacity = '1';
+      }
+
+      function animateStageCounters() {
+        var els = document.querySelectorAll('[data-stage-count]');
+        for (var i = 0; i < els.length; i += 1) {
+          (function (el) {
+            var target = Number(el.getAttribute('data-stage-count')) || 0;
+            var suffix = el.getAttribute('data-suffix') || '';
+            if (reduced || typeof window.requestAnimationFrame !== 'function') {
+              el.textContent = target + suffix;
+              return;
+            }
+            var start = 0;
+            var dur = 260;
+            function step(ts) {
+              if (!start) start = ts;
+              var p = Math.min(1, (ts - start) / dur);
+              var val = Math.round(target * (0.4 + 0.6 * p));
+              el.textContent = (p >= 1 ? target : val) + suffix;
+              if (p < 1) window.requestAnimationFrame(step);
+            }
+            window.requestAnimationFrame(step);
+          })(els[i]);
+        }
+      }
+
+      for (var i = 0; i < tabBtns.length; i++) {
+        tabBtns[i].addEventListener('click', function () {
+          var target = this.getAttribute('data-tab');
+          for (var j = 0; j < tabBtns.length; j++) {
+            var act = tabBtns[j] === this;
+            tabBtns[j].classList.toggle('is-active', act);
+            tabBtns[j].setAttribute('aria-selected', act ? 'true' : 'false');
+          }
+          for (var k = 0; k < panels.length; k++) {
+            panels[k].classList.toggle('is-active', panels[k].id === 'tab-' + target);
+          }
+          updateNavLiquid();
+          if (target === 'shots') animateStageCounters();
+        });
+      }
+
+      window.addEventListener('resize', updateNavLiquid);
+      updateNavLiquid();
+
+      // Cue items highlight on click
+      var cueItems = document.querySelectorAll('#cueList .cue-item');
+      for (var c = 0; c < cueItems.length; c++) {
+        (function (item) {
+          item.addEventListener('click', function () {
+            for (var m = 0; m < cueItems.length; m++) {
+              cueItems[m].classList.toggle('is-current', cueItems[m] === item);
+            }
+          });
+        })(cueItems[c]);
+      }
+
+      // Tab 3 Story acts & 3D Flip Card
+      var storyActs = document.querySelectorAll('#stageStoryGrid .story-act-card');
+      for (var sa = 0; sa < storyActs.length; sa++) {
+        (function (card) {
+          card.addEventListener('click', function () {
+            for (var x = 0; x < storyActs.length; x++) {
+              storyActs[x].classList.toggle('is-active', storyActs[x] === card);
+            }
+          });
+        })(storyActs[sa]);
+      }
+
+      var stageFlipInner = document.getElementById('stageFlipInner');
+      var btnToBack = document.getElementById('btnStageFlipToBack');
+      var btnToFront = document.getElementById('btnStageFlipToFront');
+      if (btnToBack && stageFlipInner) {
+        btnToBack.addEventListener('click', function () {
+          stageFlipInner.classList.add('is-flipped');
+        });
+      }
+      if (btnToFront && stageFlipInner) {
+        btnToFront.addEventListener('click', function () {
+          stageFlipInner.classList.remove('is-flipped');
+        });
+      }
+
+      var deviceFrame = document.getElementById('deviceFrame');
+      var liveLayout = document.getElementById('liveLayout');
+      var btnViewport = document.getElementById('btnToggleViewport');
+      var btnCue = document.getElementById('btnToggleCue');
+      var btnReload = document.getElementById('btnReloadFrame');
+      var demoIframe = document.getElementById('demoIframe');
+
+      btnViewport.addEventListener('click', function () {
+        var isWide = deviceFrame.classList.toggle('is-desktop-mode');
+        this.textContent = isWide ? '切回手机竖屏' : '切换宽屏展开';
+      });
+
+      btnCue.addEventListener('click', function () {
+        var hidden = liveLayout.classList.toggle('is-wide');
+        this.textContent = hidden ? '显示提词卡' : '隐藏提词卡';
+      });
+
+      btnReload.addEventListener('click', function () {
+        demoIframe.src = './app/index.html';
+      });
+
+      var SHOTS = [
+        { file: 'pages-feed-index.png', title: 'pages/feed/index · 发现页瀑布流', sub: '双列错落卡片 + A4 语义检索 + 热门标签' },
+        { file: 'pages-feed-index--showFilterSheet.png', title: 'pages/feed/index · 多维筛选抽屉', sub: '标签多选 + 日期预设/自定义区间 + A4 联动' },
+        { file: 'pages-feed-index--showRateSheet.png', title: 'pages/feed/index · 1–5 星评分抽屉', sub: '点赞与评分分离 · 一人一帖可修改重算均分' },
+        { file: 'pages-detail-index.png', title: 'pages/detail/index · 动态详情页', sub: '多图轮播 + A4 一句话摘要 + 评分与二级评论' },
+        { file: 'pages-detail-index--showRateSheet.png', title: 'pages/detail/index · 详情评分面板', sub: '底部半屏评分组件' },
+        { file: 'pages-publish-index.png', title: 'pages/publish/index · 发布与编辑页', sub: '图文(最多9图)/短视频/纯文本 + AI 助手触发条' },
+        { file: 'pages-publish-index--showAiSheet.png', title: 'pages/publish/index · AI 创作助手抽屉', sub: 'A1 扩写润色 + A2 智能打标 + A3 合规预检' },
+        { file: 'pages-my-content-index.png', title: 'pages/my-content/index · 我的内容管理', sub: '状态筛选药丸 + 编辑重审 + 软删除回收站' },
+        { file: 'pages-my-content-index--showAppealSheet.png', title: 'pages/my-content/index · 发起申诉抽屉', sub: '系统风险提示回显 + 10–300 字申诉理由提交' },
+        { file: 'pages-classmate-index.png', title: 'pages/classmate/index · 同班同学主页', sub: '封闭班级圈层聚合（发帖数/获评均分/公开动态）' },
+        { file: 'pages-classmate-index--rateSheet.png', title: 'pages/classmate/index · 同学主页评分', sub: '同学主页内直接支持点赞与评分' },
+        { file: 'pages-profile-index.png', title: 'pages/profile/index · 个人中心', sub: '资料编辑 + 头像上传 + 演示切号与 AI 超时开关' },
+        { file: 'pages-profile-index--showPwdSheet.png', title: 'pages/profile/index · 修改登录密码', sub: '原密码/新密码/确认密码校验' },
+        { file: 'pages-login-index.png', title: 'pages/login/index · 班级账号登录', sub: '学号密码登录 + Mock 快速切换账号' },
+        { file: 'pages-login-index--forcePwd.png', title: 'pages/login/index · 首登强制改密', sub: '拦截 40302 状态，强制修改初始密码后解锁' }
+      ];
+
+      var shotsList = document.getElementById('shotsList');
+      var shotImg = document.getElementById('shotImg');
+      var shotTitle = document.getElementById('shotTitle');
+      var shotSub = document.getElementById('shotSub');
+      var currentShot = 0;
+
+      function selectShot(idx) {
+        currentShot = (idx + SHOTS.length) % SHOTS.length;
+        var item = SHOTS[currentShot];
+        shotImg.src = './shots/' + item.file;
+        shotTitle.textContent = item.title;
+        shotSub.textContent = item.sub;
+        var btns = shotsList.querySelectorAll('.shot-btn');
+        for (var b = 0; b < btns.length; b++) {
+          btns[b].classList.toggle('is-active', b === currentShot);
+        }
+      }
+
+      for (var s = 0; s < SHOTS.length; s++) {
+        (function (index) {
+          var item = SHOTS[index];
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'shot-btn' + (index === 0 ? ' is-active' : '');
+          btn.innerHTML = '<span class="shot-btn-title">' + (index + 1) + '. ' + item.title + '</span><span class="shot-btn-sub">' + item.sub + '</span>';
+          btn.addEventListener('click', function () {
+            selectShot(index);
+          });
+          shotsList.appendChild(btn);
+        })(s);
+      }
+
+      document.getElementById('btnPrevShot').addEventListener('click', function () {
+        selectShot(currentShot - 1);
+      });
+      document.getElementById('btnNextShot').addEventListener('click', function () {
+        selectShot(currentShot + 1);
+      });
+    })();
+  </script>
+</body>
+</html>

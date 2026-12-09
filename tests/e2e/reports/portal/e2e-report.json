@@ -1,0 +1,1463 @@
+{
+  "runId": "2026-11-26T08-50-58-285Z",
+  "mode": "e2e",
+  "browser": {
+    "id": "headless-shell",
+    "version": "156.0.8078.4",
+    "executablePath": "C:\\Users\\emm\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1248\\chrome-headless-shell-win64\\chrome-headless-shell.exe"
+  },
+  "filters": {
+    "tier": "all",
+    "style": "portal",
+    "mode": "both",
+    "viewport": "both"
+  },
+  "summary": {
+    "total": 48,
+    "passed": 48,
+    "failed": 0,
+    "durationMs": 9452
+  },
+  "checks": [
+    {
+      "id": "T1-F17-01.portal.file.desktop",
+      "caseId": "T1-F17-01",
+      "tier": 1,
+      "style": "portal",
+      "deliveryMode": "file",
+      "viewport": "desktop-1440x900",
+      "status": "passed",
+      "durationMs": 42,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-file-desktop.png"
+    },
+    {
+      "id": "T1-F17-02.portal.file.desktop",
+      "caseId": "T1-F17-02",
+      "tier": 1,
+      "style": "portal",
+      "deliveryMode": "file",
+      "viewport": "desktop-1440x900",
+      "status": "passed",
+      "durationMs": 37,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-file-desktop.png"
+    },
+    {
+      "id": "T1-F17-03.portal.file.desktop",
+      "caseId": "T1-F17-03",
+      "tier": 1,
+      "style": "portal",
+      "deliveryMode": "file",
+      "viewport": "desktop-1440x900",
+      "status": "passed",
+      "durationMs": 203,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-file-desktop.png"
+    },
+    {
+      "id": "T1-F17-04.portal.file.desktop",
+      "caseId": "T1-F17-04",
+      "tier": 1,
+      "style": "portal",
+      "deliveryMode": "file",
+      "viewport": "desktop-1440x900",
+      "status": "passed",
+      "durationMs": 208,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-file-desktop.png"
+    },
+    {
+      "id": "T1-F17-05.portal.file.desktop",
+      "caseId": "T1-F17-05",
+      "tier": 1,
+      "style": "portal",
+      "deliveryMode": "file",
+      "viewport": "desktop-1440x900",
+      "status": "passed",
+      "durationMs": 260,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-file-desktop.png"
+    },
+    {
+      "id": "T2-F17-01.portal.file.desktop",
+      "caseId": "T2-F17-01",
+      "tier": 2,
+      "style": "portal",
+      "deliveryMode": "file",
+      "viewport": "desktop-1440x900",
+      "status": "passed",
+      "durationMs": 36,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-file-desktop.png"
+    },
+    {
+      "id": "T2-F17-02.portal.file.desktop",
+      "caseId": "T2-F17-02",
+      "tier": 2,
+      "style": "portal",
+      "deliveryMode": "file",
+      "viewport": "desktop-1440x900",
+      "status": "passed",
+      "durationMs": 35,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-file-desktop.png"
+    },
+    {
+      "id": "T2-F17-03.portal.file.desktop",
+      "caseId": "T2-F17-03",
+      "tier": 2,
+      "style": "portal",
+      "deliveryMode": "file",
+      "viewport": "desktop-1440x900",
+      "status": "passed",
+      "durationMs": 34,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-file-desktop.png"
+    },
+    {
+      "id": "T2-F17-04.portal.file.desktop",
+      "caseId": "T2-F17-04",
+      "tier": 2,
+      "style": "portal",
+      "deliveryMode": "file",
+      "viewport": "desktop-1440x900",
+      "status": "passed",
+      "durationMs": 36,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-file-desktop.png"
+    },
+    {
+      "id": "T2-F17-05.portal.file.desktop",
+      "caseId": "T2-F17-05",
+      "tier": 2,
+      "style": "portal",
+      "deliveryMode": "file",
+      "viewport": "desktop-1440x900",
+      "status": "passed",
+      "durationMs": 425,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-file-desktop.png"
+    },
+    {
+      "id": "T3-16.portal.file.desktop",
+      "caseId": "T3-16",
+      "tier": 3,
+      "style": "portal",
+      "deliveryMode": "file",
+      "viewport": "desktop-1440x900",
+      "status": "passed",
+      "durationMs": 411,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-file-desktop.png"
+    },
+    {
+      "id": "T4-09.portal.file.desktop",
+      "caseId": "T4-09",
+      "tier": 4,
+      "style": "portal",
+      "deliveryMode": "file",
+      "viewport": "desktop-1440x900",
+      "status": "passed",
+      "durationMs": 452,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-file-desktop.png"
+    },
+    {
+      "id": "T1-F17-01.portal.file.mobile",
+      "caseId": "T1-F17-01",
+      "tier": 1,
+      "style": "portal",
+      "deliveryMode": "file",
+      "viewport": "mobile-390x844",
+      "status": "passed",
+      "durationMs": 35,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-file-mobile.png"
+    },
+    {
+      "id": "T1-F17-02.portal.file.mobile",
+      "caseId": "T1-F17-02",
+      "tier": 1,
+      "style": "portal",
+      "deliveryMode": "file",
+      "viewport": "mobile-390x844",
+      "status": "passed",
+      "durationMs": 33,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-file-mobile.png"
+    },
+    {
+      "id": "T1-F17-03.portal.file.mobile",
+      "caseId": "T1-F17-03",
+      "tier": 1,
+      "style": "portal",
+      "deliveryMode": "file",
+      "viewport": "mobile-390x844",
+      "status": "passed",
+      "durationMs": 189,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-file-mobile.png"
+    },
+    {
+      "id": "T1-F17-04.portal.file.mobile",
+      "caseId": "T1-F17-04",
+      "tier": 1,
+      "style": "portal",
+      "deliveryMode": "file",
+      "viewport": "mobile-390x844",
+      "status": "passed",
+      "durationMs": 166,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-file-mobile.png"
+    },
+    {
+      "id": "T1-F17-05.portal.file.mobile",
+      "caseId": "T1-F17-05",
+      "tier": 1,
+      "style": "portal",
+      "deliveryMode": "file",
+      "viewport": "mobile-390x844",
+      "status": "passed",
+      "durationMs": 172,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-file-mobile.png"
+    },
+    {
+      "id": "T2-F17-01.portal.file.mobile",
+      "caseId": "T2-F17-01",
+      "tier": 2,
+      "style": "portal",
+      "deliveryMode": "file",
+      "viewport": "mobile-390x844",
+      "status": "passed",
+      "durationMs": 34,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-file-mobile.png"
+    },
+    {
+      "id": "T2-F17-02.portal.file.mobile",
+      "caseId": "T2-F17-02",
+      "tier": 2,
+      "style": "portal",
+      "deliveryMode": "file",
+      "viewport": "mobile-390x844",
+      "status": "passed",
+      "durationMs": 33,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-file-mobile.png"
+    },
+    {
+      "id": "T2-F17-03.portal.file.mobile",
+      "caseId": "T2-F17-03",
+      "tier": 2,
+      "style": "portal",
+      "deliveryMode": "file",
+      "viewport": "mobile-390x844",
+      "status": "passed",
+      "durationMs": 36,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-file-mobile.png"
+    },
+    {
+      "id": "T2-F17-04.portal.file.mobile",
+      "caseId": "T2-F17-04",
+      "tier": 2,
+      "style": "portal",
+      "deliveryMode": "file",
+      "viewport": "mobile-390x844",
+      "status": "passed",
+      "durationMs": 33,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-file-mobile.png"
+    },
+    {
+      "id": "T2-F17-05.portal.file.mobile",
+      "caseId": "T2-F17-05",
+      "tier": 2,
+      "style": "portal",
+      "deliveryMode": "file",
+      "viewport": "mobile-390x844",
+      "status": "passed",
+      "durationMs": 370,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-file-mobile.png"
+    },
+    {
+      "id": "T3-16.portal.file.mobile",
+      "caseId": "T3-16",
+      "tier": 3,
+      "style": "portal",
+      "deliveryMode": "file",
+      "viewport": "mobile-390x844",
+      "status": "passed",
+      "durationMs": 381,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-file-mobile.png"
+    },
+    {
+      "id": "T4-09.portal.file.mobile",
+      "caseId": "T4-09",
+      "tier": 4,
+      "style": "portal",
+      "deliveryMode": "file",
+      "viewport": "mobile-390x844",
+      "status": "passed",
+      "durationMs": 423,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-file-mobile.png"
+    },
+    {
+      "id": "T1-F17-01.portal.http.desktop",
+      "caseId": "T1-F17-01",
+      "tier": 1,
+      "style": "portal",
+      "deliveryMode": "http",
+      "viewport": "desktop-1440x900",
+      "status": "passed",
+      "durationMs": 41,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-http-desktop.png"
+    },
+    {
+      "id": "T1-F17-02.portal.http.desktop",
+      "caseId": "T1-F17-02",
+      "tier": 1,
+      "style": "portal",
+      "deliveryMode": "http",
+      "viewport": "desktop-1440x900",
+      "status": "passed",
+      "durationMs": 37,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-http-desktop.png"
+    },
+    {
+      "id": "T1-F17-03.portal.http.desktop",
+      "caseId": "T1-F17-03",
+      "tier": 1,
+      "style": "portal",
+      "deliveryMode": "http",
+      "viewport": "desktop-1440x900",
+      "status": "passed",
+      "durationMs": 208,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-http-desktop.png"
+    },
+    {
+      "id": "T1-F17-04.portal.http.desktop",
+      "caseId": "T1-F17-04",
+      "tier": 1,
+      "style": "portal",
+      "deliveryMode": "http",
+      "viewport": "desktop-1440x900",
+      "status": "passed",
+      "durationMs": 165,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-http-desktop.png"
+    },
+    {
+      "id": "T1-F17-05.portal.http.desktop",
+      "caseId": "T1-F17-05",
+      "tier": 1,
+      "style": "portal",
+      "deliveryMode": "http",
+      "viewport": "desktop-1440x900",
+      "status": "passed",
+      "durationMs": 226,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-http-desktop.png"
+    },
+    {
+      "id": "T2-F17-01.portal.http.desktop",
+      "caseId": "T2-F17-01",
+      "tier": 2,
+      "style": "portal",
+      "deliveryMode": "http",
+      "viewport": "desktop-1440x900",
+      "status": "passed",
+      "durationMs": 36,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-http-desktop.png"
+    },
+    {
+      "id": "T2-F17-02.portal.http.desktop",
+      "caseId": "T2-F17-02",
+      "tier": 2,
+      "style": "portal",
+      "deliveryMode": "http",
+      "viewport": "desktop-1440x900",
+      "status": "passed",
+      "durationMs": 35,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-http-desktop.png"
+    },
+    {
+      "id": "T2-F17-03.portal.http.desktop",
+      "caseId": "T2-F17-03",
+      "tier": 2,
+      "style": "portal",
+      "deliveryMode": "http",
+      "viewport": "desktop-1440x900",
+      "status": "passed",
+      "durationMs": 35,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-http-desktop.png"
+    },
+    {
+      "id": "T2-F17-04.portal.http.desktop",
+      "caseId": "T2-F17-04",
+      "tier": 2,
+      "style": "portal",
+      "deliveryMode": "http",
+      "viewport": "desktop-1440x900",
+      "status": "passed",
+      "durationMs": 37,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-http-desktop.png"
+    },
+    {
+      "id": "T2-F17-05.portal.http.desktop",
+      "caseId": "T2-F17-05",
+      "tier": 2,
+      "style": "portal",
+      "deliveryMode": "http",
+      "viewport": "desktop-1440x900",
+      "status": "passed",
+      "durationMs": 413,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-http-desktop.png"
+    },
+    {
+      "id": "T3-16.portal.http.desktop",
+      "caseId": "T3-16",
+      "tier": 3,
+      "style": "portal",
+      "deliveryMode": "http",
+      "viewport": "desktop-1440x900",
+      "status": "passed",
+      "durationMs": 414,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-http-desktop.png"
+    },
+    {
+      "id": "T4-09.portal.http.desktop",
+      "caseId": "T4-09",
+      "tier": 4,
+      "style": "portal",
+      "deliveryMode": "http",
+      "viewport": "desktop-1440x900",
+      "status": "passed",
+      "durationMs": 447,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-http-desktop.png"
+    },
+    {
+      "id": "T1-F17-01.portal.http.mobile",
+      "caseId": "T1-F17-01",
+      "tier": 1,
+      "style": "portal",
+      "deliveryMode": "http",
+      "viewport": "mobile-390x844",
+      "status": "passed",
+      "durationMs": 37,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-http-mobile.png"
+    },
+    {
+      "id": "T1-F17-02.portal.http.mobile",
+      "caseId": "T1-F17-02",
+      "tier": 1,
+      "style": "portal",
+      "deliveryMode": "http",
+      "viewport": "mobile-390x844",
+      "status": "passed",
+      "durationMs": 35,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-http-mobile.png"
+    },
+    {
+      "id": "T1-F17-03.portal.http.mobile",
+      "caseId": "T1-F17-03",
+      "tier": 1,
+      "style": "portal",
+      "deliveryMode": "http",
+      "viewport": "mobile-390x844",
+      "status": "passed",
+      "durationMs": 183,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-http-mobile.png"
+    },
+    {
+      "id": "T1-F17-04.portal.http.mobile",
+      "caseId": "T1-F17-04",
+      "tier": 1,
+      "style": "portal",
+      "deliveryMode": "http",
+      "viewport": "mobile-390x844",
+      "status": "passed",
+      "durationMs": 167,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-http-mobile.png"
+    },
+    {
+      "id": "T1-F17-05.portal.http.mobile",
+      "caseId": "T1-F17-05",
+      "tier": 1,
+      "style": "portal",
+      "deliveryMode": "http",
+      "viewport": "mobile-390x844",
+      "status": "passed",
+      "durationMs": 176,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-http-mobile.png"
+    },
+    {
+      "id": "T2-F17-01.portal.http.mobile",
+      "caseId": "T2-F17-01",
+      "tier": 2,
+      "style": "portal",
+      "deliveryMode": "http",
+      "viewport": "mobile-390x844",
+      "status": "passed",
+      "durationMs": 35,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-http-mobile.png"
+    },
+    {
+      "id": "T2-F17-02.portal.http.mobile",
+      "caseId": "T2-F17-02",
+      "tier": 2,
+      "style": "portal",
+      "deliveryMode": "http",
+      "viewport": "mobile-390x844",
+      "status": "passed",
+      "durationMs": 36,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-http-mobile.png"
+    },
+    {
+      "id": "T2-F17-03.portal.http.mobile",
+      "caseId": "T2-F17-03",
+      "tier": 2,
+      "style": "portal",
+      "deliveryMode": "http",
+      "viewport": "mobile-390x844",
+      "status": "passed",
+      "durationMs": 36,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-http-mobile.png"
+    },
+    {
+      "id": "T2-F17-04.portal.http.mobile",
+      "caseId": "T2-F17-04",
+      "tier": 2,
+      "style": "portal",
+      "deliveryMode": "http",
+      "viewport": "mobile-390x844",
+      "status": "passed",
+      "durationMs": 35,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-http-mobile.png"
+    },
+    {
+      "id": "T2-F17-05.portal.http.mobile",
+      "caseId": "T2-F17-05",
+      "tier": 2,
+      "style": "portal",
+      "deliveryMode": "http",
+      "viewport": "mobile-390x844",
+      "status": "passed",
+      "durationMs": 393,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-http-mobile.png"
+    },
+    {
+      "id": "T3-16.portal.http.mobile",
+      "caseId": "T3-16",
+      "tier": 3,
+      "style": "portal",
+      "deliveryMode": "http",
+      "viewport": "mobile-390x844",
+      "status": "passed",
+      "durationMs": 381,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-http-mobile.png"
+    },
+    {
+      "id": "T4-09.portal.http.mobile",
+      "caseId": "T4-09",
+      "tier": 4,
+      "style": "portal",
+      "deliveryMode": "http",
+      "viewport": "mobile-390x844",
+      "status": "passed",
+      "durationMs": 426,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "errors": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\e2e\\screenshots\\portal-http-mobile.png"
+    }
+  ]
+}

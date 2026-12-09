@@ -1,0 +1,46 @@
+{
+  "pages": [
+    "pages/feed/index",
+    "pages/my-content/index",
+    "pages/profile/index",
+    "pages/login/index",
+    "pages/detail/index",
+    "pages/publish/index",
+    "pages/classmate/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "校园圈 · 发现",
+    "backgroundColor": "#F6F7F9",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#8A8A93",
+    "selectedColor": "#E11D48",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/feed/index",
+        "text": "发现",
+        "iconPath": "assets/tabs/feed.png",
+        "selectedIconPath": "assets/tabs/feed-active.png"
+      },
+      {
+        "pagePath": "pages/my-content/index",
+        "text": "我的",
+        "iconPath": "assets/tabs/mine.png",
+        "selectedIconPath": "assets/tabs/mine-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "个人",
+        "iconPath": "assets/tabs/profile.png",
+        "selectedIconPath": "assets/tabs/profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

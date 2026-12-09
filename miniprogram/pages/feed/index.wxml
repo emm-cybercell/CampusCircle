@@ -1,0 +1,181 @@
+<view class="cc-page cc-feed-page cc-safe-bottom">
+  <!-- Restrained Sticky Top Bar: Search + Filter + Publish + Tags -->
+  <view class="cc-feed-sticky">
+    <view class="cc-feed-topbar">
+      <view class="cc-search-wrap">
+        <image class="cc-search-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%2364748B'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Ccircle%20cx%3D'11'%20cy%3D'11'%20r%3D'7'%2F%3E%3Cpath%20d%3D'm20%2020-3.5-3.5'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
+        <input
+          class="cc-search-input"
+          value="{{semanticInput}}"
+          placeholder="A4 语义检索：如 期末图书馆复习"
+          confirm-type="search"
+          bindinput="onSemanticInput"
+          bindconfirm="onSemanticConfirm"
+        />
+        <view
+          wx:if="{{semanticInput}}"
+          class="cc-search-clear cc-pressable"
+          hover-class="cc-press-active"
+          hover-stay-time="120"
+          bindtap="onClearSemantic"
+        >
+          <text>✕</text>
+        </view>
+      </view>
+
+      <view class="cc-topbar-filter cc-pressable" hover-class="cc-press-active" hover-stay-time="120" bindtap="onOpenFilterSheet">
+        <text class="cc-topbar-filter-txt">筛选</text>
+        <text wx:if="{{activeFilterCount > 0}}" class="cc-filter-dot">{{activeFilterCount}}</text>
+      </view>
+
+      <button class="cc-btn cc-btn-primary cc-publish-cta" hover-class="cc-press-active" hover-stay-time="120" bindtap="onGoPublish">+ 发布</button>
+    </view>
+
+    <!-- Single-Line Horizontal Hot Tags Bar -->
+    <scroll-view class="cc-tags-bar" scroll-x="true" enable-flex="true" show-scrollbar="false">
+      <view class="cc-tags-inner">
+        <view
+          class="cc-tag-tab cc-pressable {{selectedTags.length === 0 ? 'is-active' : ''}}"
+          hover-class="cc-press-active"
+          hover-stay-time="120"
+          bindtap="onSelectAllTags"
+        >
+          <text>全部</text>
+        </view>
+        <view
+          wx:for="{{tagChips}}"
+          wx:key="tag"
+          class="cc-tag-tab cc-pressable {{item.active ? 'is-active' : ''}}"
+          hover-class="cc-press-active"
+          hover-stay-time="120"
+          data-tag="{{item.tag}}"
+          bindtap="onToggleTagChip"
+        >
+          <text>{{item.tag}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- Active Filter Summary Strip -->
+  <view class="cc-active-strip" wx:if="{{hasActiveFilter}}">
+    <view class="cc-active-strip-left">
+      <text class="cc-active-strip-txt">命中 {{total}} 条</text>
+      <text class="cc-active-mode {{searchMode === '关键词降级匹配' ? 'cc-active-mode--warn' : ''}}" wx:if="{{searchMode && searchMode !== 'none'}}">· A4 {{searchMode}}</text>
+    </view>
+    <view class="cc-active-clear cc-pressable" hover-class="cc-press-active" hover-stay-time="120" bindtap="onResetAllFilters">
+      <text>清空条件</text>
+    </view>
+  </view>
+
+  <!-- Loading Skeleton -->
+  <view wx:if="{{loading && posts.length === 0}}" class="cc-masonry-grid">
+    <view class="cc-masonry-col">
+      <cc-skeleton ratio="3:4" count="{{2}}" />
+    </view>
+    <view class="cc-masonry-col">
+      <cc-skeleton ratio="1:1" count="{{2}}" />
+    </view>
+  </view>
+
+  <!-- Error State -->
+  <view wx:elif="{{errorMsg && posts.length === 0}}" class="cc-card cc-empty-state">
+    <view class="cc-empty-icon">
+      <text>!</text>
+    </view>
+    <text class="cc-empty-title">动态加载失败</text>
+    <text class="cc-empty-desc">{{errorMsg}}</text>
+    <button class="cc-btn cc-btn-primary cc-empty-btn" bindtap="onRetryLoad">重新加载</button>
+  </view>
+
+  <!-- Empty State -->
+  <view wx:elif="{{posts.length === 0}}" class="cc-card cc-empty-state">
+    <view class="cc-empty-icon">
+      <text>✦</text>
+    </view>
+    <text class="cc-empty-title">{{hasActiveFilter ? '没有符合筛选条件的动态' : '班级圈暂无公开动态'}}</text>
+    <text class="cc-empty-desc">{{hasActiveFilter ? '试试放宽标签、日期或语义词条件' : '快来发第一条图文或短视频，开启班级日常'}}</text>
+    <button
+      wx:if="{{hasActiveFilter}}"
+      class="cc-btn cc-btn-outline cc-empty-btn"
+      bindtap="onResetAllFilters"
+    >
+      重置全部筛选
+    </button>
+    <button
+      wx:else
+      class="cc-btn cc-btn-primary cc-empty-btn"
+      bindtap="onGoPublish"
+    >
+      去发布动态
+    </button>
+  </view>
+
+  <!-- 2-Column Masonry Feed -->
+  <view wx:else class="cc-feed-body">
+    <view class="cc-masonry-grid">
+      <view class="cc-masonry-col">
+        <cc-feed-card
+          wx:for="{{leftList}}"
+          wx:key="id"
+          post="{{item}}"
+          bind:cardTap="onCardTap"
+          bind:authorTap="onAuthorTap"
+          bind:rateTap="onOpenRateSheet"
+          bind:likeTap="onToggleLike"
+        />
+      </view>
+      <view class="cc-masonry-col">
+        <cc-feed-card
+          wx:for="{{rightList}}"
+          wx:key="id"
+          post="{{item}}"
+          bind:cardTap="onCardTap"
+          bind:authorTap="onAuthorTap"
+          bind:rateTap="onOpenRateSheet"
+          bind:likeTap="onToggleLike"
+        />
+      </view>
+    </view>
+
+    <view class="cc-feed-footer">
+      <button
+        wx:if="{{hasMore}}"
+        class="cc-btn cc-btn-outline cc-load-more-btn"
+        hover-class="cc-press-active"
+        hover-stay-time="120"
+        loading="{{loadingMore}}"
+        bindtap="onLoadMore"
+      >
+        {{loadingMore ? '加载中…' : '加载更多动态'}}
+      </button>
+      <text wx:else class="cc-muted cc-feed-end">— 已展示软工2401 全部 {{total}} 条公开动态 —</text>
+    </view>
+  </view>
+
+  <!-- Filter & Rating Bottom Sheets -->
+  <cc-filter-sheet
+    visible="{{showFilterSheet}}"
+    hotTags="{{hotTags}}"
+    selectedTags="{{selectedTags}}"
+    datePreset="{{datePreset}}"
+    startDate="{{startDate}}"
+    endDate="{{endDate}}"
+    semanticQuery="{{semanticQuery}}"
+    resultCount="{{total}}"
+    bind:apply="onApplyFilter"
+    bind:reset="onResetFilter"
+    bind:close="onCloseFilterSheet"
+  />
+
+  <cc-rate-sheet
+    visible="{{showRateSheet}}"
+    postId="{{rateSheet.postId}}"
+    postExcerpt="{{rateSheet.postExcerpt}}"
+    avgRating="{{rateSheet.avgRating}}"
+    ratingCount="{{rateSheet.ratingCount}}"
+    myScore="{{rateSheet.myScore}}"
+    bind:confirm="onConfirmRate"
+    bind:close="onCloseRateSheet"
+  />
+</view>

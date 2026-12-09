@@ -1,0 +1,69 @@
+.cc-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  line-height: 1.3;
+  box-sizing: border-box;
+  border: 2rpx solid transparent;
+}
+
+.cc-pill--sm {
+  padding: 4rpx 12rpx;
+  gap: 6rpx;
+}
+
+.cc-pill__dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 999rpx;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.cc-pill__text {
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.cc-pill--sm .cc-pill__text {
+  font-size: 20rpx;
+}
+
+.cc-pill--pass {
+  background-color: #D1FAE5;
+  border-color: rgba(4, 120, 87, 0.16);
+  color: #047857;
+}
+
+.cc-pill--indigo {
+  background-color: #EEF2FF;
+  border-color: rgba(79, 70, 229, 0.16);
+  color: #4F46E5;
+}
+
+.cc-pill--review {
+  background-color: #FEF3C7;
+  border-color: rgba(146, 64, 14, 0.16);
+  color: #92400E;
+}
+
+.cc-pill--reject {
+  background-color: #FEE2E2;
+  border-color: rgba(185, 28, 28, 0.16);
+  color: #B91C1C;
+}
+
+.cc-pill--appeal {
+  background-color: #EEF2FF;
+  border-color: rgba(67, 56, 202, 0.18);
+  color: #4338CA;
+}
+
+.cc-pill--muted {
+  background-color: #F1F3F6;
+  border-color: rgba(82, 82, 91, 0.14);
+  color: #52525B;
+}

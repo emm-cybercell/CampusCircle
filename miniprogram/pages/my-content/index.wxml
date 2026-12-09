@@ -1,0 +1,197 @@
+<view class="cc-page cc-mine-page cc-safe-bottom">
+  <!-- Header Card -->
+  <view class="cc-card cc-mine-head">
+    <view class="cc-mine-head-info">
+      <text class="cc-h2">我的内容</text>
+      <text class="cc-muted">共 {{total}} 条 · 管理审核、编辑重审与申诉闭环</text>
+    </view>
+    <button class="cc-btn cc-btn-primary cc-mine-pub-btn" hover-class="cc-press-active" hover-stay-time="120" bindtap="onGoPublish">+ 发布</button>
+  </view>
+
+  <!-- Status Filter Tabs -->
+  <scroll-view class="cc-status-tabs" scroll-x="true" enable-flex="true" show-scrollbar="false">
+    <view class="cc-status-tabs-inner">
+      <view
+        wx:for="{{statusTabs}}"
+        wx:key="key"
+        class="cc-status-tab cc-pressable {{statusFilter === item.key ? 'is-active' : ''}}"
+        hover-class="cc-press-active"
+        hover-stay-time="120"
+        data-key="{{item.key}}"
+        bindtap="onSelectStatus"
+      >
+        <text>{{item.label}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- Loading Skeleton -->
+  <view wx:if="{{loading}}" class="cc-mine-list">
+    <cc-skeleton ratio="4:3" count="{{2}}" />
+  </view>
+
+  <!-- Error State -->
+  <view wx:elif="{{errorMsg}}" class="cc-card cc-empty-state">
+    <view class="cc-empty-icon">
+      <text>!</text>
+    </view>
+    <text class="cc-empty-title">加载失败</text>
+    <text class="cc-empty-desc">{{errorMsg}}</text>
+    <button class="cc-btn cc-btn-primary cc-mine-empty-btn" bindtap="onRetry">重新加载</button>
+  </view>
+
+  <!-- Empty State -->
+  <view wx:elif="{{posts.length === 0}}" class="cc-card cc-empty-state">
+    <view class="cc-empty-icon">
+      <text>✦</text>
+    </view>
+    <text class="cc-empty-title">当前分类暂无内容</text>
+    <text class="cc-empty-desc">切换上方状态标签或发布一条新的校园动态</text>
+    <button class="cc-btn cc-btn-primary cc-mine-empty-btn" bindtap="onGoPublish">去发布动态</button>
+  </view>
+
+  <!-- My Posts List -->
+  <view wx:else class="cc-mine-list">
+    <view class="cc-card cc-mine-card" wx:for="{{posts}}" wx:key="id">
+      <view class="cc-mine-main" data-post-id="{{item.id}}" bindtap="onOpenDetail">
+        <image
+          wx:if="{{item.thumbUrl}}"
+          class="cc-mine-thumb"
+          src="{{item.thumbUrl}}"
+          mode="aspectFill"
+        />
+        <view wx:else class="cc-mine-thumb cc-mine-thumb-text">
+          <text>{{item.mediaType === 'VIDEO' ? '▶' : '文'}}</text>
+        </view>
+
+        <view class="cc-mine-body">
+          <view class="cc-mine-top-row">
+            <cc-status-pill
+              status="{{item.status}}"
+              moderationStatus="{{item.moderationStatus}}"
+              appealStatus="{{item.appealStatus}}"
+              isDeleted="{{item.isDeleted}}"
+            />
+            <text class="cc-muted">{{item.createdDate}}</text>
+          </view>
+
+          <text class="cc-mine-content cc-text-clamp-2">{{item.content || '（多媒体动态）'}}</text>
+
+          <view class="cc-mine-meta-row">
+            <text class="cc-muted cc-mine-stat-txt">♥ {{item.likeCount || 0}} · ★ {{item.avgRatingText || '暂无'}} ·</text>
+            <image class="cc-mine-cmt-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%2364748B'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M21%2015a2%202%200%200%201-2%202H7l-4%204V5a2%202%200%200%201%202-2h14a2%202%200%200%201%202%202z'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
+            <text class="cc-muted cc-mine-stat-txt">{{item.commentCount || 0}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- Risk / Transcode / Appeal Notice -->
+      <view class="cc-mine-notice" wx:if="{{item.noticeLine}}">
+        <text class="cc-mine-notice-txt">{{item.noticeLine}}</text>
+      </view>
+
+      <!-- Action Row -->
+      <view class="cc-mine-actions">
+        <view class="cc-mine-act-btn cc-pressable" hover-class="cc-press-active" hover-stay-time="120" data-post-id="{{item.id}}" bindtap="onOpenDetail">
+          <text>详情</text>
+        </view>
+        <view
+          wx:if="{{item.canEdit}}"
+          class="cc-mine-act-btn cc-pressable"
+          hover-class="cc-press-active"
+          hover-stay-time="120"
+          data-post-id="{{item.id}}"
+          bindtap="onEditPost"
+        >
+          <text>编辑</text>
+        </view>
+        <view
+          wx:if="{{item.canAppeal}}"
+          class="cc-mine-act-btn is-indigo cc-pressable"
+          hover-class="cc-press-active"
+          hover-stay-time="120"
+          data-post-id="{{item.id}}"
+          bindtap="onOpenAppealSheet"
+        >
+          <text>发起申诉</text>
+        </view>
+        <view
+          wx:if="{{item.canDemoSettle}}"
+          class="cc-mine-act-btn is-indigo cc-pressable"
+          hover-class="cc-press-active"
+          hover-stay-time="120"
+          data-post-id="{{item.id}}"
+          bindtap="onDemoSettleModeration"
+        >
+          <text>模拟预审完成</text>
+        </view>
+        <view
+          wx:if="{{item.canDemoApproveAppeal}}"
+          class="cc-mine-act-btn is-indigo cc-pressable"
+          hover-class="cc-press-active"
+          hover-stay-time="120"
+          data-post-id="{{item.id}}"
+          bindtap="onDemoApproveAppeal"
+        >
+          <text>模拟申诉通过</text>
+        </view>
+        <view
+          wx:if="{{!item.isDeleted}}"
+          class="cc-mine-act-btn is-danger cc-pressable"
+          hover-class="cc-press-active"
+          hover-stay-time="120"
+          data-post-id="{{item.id}}"
+          bindtap="onDeletePost"
+        >
+          <text>删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Appeal Bottom Sheet -->
+  <view class="cc-sheet-mask" wx:if="{{showAppealSheet}}" bindtap="onCloseAppealSheet" catchtouchmove="noop">
+    <view class="cc-sheet-panel cc-appeal-panel" catchtap="noop">
+      <view class="cc-sheet-handle"></view>
+      <view class="cc-appeal-head">
+        <text class="cc-h2">发起复审申诉</text>
+        <view class="cc-appeal-close cc-pressable" hover-class="cc-press-active" hover-stay-time="120" bindtap="onCloseAppealSheet">
+          <text>✕</text>
+        </view>
+      </view>
+
+      <view class="cc-alert cc-alert-warn cc-appeal-risk" wx:if="{{appealTargetRisk}}">
+        <text>系统风险提示：{{appealTargetRisk}}</text>
+      </view>
+
+      <view class="cc-appeal-field">
+        <view class="cc-appeal-label-row">
+          <text class="cc-appeal-label">申诉理由（10–300 字）</text>
+          <text class="cc-muted">{{appealReason.length}} / 300</text>
+        </view>
+        <textarea
+          class="cc-textarea"
+          value="{{appealReason}}"
+          maxlength="300"
+          placeholder="请说明发布背景与合规依据，提交后将进入管理员复核队列…"
+          bindinput="onAppealInput"
+        />
+      </view>
+
+      <view class="cc-alert cc-alert-error cc-appeal-err" wx:if="{{appealError}}">
+        <text>{{appealError}}</text>
+      </view>
+
+      <view class="cc-appeal-footer">
+        <button class="cc-btn cc-btn-ghost cc-appeal-btn-half" bindtap="onCloseAppealSheet">取消</button>
+        <button
+          class="cc-btn cc-btn-primary cc-appeal-btn-half"
+          loading="{{submittingAppeal}}"
+          bindtap="onSubmitAppeal"
+        >
+          提交申诉
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,84 @@
+.cc-skel-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.cc-skel-card {
+  width: 100%;
+  background-color: #FFFFFF;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(24, 24, 27, 0.04);
+}
+
+.cc-skel-card--compact {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.cc-skel-media {
+  width: 100%;
+  background: linear-gradient(110deg, #ECEEF2 25%, #F6F7F9 45%, #ECEEF2 65%);
+  background-size: 220% 100%;
+  animation: ccShimmerWave 1.4s ease-in-out infinite;
+}
+
+.ratio-3-4 {
+  height: 464rpx;
+}
+
+.ratio-1-1 {
+  height: 348rpx;
+}
+
+.ratio-4-3 {
+  height: 261rpx;
+}
+
+.ratio-text {
+  height: 240rpx;
+}
+
+.cc-skel-body {
+  padding: 16rpx 16rpx 18rpx;
+}
+
+.cc-skel-line {
+  height: 24rpx;
+  border-radius: 8rpx;
+  background: linear-gradient(110deg, #ECEEF2 25%, #F6F7F9 45%, #ECEEF2 65%);
+  background-size: 220% 100%;
+  animation: ccShimmerWave 1.4s ease-in-out infinite;
+}
+
+.cc-skel-line--lg {
+  width: 92%;
+  margin-bottom: 12rpx;
+}
+
+.cc-skel-line--md {
+  width: 64%;
+  margin-bottom: 18rpx;
+}
+
+.cc-skel-line--sm {
+  width: 110rpx;
+  height: 20rpx;
+}
+
+.cc-skel-footer {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.cc-skel-avatar {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(110deg, #ECEEF2 25%, #F6F7F9 45%, #ECEEF2 65%);
+  background-size: 220% 100%;
+  animation: ccShimmerWave 1.4s ease-in-out infinite;
+}

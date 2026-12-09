@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "动态详情",
+  "usingComponents": {
+    "cc-status-pill": "/components/cc-status-pill/index",
+    "cc-rate-sheet": "/components/cc-rate-sheet/index"
+  }
+}

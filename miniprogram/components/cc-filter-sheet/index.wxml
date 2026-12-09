@@ -1,0 +1,78 @@
+<view class="cc-sheet-mask" wx:if="{{visible}}" bindtap="onMaskTap" catchtouchmove="noop">
+  <view class="cc-sheet-panel cc-filter-panel" catchtap="noop">
+    <view class="cc-sheet-handle"></view>
+    <view class="cc-filter-header">
+      <text class="cc-filter-title">多维筛选</text>
+      <view class="cc-filter-close cc-pressable" hover-class="cc-press-active" hover-stay-time="120" bindtap="onCloseTap">
+        <text class="cc-filter-close-txt">✕</text>
+      </view>
+    </view>
+
+    <scroll-view class="cc-filter-scroll" scroll-y="true">
+      <view class="cc-alert cc-alert-info cc-filter-a4" wx:if="{{semanticQuery}}">
+        <text>A4 语义检索词：「{{semanticQuery}}」（与下方条件取 AND 交集）</text>
+      </view>
+
+      <view class="cc-filter-section">
+        <text class="cc-filter-label">话题标签（多选）</text>
+        <view class="cc-filter-tags">
+          <view
+            wx:for="{{tagItems}}"
+            wx:key="tag"
+            class="cc-filter-pill cc-pressable {{item.active ? 'is-active' : ''}}"
+            hover-class="cc-press-active"
+            hover-stay-time="120"
+            data-tag="{{item.tag}}"
+            bindtap="onToggleTag"
+          >
+            <text>{{item.tag}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="cc-filter-section">
+        <text class="cc-filter-label">发布时间快捷选择</text>
+        <view class="cc-filter-tags">
+          <view
+            wx:for="{{datePresets}}"
+            wx:key="key"
+            class="cc-filter-pill cc-pressable {{draftDatePreset === item.key ? 'is-active' : ''}}"
+            hover-class="cc-press-active"
+            hover-stay-time="120"
+            data-preset="{{item.key}}"
+            bindtap="onSelectPreset"
+          >
+            <text>{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="cc-filter-section">
+        <text class="cc-filter-label">自定义日期区间</text>
+        <view class="cc-filter-dates">
+          <picker mode="date" value="{{draftStartDate}}" bindchange="onStartDateChange" class="cc-date-picker">
+            <view class="cc-date-box">
+              <text class="cc-date-cap">开始日期</text>
+              <text class="cc-date-val">{{draftStartDate || '不限'}}</text>
+            </view>
+          </picker>
+          <text class="cc-date-sep">至</text>
+          <picker mode="date" value="{{draftEndDate}}" bindchange="onEndDateChange" class="cc-date-picker">
+            <view class="cc-date-box">
+              <text class="cc-date-cap">结束日期</text>
+              <text class="cc-date-val">{{draftEndDate || '不限'}}</text>
+            </view>
+          </picker>
+        </view>
+        <view class="cc-alert cc-alert-warn cc-filter-warn" wx:if="{{dateSwappedNotice}}">
+          <text>{{dateSwappedNotice}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="cc-filter-footer">
+      <button class="cc-btn cc-btn-ghost cc-filter-reset" hover-class="cc-press-active" hover-stay-time="120" bindtap="onResetTap">重置</button>
+      <button class="cc-btn cc-btn-primary cc-filter-apply" hover-class="cc-press-active" hover-stay-time="120" bindtap="onApplyTap">查看 {{resultCount}} 条动态</button>
+    </view>
+  </view>
+</view>

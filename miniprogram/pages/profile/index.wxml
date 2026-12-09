@@ -1,0 +1,137 @@
+<view class="cc-page cc-profile-page cc-safe-bottom">
+  <!-- 1. Identity Card -->
+  <view class="cc-card cc-profile-hero" wx:if="{{user}}">
+    <image class="cc-profile-avatar" src="{{pendingAvatar || user.avatarUrl}}" mode="aspectFill" />
+    <view class="cc-profile-info">
+      <text class="cc-h2 cc-profile-name">{{user.nickname}}</text>
+      <view class="cc-profile-badges">
+        <text class="cc-readonly-badge">学号 {{user.studentNo}}</text>
+        <text class="cc-readonly-badge">{{user.className || '软工2401'}} · 只读</text>
+      </view>
+      <text class="cc-muted cc-profile-bio">{{user.bio || '暂未填写个人简介'}}</text>
+    </view>
+  </view>
+
+  <!-- 2. Edit Profile & Avatar Card -->
+  <view class="cc-card cc-profile-section">
+    <text class="cc-section-title">个人资料与头像</text>
+
+    <view class="cc-alert cc-alert-error cc-section-msg" wx:if="{{profileError}}">
+      <text>{{profileError}}</text>
+    </view>
+
+    <button class="cc-btn cc-btn-outline cc-avatar-upload-btn" loading="{{avatarLoading}}" bindtap="onChooseAvatar">
+      更换本地头像（<=5MB）
+    </button>
+
+    <text class="cc-sub-label">或选择校园预设头像</text>
+    <view class="cc-preset-grid">
+      <view
+        wx:for="{{presetAvatars}}"
+        wx:key="id"
+        class="cc-preset-item cc-pressable {{pendingAvatar === item.dataUri ? 'is-selected' : ''}}"
+        hover-class="cc-press-active"
+        hover-stay-time="120"
+        data-uri="{{item.dataUri}}"
+        bindtap="onSelectPresetAvatar"
+      >
+        <image class="cc-preset-img" src="{{item.dataUri}}" mode="aspectFill" />
+        <text class="cc-preset-label">{{item.label}}</text>
+      </view>
+    </view>
+
+    <view class="cc-field">
+      <text class="cc-sub-label">昵称（1–20 字）</text>
+      <input
+        class="cc-input"
+        value="{{nicknameDraft}}"
+        maxlength="20"
+        placeholder="请输入昵称"
+        bindinput="onNicknameInput"
+      />
+    </view>
+
+    <view class="cc-field">
+      <text class="cc-sub-label">个人简介（<=120 字）</text>
+      <textarea
+        class="cc-textarea cc-bio-textarea"
+        value="{{bioDraft}}"
+        maxlength="120"
+        placeholder="介绍一下自己、兴趣社团或学习方向"
+        bindinput="onBioInput"
+      />
+    </view>
+
+    <button class="cc-btn cc-btn-primary cc-save-btn" hover-class="cc-press-active" hover-stay-time="120" loading="{{savingProfile}}" disabled="{{savingProfile}}" bindtap="onSaveProfile">
+      {{savingProfile ? '保存中…' : '保存资料'}}
+    </button>
+  </view>
+
+  <!-- 3. Security & Account Card -->
+  <view class="cc-card cc-profile-section">
+    <text class="cc-section-title">账号安全</text>
+    <button class="cc-btn cc-btn-outline cc-sec-btn" hover-class="cc-press-active" hover-stay-time="120" bindtap="onOpenPwdSheet">
+      修改登录密码
+    </button>
+  </view>
+
+  <!-- 4. QA / Demo Tools Card -->
+  <view class="cc-card cc-profile-section">
+    <view class="cc-qa-head">
+      <text class="cc-section-title">演示与调试工具</text>
+      <text class="cc-mode-pill">{{useMock ? '当前：本地 Mock 离线引擎' : '当前：REST HTTP 联调模式'}}</text>
+    </view>
+
+    <view class="cc-qa-row">
+      <view class="cc-qa-text">
+        <text class="cc-qa-label">模拟 AI 超时降级</text>
+        <text class="cc-muted">开启后测试 A1/A2/A3/A4 超时回退策略</text>
+      </view>
+      <switch checked="{{aiTimeoutSimulated}}" color="#4F46E5" bindchange="onToggleAiTimeout" />
+    </view>
+
+    <button class="cc-btn cc-btn-ghost cc-reset-btn" bindtap="onResetDemoData">
+      重置演示数据
+    </button>
+  </view>
+
+  <!-- 5. Logout -->
+  <button class="cc-btn cc-btn-danger-soft cc-logout-btn" bindtap="onLogout">
+    退出登录
+  </button>
+
+  <!-- Voluntary Password Change Sheet -->
+  <view class="cc-sheet-mask" wx:if="{{showPwdSheet}}" bindtap="onClosePwdSheet" catchtouchmove="noop">
+    <view class="cc-sheet-panel" catchtap="noop">
+      <view class="cc-sheet-handle"></view>
+      <view class="cc-pwd-sheet-head">
+        <text class="cc-h2">修改登录密码</text>
+        <view class="cc-pwd-close cc-pressable" hover-class="cc-press-active" hover-stay-time="120" bindtap="onClosePwdSheet">
+          <text class="cc-pwd-close-txt">✕</text>
+        </view>
+      </view>
+
+      <view class="cc-alert cc-alert-error cc-section-msg" wx:if="{{pwdError}}">
+        <text>{{pwdError}}</text>
+      </view>
+
+      <view class="cc-field">
+        <text class="cc-sub-label">原密码</text>
+        <input class="cc-input" value="{{oldPassword}}" password="true" placeholder="请输入当前密码" bindinput="onOldPwdInput" />
+      </view>
+      <view class="cc-field">
+        <text class="cc-sub-label">新密码</text>
+        <input class="cc-input" value="{{newPassword}}" password="true" placeholder="至少 6 位，不能与原密码相同" bindinput="onNewPwdInput" />
+      </view>
+      <view class="cc-field">
+        <text class="cc-sub-label">确认新密码</text>
+        <input class="cc-input" value="{{confirmPassword}}" password="true" placeholder="请再次输入新密码" bindinput="onConfirmPwdInput" />
+      </view>
+
+      <view class="cc-pwd-sheet-footer">
+        <button class="cc-btn cc-btn-ghost cc-pwd-half" bindtap="onClosePwdSheet">取消</button>
+        <button class="cc-btn cc-btn-primary cc-pwd-half" loading="{{pwdSaving}}" bindtap="onSubmitPwdChange">保存新密码</button>
+      </view>
+    </view>
+  </view>
+</view>

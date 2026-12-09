@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "发布动态",
+  "usingComponents": {
+    "cc-ai-sheet": "/components/cc-ai-sheet/index",
+    "cc-status-pill": "/components/cc-status-pill/index"
+  }
+}

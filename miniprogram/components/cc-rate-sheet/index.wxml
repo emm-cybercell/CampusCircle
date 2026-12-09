@@ -1,0 +1,49 @@
+<view class="cc-sheet-mask" wx:if="{{visible}}" bindtap="onMaskTap" catchtouchmove="noop">
+  <view class="cc-sheet-panel cc-rate-panel" catchtap="noop">
+    <view class="cc-sheet-handle"></view>
+    <view class="cc-rate-header">
+      <view class="cc-rate-title-wrap">
+        <text class="cc-rate-title">为内容评分</text>
+        <text class="cc-rate-excerpt cc-text-clamp-2" wx:if="{{postExcerpt}}">{{postExcerpt}}</text>
+      </view>
+      <view class="cc-rate-close cc-pressable" hover-class="cc-press-active" hover-stay-time="120" bindtap="onCloseTap">
+        <text class="cc-rate-close-txt">✕</text>
+      </view>
+    </view>
+
+    <view class="cc-rate-stats">
+      <text class="cc-rate-stats-star">★</text>
+      <text class="cc-rate-stats-text">当前均分 {{avgText}}（{{ratingCount}} 人评分）</text>
+    </view>
+
+    <view class="cc-rate-stars">
+      <view
+        wx:for="{{stars}}"
+        wx:key="*this"
+        class="cc-rate-star-btn cc-pressable {{draftScore >= item ? 'is-active' : ''}}"
+        hover-class="cc-press-active"
+        hover-stay-time="120"
+        data-score="{{item}}"
+        bindtap="onSelectStar"
+      >
+        <text class="cc-rate-star-glyph">{{draftScore >= item ? '★' : '☆'}}</text>
+        <text class="cc-rate-star-num">{{item}}分</text>
+      </view>
+    </view>
+
+    <view class="cc-rate-label-row">
+      <text class="cc-rate-selected-label" wx:if="{{draftScore > 0}}">当前选择：{{draftScore}} 星（{{scoreLabels[draftScore - 1]}}）</text>
+      <text class="cc-rate-hint">一人一帖仅保留 1 条，点击可修改</text>
+    </view>
+
+    <button
+      class="cc-btn cc-btn-primary cc-rate-submit"
+      hover-class="cc-press-active"
+      hover-stay-time="120"
+      disabled="{{draftScore < 1}}"
+      bindtap="onConfirmTap"
+    >
+      {{draftScore > 0 ? ('确认评分（' + draftScore + ' 星）') : '请选择 1–5 星评分'}}
+    </button>
+  </view>
+</view>

@@ -1,0 +1,134 @@
+.cc-rate-panel {
+  padding-top: 16rpx;
+}
+
+.cc-rate-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.cc-rate-title-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.cc-rate-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #18181B;
+  margin-bottom: 6rpx;
+}
+
+.cc-rate-excerpt {
+  font-size: 24rpx;
+  color: var(--ink-muted, #64748B);
+}
+
+.cc-rate-close {
+  min-width: 88rpx;
+  min-height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999rpx;
+  background-color: #F1F3F6;
+  flex-shrink: 0;
+}
+
+.cc-rate-close-txt {
+  font-size: 28rpx;
+  color: #52525B;
+  font-weight: 600;
+}
+
+.cc-rate-stats {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 14rpx 20rpx;
+  border-radius: 16rpx;
+  background-color: #FEF3C7;
+  margin-bottom: 24rpx;
+}
+
+.cc-rate-stats-star {
+  font-size: 28rpx;
+  color: #B45309;
+}
+
+.cc-rate-stats-text {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #92400E;
+  font-variant-numeric: tabular-nums;
+}
+
+.cc-rate-stars {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12rpx 4rpx;
+  margin-bottom: 16rpx;
+}
+
+.cc-rate-star-btn {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 20rpx;
+  background-color: #F1F3F6;
+  color: var(--ink-muted, #64748B);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 2rpx solid transparent;
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 180ms ease;
+}
+
+.cc-rate-star-btn.is-active {
+  background-color: #FEF3C7;
+  color: #B45309;
+  border: 2rpx solid #F59E0B;
+  transform: translateY(-4rpx) scale(1.04);
+  box-shadow: 0 6rpx 16rpx rgba(180, 83, 9, 0.16);
+}
+
+.cc-rate-star-glyph {
+  font-size: 34rpx;
+  line-height: 1.1;
+}
+
+.cc-rate-star-num {
+  font-size: 20rpx;
+  font-weight: 600;
+  margin-top: 2rpx;
+}
+
+.cc-rate-label-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+  margin-bottom: 24rpx;
+}
+
+.cc-rate-selected-label {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #92400E;
+}
+
+.cc-rate-hint {
+  font-size: 24rpx;
+  color: var(--ink-muted, #64748B);
+}
+
+.cc-rate-submit {
+  width: 100%;
+  height: 88rpx;
+}

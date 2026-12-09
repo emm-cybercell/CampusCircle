@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "校园圈 · 发现",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "cc-feed-card": "/components/cc-feed-card/index",
+    "cc-skeleton": "/components/cc-skeleton/index",
+    "cc-filter-sheet": "/components/cc-filter-sheet/index",
+    "cc-rate-sheet": "/components/cc-rate-sheet/index"
+  }
+}

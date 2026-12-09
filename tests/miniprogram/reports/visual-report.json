@@ -1,0 +1,681 @@
+{
+  "runId": "2026-12-09T04:10:13.579Z",
+  "targetDir": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\miniprogram",
+  "browser": {
+    "id": "headless-shell",
+    "version": "156.0.8078.4",
+    "executablePath": "C:\\Users\\emm\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1248\\chrome-headless-shell-win64\\chrome-headless-shell.exe"
+  },
+  "summary": {
+    "totalPages": 15,
+    "passed": 15,
+    "failed": 0
+  },
+  "pages": [
+    {
+      "route": "pages/login/index",
+      "state": "default",
+      "passed": true,
+      "checks": {
+        "overflow": {
+          "passed": true,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "media": {
+          "passed": true,
+          "brokenImages": [],
+          "zeroMedia": []
+        },
+        "masonry": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "cards": {
+          "detected": false,
+          "count": 0,
+          "passed": true,
+          "failures": []
+        },
+        "touchTargets": {
+          "passed": true,
+          "checkedCount": 1,
+          "smallTargets": []
+        }
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": []
+      },
+      "failures": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-login-index.png"
+    },
+    {
+      "route": "pages/login/index",
+      "state": "forcePwd",
+      "passed": true,
+      "checks": {
+        "overflow": {
+          "passed": true,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "media": {
+          "passed": true,
+          "brokenImages": [],
+          "zeroMedia": []
+        },
+        "masonry": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "cards": {
+          "detected": false,
+          "count": 0,
+          "passed": true,
+          "failures": []
+        },
+        "touchTargets": {
+          "passed": true,
+          "checkedCount": 2,
+          "smallTargets": []
+        }
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": []
+      },
+      "failures": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-login-index--forcePwd.png"
+    },
+    {
+      "route": "pages/feed/index",
+      "state": "default",
+      "passed": true,
+      "checks": {
+        "overflow": {
+          "passed": true,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "media": {
+          "passed": true,
+          "brokenImages": [],
+          "zeroMedia": []
+        },
+        "masonry": {
+          "detected": true,
+          "passed": true,
+          "failures": [],
+          "metrics": {
+            "leftW": 180.97,
+            "rightW": 180.98,
+            "colGap": 7.27,
+            "leftPad": 10.39,
+            "rightPad": 10.39
+          }
+        },
+        "cards": {
+          "detected": true,
+          "count": 7,
+          "passed": true,
+          "failures": []
+        },
+        "touchTargets": {
+          "passed": true,
+          "checkedCount": 4,
+          "smallTargets": []
+        }
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": []
+      },
+      "failures": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-feed-index.png"
+    },
+    {
+      "route": "pages/feed/index",
+      "state": "showFilterSheet",
+      "passed": true,
+      "checks": {
+        "overflow": {
+          "passed": true,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "media": {
+          "passed": true,
+          "brokenImages": [],
+          "zeroMedia": []
+        },
+        "masonry": {
+          "detected": true,
+          "passed": true,
+          "failures": [],
+          "metrics": {
+            "leftW": 180.97,
+            "rightW": 180.98,
+            "colGap": 7.27,
+            "leftPad": 10.39,
+            "rightPad": 10.39
+          }
+        },
+        "cards": {
+          "detected": true,
+          "count": 7,
+          "passed": true,
+          "failures": []
+        },
+        "touchTargets": {
+          "passed": true,
+          "checkedCount": 21,
+          "smallTargets": []
+        }
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": []
+      },
+      "failures": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-feed-index--showFilterSheet.png"
+    },
+    {
+      "route": "pages/feed/index",
+      "state": "showRateSheet",
+      "passed": true,
+      "checks": {
+        "overflow": {
+          "passed": true,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "media": {
+          "passed": true,
+          "brokenImages": [],
+          "zeroMedia": []
+        },
+        "masonry": {
+          "detected": true,
+          "passed": true,
+          "failures": [],
+          "metrics": {
+            "leftW": 180.97,
+            "rightW": 180.98,
+            "colGap": 7.27,
+            "leftPad": 10.39,
+            "rightPad": 10.39
+          }
+        },
+        "cards": {
+          "detected": true,
+          "count": 7,
+          "passed": true,
+          "failures": []
+        },
+        "touchTargets": {
+          "passed": true,
+          "checkedCount": 13,
+          "smallTargets": []
+        }
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": []
+      },
+      "failures": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-feed-index--showRateSheet.png"
+    },
+    {
+      "route": "pages/my-content/index",
+      "state": "default",
+      "passed": true,
+      "checks": {
+        "overflow": {
+          "passed": true,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "media": {
+          "passed": true,
+          "brokenImages": [],
+          "zeroMedia": []
+        },
+        "masonry": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "cards": {
+          "detected": false,
+          "count": 0,
+          "passed": true,
+          "failures": []
+        },
+        "touchTargets": {
+          "passed": true,
+          "checkedCount": 4,
+          "smallTargets": []
+        }
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": []
+      },
+      "failures": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-my-content-index.png"
+    },
+    {
+      "route": "pages/my-content/index",
+      "state": "showAppealSheet",
+      "passed": true,
+      "checks": {
+        "overflow": {
+          "passed": true,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "media": {
+          "passed": true,
+          "brokenImages": [],
+          "zeroMedia": []
+        },
+        "masonry": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "cards": {
+          "detected": false,
+          "count": 0,
+          "passed": true,
+          "failures": []
+        },
+        "touchTargets": {
+          "passed": true,
+          "checkedCount": 6,
+          "smallTargets": []
+        }
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": []
+      },
+      "failures": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-my-content-index--showAppealSheet.png"
+    },
+    {
+      "route": "pages/profile/index",
+      "state": "default",
+      "passed": true,
+      "checks": {
+        "overflow": {
+          "passed": true,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "media": {
+          "passed": true,
+          "brokenImages": [],
+          "zeroMedia": []
+        },
+        "masonry": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "cards": {
+          "detected": false,
+          "count": 0,
+          "passed": true,
+          "failures": []
+        },
+        "touchTargets": {
+          "passed": true,
+          "checkedCount": 8,
+          "smallTargets": []
+        }
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": []
+      },
+      "failures": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-profile-index.png"
+    },
+    {
+      "route": "pages/profile/index",
+      "state": "showPwdSheet",
+      "passed": true,
+      "checks": {
+        "overflow": {
+          "passed": true,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "media": {
+          "passed": true,
+          "brokenImages": [],
+          "zeroMedia": []
+        },
+        "masonry": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "cards": {
+          "detected": false,
+          "count": 0,
+          "passed": true,
+          "failures": []
+        },
+        "touchTargets": {
+          "passed": true,
+          "checkedCount": 10,
+          "smallTargets": []
+        }
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": []
+      },
+      "failures": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-profile-index--showPwdSheet.png"
+    },
+    {
+      "route": "pages/detail/index",
+      "state": "default",
+      "passed": true,
+      "checks": {
+        "overflow": {
+          "passed": true,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "media": {
+          "passed": true,
+          "brokenImages": [],
+          "zeroMedia": []
+        },
+        "masonry": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "cards": {
+          "detected": false,
+          "count": 0,
+          "passed": true,
+          "failures": []
+        },
+        "touchTargets": {
+          "passed": true,
+          "checkedCount": 3,
+          "smallTargets": []
+        }
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": []
+      },
+      "failures": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-detail-index.png"
+    },
+    {
+      "route": "pages/detail/index",
+      "state": "showRateSheet",
+      "passed": true,
+      "checks": {
+        "overflow": {
+          "passed": true,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "media": {
+          "passed": true,
+          "brokenImages": [],
+          "zeroMedia": []
+        },
+        "masonry": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "cards": {
+          "detected": false,
+          "count": 0,
+          "passed": true,
+          "failures": []
+        },
+        "touchTargets": {
+          "passed": true,
+          "checkedCount": 12,
+          "smallTargets": []
+        }
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": []
+      },
+      "failures": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-detail-index--showRateSheet.png"
+    },
+    {
+      "route": "pages/publish/index",
+      "state": "default",
+      "passed": true,
+      "checks": {
+        "overflow": {
+          "passed": true,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "media": {
+          "passed": true,
+          "brokenImages": [],
+          "zeroMedia": []
+        },
+        "masonry": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "cards": {
+          "detected": false,
+          "count": 0,
+          "passed": true,
+          "failures": []
+        },
+        "touchTargets": {
+          "passed": true,
+          "checkedCount": 2,
+          "smallTargets": []
+        }
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": []
+      },
+      "failures": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-publish-index.png"
+    },
+    {
+      "route": "pages/publish/index",
+      "state": "showAiSheet",
+      "passed": true,
+      "checks": {
+        "overflow": {
+          "passed": true,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "media": {
+          "passed": true,
+          "brokenImages": [],
+          "zeroMedia": []
+        },
+        "masonry": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "cards": {
+          "detected": false,
+          "count": 0,
+          "passed": true,
+          "failures": []
+        },
+        "touchTargets": {
+          "passed": true,
+          "checkedCount": 10,
+          "smallTargets": []
+        }
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": []
+      },
+      "failures": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-publish-index--showAiSheet.png"
+    },
+    {
+      "route": "pages/classmate/index",
+      "state": "default",
+      "passed": true,
+      "checks": {
+        "overflow": {
+          "passed": true,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "media": {
+          "passed": true,
+          "brokenImages": [],
+          "zeroMedia": []
+        },
+        "masonry": {
+          "detected": true,
+          "passed": true,
+          "failures": [],
+          "metrics": {
+            "leftW": 180.97,
+            "rightW": 180.98,
+            "colGap": 7.27,
+            "leftPad": 10.39,
+            "rightPad": 10.39
+          }
+        },
+        "cards": {
+          "detected": true,
+          "count": 4,
+          "passed": true,
+          "failures": []
+        },
+        "touchTargets": {
+          "passed": true,
+          "checkedCount": 0,
+          "smallTargets": []
+        }
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": []
+      },
+      "failures": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-classmate-index.png"
+    },
+    {
+      "route": "pages/classmate/index",
+      "state": "rateSheet",
+      "passed": true,
+      "checks": {
+        "overflow": {
+          "passed": true,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "media": {
+          "passed": true,
+          "brokenImages": [],
+          "zeroMedia": []
+        },
+        "masonry": {
+          "detected": true,
+          "passed": true,
+          "failures": [],
+          "metrics": {
+            "leftW": 180.97,
+            "rightW": 180.98,
+            "colGap": 7.27,
+            "leftPad": 10.39,
+            "rightPad": 10.39
+          }
+        },
+        "cards": {
+          "detected": true,
+          "count": 4,
+          "passed": true,
+          "failures": []
+        },
+        "touchTargets": {
+          "passed": true,
+          "checkedCount": 9,
+          "smallTargets": []
+        }
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": []
+      },
+      "failures": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-classmate-index--rateSheet.png"
+    }
+  ]
+}

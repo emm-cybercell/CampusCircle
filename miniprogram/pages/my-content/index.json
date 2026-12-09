@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "我的内容",
+  "usingComponents": {
+    "cc-status-pill": "/components/cc-status-pill/index",
+    "cc-skeleton": "/components/cc-skeleton/index"
+  }
+}

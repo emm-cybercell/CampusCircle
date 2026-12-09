@@ -1,0 +1,53 @@
+{
+  "suiteName": "functional-test",
+  "runAt": "2026-12-09T04:10:09.584Z",
+  "summary": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0
+  },
+  "results": [
+    {
+      "name": "F01: 账号登录与强制改密 (40302) 解锁闭环",
+      "passed": true,
+      "durationMs": 6,
+      "error": null
+    },
+    {
+      "name": "F02: 个人资料修改与头像上传",
+      "passed": true,
+      "durationMs": 3,
+      "error": null
+    },
+    {
+      "name": "F03: Feed 双列瀑布流加载、标签/日期/A4 语义检索、点赞与 1-5 星评分",
+      "passed": true,
+      "durationMs": 5,
+      "error": null
+    },
+    {
+      "name": "F04: Detail 详情加载、一级与二级回复、DFA 42201 敏感词拦截",
+      "passed": true,
+      "durationMs": 3,
+      "error": null
+    },
+    {
+      "name": "F05: Publish AI A1/A2/A3、超时降级、图文与视频转码发布",
+      "passed": true,
+      "durationMs": 6,
+      "error": null
+    },
+    {
+      "name": "F06: My-Content 筛选、申诉闭环与软删除",
+      "passed": true,
+      "durationMs": 5,
+      "error": null
+    },
+    {
+      "name": "F07: Mock/HTTP 请求解耦与 BaseURL 动态切换",
+      "passed": true,
+      "durationMs": 1,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+<view class="cc-pill cc-pill--{{tone}} cc-pill--{{size}}">
+  <view class="cc-pill__dot"></view>
+  <text class="cc-pill__text">{{label}}</text>
+</view>

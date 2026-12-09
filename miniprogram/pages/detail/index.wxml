@@ -1,0 +1,278 @@
+<view class="cc-page cc-detail-page">
+  <!-- Loading Skeleton -->
+  <view wx:if="{{loading}}" class="cc-card cc-detail-skel">
+    <view class="cc-skel-row">
+      <view class="cc-skel-avatar"></view>
+      <view class="cc-skel-meta"></view>
+    </view>
+    <view class="cc-skel-media"></view>
+    <view class="cc-skel-line"></view>
+    <view class="cc-skel-line is-short"></view>
+  </view>
+
+  <!-- Error State -->
+  <view wx:elif="{{errorMsg}}" class="cc-card cc-empty-state">
+    <view class="cc-empty-icon">
+      <text>!</text>
+    </view>
+    <text class="cc-empty-title">无法加载动态详情</text>
+    <text class="cc-empty-desc">{{errorMsg}}</text>
+    <button class="cc-btn cc-btn-primary cc-back-btn" bindtap="onGoBack">返回发现页</button>
+  </view>
+
+  <!-- Detail Content -->
+  <view wx:elif="{{post}}" class="cc-detail-wrap">
+    <!-- Author Bar -->
+    <view class="cc-card cc-author-bar">
+      <view class="cc-author-left cc-pressable" hover-class="cc-press-active" hover-stay-time="120" bindtap="onAuthorTap">
+        <image
+          wx:if="{{post.authorAvatarUrl}}"
+          class="cc-detail-avatar"
+          src="{{post.authorAvatarUrl}}"
+          mode="aspectFill"
+        />
+        <view wx:else class="cc-detail-avatar cc-detail-avatar-fallback">
+          <text>{{authorInitial}}</text>
+        </view>
+        <view class="cc-author-meta">
+          <text class="cc-author-name">{{post.authorNickname || '同学'}}</text>
+          <text class="cc-muted">
+            {{post.createdDate}} {{post.createdTime}}{{post.editedAt ? ' · 已编辑' : ''}}
+          </text>
+        </view>
+      </view>
+
+      <cc-status-pill
+        wx:if="{{post.isDeleted || post.moderationStatus !== 'AUTO_PASS' || (post.appealStatus && post.appealStatus !== 'NONE')}}"
+        status="{{post.status}}"
+        moderationStatus="{{post.moderationStatus}}"
+        appealStatus="{{post.appealStatus}}"
+        isDeleted="{{post.isDeleted}}"
+      />
+      <view wx:else class="cc-class-chip cc-pressable" hover-class="cc-press-active" hover-stay-time="120" bindtap="onAuthorTap">
+        <text>TA 的主页 →</text>
+      </view>
+    </view>
+
+    <!-- Multi-image Carousel -->
+    <view class="cc-card cc-media-card" wx:if="{{normalizedType === 'image' && post.images.length > 0}}">
+      <view class="cc-swiper-wrap">
+        <swiper
+          class="cc-detail-swiper"
+          indicator-dots="{{post.images.length > 1}}"
+          indicator-color="rgba(255,255,255,0.45)"
+          indicator-active-color="#FFFFFF"
+          circular="{{post.images.length > 1}}"
+          bindchange="onSwiperChange"
+        >
+          <swiper-item wx:for="{{post.images}}" wx:key="*this">
+            <image
+              class="cc-detail-slide-img"
+              src="{{item}}"
+              mode="aspectFill"
+              data-index="{{index}}"
+              bindtap="onPreviewImage"
+            />
+          </swiper-item>
+        </swiper>
+        <view class="cc-slide-counter" wx:if="{{post.images.length > 1}}">
+          <text>{{currentSlide + 1}} / {{post.images.length}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Video Card with Transcode State -->
+    <view class="cc-card cc-media-card" wx:elif="{{normalizedType === 'video'}}">
+      <view class="cc-video-stage">
+        <image
+          wx:if="{{videoPoster}}"
+          class="cc-video-poster"
+          src="{{videoPoster}}"
+          mode="aspectFill"
+        />
+        <view class="cc-video-overlay">
+          <view wx:if="{{transcodeStatus === 'READY'}}" class="cc-video-ready-bar">
+            <view class="cc-video-pill">
+              <text>{{isPlayingVideo ? '▶ 模拟播放中' : '▶ 视频已就绪'}} · {{videoDurationText}}</text>
+            </view>
+            <button class="cc-btn cc-btn-primary cc-video-play-btn" bindtap="onToggleVideoPlay">
+              {{isPlayingVideo ? '暂停播放' : '点击播放视频'}}
+            </button>
+          </view>
+          <view wx:elif="{{transcodeStatus === 'FAILED'}}" class="cc-video-state-box">
+            <text class="cc-video-state-title">FFmpeg 视频转码失败</text>
+            <text class="cc-video-state-sub">可点击重试完成模拟转码</text>
+            <button wx:if="{{isMockMode}}" class="cc-btn cc-btn-primary cc-video-action-btn" bindtap="onDemoRetryTranscode">
+              模拟重新转码
+            </button>
+          </view>
+          <view wx:else class="cc-video-state-box">
+            <text class="cc-video-state-title">视频异步转码中（约 5–15s）</text>
+            <text class="cc-video-state-sub">首帧封面已先行就绪，不阻塞浏览</text>
+            <button wx:if="{{isMockMode}}" class="cc-btn cc-btn-indigo cc-video-action-btn" bindtap="onDemoCompleteTranscode">
+              模拟转码完成
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- A4 AI Summary Card -->
+    <view class="cc-card cc-a4-box" wx:if="{{post.aiSummary}}">
+      <view class="cc-a4-head cc-pressable" hover-class="cc-press-active" hover-stay-time="120" bindtap="onToggleAiSummary">
+        <text class="cc-a4-badge">AI 摘要 · A4</text>
+        <text class="cc-a4-toggle">{{aiSummaryExpanded ? '收起' : '展开'}}</text>
+      </view>
+      <text wx:if="{{aiSummaryExpanded}}" class="cc-a4-text">{{post.aiSummary}}</text>
+    </view>
+
+    <!-- Body Copy + Tags + Owner Moderation Feedback -->
+    <view class="cc-card cc-body-card">
+      <text class="cc-detail-content">{{post.content}}</text>
+
+      <view class="cc-detail-tags" wx:if="{{post.tags && post.tags.length > 0}}">
+        <text class="cc-detail-tag" wx:for="{{post.tags}}" wx:key="*this">{{item}}</text>
+      </view>
+
+      <!-- Owner Moderation / Appeal Info -->
+      <view
+        wx:if="{{isOwner && (post.moderationStatus !== 'AUTO_PASS' || (post.appealStatus && post.appealStatus !== 'NONE'))}}"
+        class="cc-owner-mod-box"
+      >
+        <text class="cc-owner-mod-title">审核与风控说明（{{post.dfaLevel || 'NONE'}} · 风险分 {{riskScoreText}}）</text>
+        <text class="cc-owner-mod-desc" wx:if="{{post.riskReason}}">{{post.riskReason}}</text>
+        <text class="cc-owner-mod-desc" wx:if="{{post.appealReply}}">复核答复：{{post.appealReply}}</text>
+      </view>
+
+      <!-- Owner Quick Actions -->
+      <view class="cc-owner-actions" wx:if="{{isOwner && !post.isDeleted}}">
+        <button class="cc-btn cc-btn-outline cc-owner-btn" hover-class="cc-press-active" hover-stay-time="120" bindtap="onEditPost">编辑动态</button>
+        <button class="cc-btn cc-btn-danger-soft cc-owner-btn" hover-class="cc-press-active" hover-stay-time="120" bindtap="onDeletePost">删除动态</button>
+      </view>
+    </view>
+
+    <!-- Separated Interaction Card: Like vs 1-5 Star Rating -->
+    <view class="cc-card cc-interact-card">
+      <view
+        class="cc-interact-like cc-pressable {{post.isLiked ? 'is-liked' : ''}}"
+        hover-class="cc-press-active"
+        hover-stay-time="120"
+        bindtap="onToggleLike"
+      >
+        <text class="cc-interact-heart">{{post.isLiked ? '♥' : '♡'}}</text>
+        <text class="cc-interact-like-txt">{{post.isLiked ? '已赞' : '点赞'}} {{post.likeCount || 0}}</text>
+      </view>
+
+      <view class="cc-interact-rate cc-pressable" hover-class="cc-press-active" hover-stay-time="120" bindtap="onOpenRateSheet">
+        <text class="cc-interact-star">★</text>
+        <view class="cc-interact-rate-meta">
+          <text class="cc-interact-rate-main">{{avgRatingText}}（{{post.ratingCount || 0}}人评分）</text>
+          <text class="cc-interact-rate-sub">{{post.myScore > 0 ? ('我的评分：' + post.myScore + ' 星 · 点击修改') : '点此打 1–5 分'}}</text>
+        </view>
+      </view>
+
+      <view class="cc-interact-comments">
+        <image class="cc-cmt-icon-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%2352525B'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M21%2015a2%202%200%200%201-2%202H7l-4%204V5a2%202%200%200%201%202-2h14a2%202%200%200%201%202%202z'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
+        <text class="cc-interact-cmt-num">{{commentCount}}</text>
+      </view>
+    </view>
+
+    <!-- Comments & 2-Level Replies -->
+    <view class="cc-card cc-comments-card">
+      <view class="cc-comments-head">
+        <text class="cc-comments-title">班级评论（{{commentCount}}）</text>
+        <text class="cc-muted">点击任意评论可回复</text>
+      </view>
+
+      <view wx:if="{{!post.comments || post.comments.length === 0}}" class="cc-comments-empty">
+        <text class="cc-muted">还没有同学评论，来抢个沙发吧</text>
+      </view>
+
+      <view wx:else class="cc-comment-list">
+        <view class="cc-comment-item" wx:for="{{post.comments}}" wx:key="id">
+          <view
+            class="cc-comment-row"
+            data-parent-id="{{item.id}}"
+            data-user-id="{{item.authorId}}"
+            data-nickname="{{item.authorNickname}}"
+            bindtap="onSelectReplyTarget"
+          >
+            <image
+              wx:if="{{item.authorAvatarUrl}}"
+              class="cc-cmt-avatar"
+              src="{{item.authorAvatarUrl}}"
+              mode="aspectFill"
+            />
+            <view class="cc-cmt-body">
+              <view class="cc-cmt-top">
+                <text class="cc-cmt-author">{{item.authorNickname}}</text>
+                <text class="cc-cmt-time">{{item.createdAt}}</text>
+              </view>
+              <text class="cc-cmt-text">{{item.content}}</text>
+            </view>
+          </view>
+
+          <!-- Level-2 Replies -->
+          <view class="cc-reply-list" wx:if="{{item.replies && item.replies.length > 0}}">
+            <view
+              class="cc-reply-row"
+              wx:for="{{item.replies}}"
+              wx:for-item="rep"
+              wx:key="id"
+              data-parent-id="{{item.id}}"
+              data-user-id="{{rep.authorId}}"
+              data-nickname="{{rep.authorNickname}}"
+              bindtap="onSelectReplyTarget"
+            >
+              <text class="cc-reply-author">{{rep.authorNickname}}</text>
+              <text class="cc-reply-to" wx:if="{{rep.replyToNickname}}"> 回复 @{{rep.replyToNickname}}</text>
+              <text class="cc-reply-text">：{{rep.content}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Fixed Bottom Comment Composer -->
+  <view class="cc-detail-dock" wx:if="{{post && !post.isDeleted && post.moderationStatus === 'AUTO_PASS'}}">
+    <view class="cc-alert cc-alert-error cc-dock-err" wx:if="{{commentError}}">
+      <text>{{commentError}}</text>
+    </view>
+    <view class="cc-reply-banner" wx:if="{{replyTarget}}">
+      <text class="cc-reply-banner-txt">正在回复 @{{replyTarget.nickname}}</text>
+      <view class="cc-reply-cancel" bindtap="onCancelReply">
+        <text>取消</text>
+      </view>
+    </view>
+    <view class="cc-dock-row">
+      <input
+        class="cc-input cc-dock-input"
+        value="{{commentInput}}"
+        placeholder="{{replyTarget ? ('回复 @' + replyTarget.nickname + '…') : '写下友善的班级评论…'}}"
+        maxlength="500"
+        bindinput="onCommentInput"
+        bindconfirm="onSubmitComment"
+      />
+      <button
+        class="cc-btn cc-btn-primary cc-dock-send"
+        loading="{{submittingComment}}"
+        bindtap="onSubmitComment"
+      >
+        发送
+      </button>
+    </view>
+  </view>
+
+  <!-- 1-5 Star Rating Bottom Sheet -->
+  <cc-rate-sheet
+    visible="{{showRateSheet}}"
+    postId="{{post.id}}"
+    postExcerpt="{{post.content}}"
+    avgRating="{{post.avgRating}}"
+    ratingCount="{{post.ratingCount}}"
+    myScore="{{post.myScore}}"
+    bind:confirm="onConfirmRate"
+    bind:close="onCloseRateSheet"
+  />
+</view>

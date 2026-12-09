@@ -1,0 +1,153 @@
+<view class="cc-page cc-login-page cc-safe-bottom">
+  <!-- Normal Closed-Circle Login View -->
+  <view wx:if="{{mode === 'login'}}" class="cc-login-wrap">
+    <view class="cc-card cc-login-hero">
+      <view class="cc-login-brand-row">
+        <view class="cc-login-logo">
+          <text class="cc-login-logo-txt">CC</text>
+        </view>
+        <view class="cc-login-brand-meta">
+          <text class="cc-h1 cc-login-title">校园圈 CampusCircle</text>
+          <view class="cc-login-class-pill">
+            <text class="cc-login-class-txt">软工2401 · 封闭班级圈</text>
+          </view>
+        </view>
+      </view>
+      <text class="cc-muted cc-login-subtitle">仅限班级实名同学凭学号登录使用，记录与分享真实校园日常。</text>
+    </view>
+
+    <view class="cc-card cc-login-card">
+      <view class="cc-alert cc-alert-warn cc-login-notice" wx:if="{{revokedNotice}}">
+        <text>{{revokedNotice}}</text>
+      </view>
+      <view class="cc-alert cc-alert-error cc-login-notice" wx:if="{{errorMsg}}">
+        <text>{{errorMsg}}</text>
+      </view>
+
+      <view class="cc-form-field">
+        <text class="cc-field-label">学号</text>
+        <input
+          class="cc-input"
+          value="{{studentNo}}"
+          placeholder="请输入学号（如 20240801）"
+          confirm-type="next"
+          bindinput="onStudentNoInput"
+        />
+      </view>
+
+      <view class="cc-form-field">
+        <text class="cc-field-label">登录密码</text>
+        <input
+          class="cc-input"
+          value="{{password}}"
+          password="true"
+          placeholder="请输入登录密码"
+          confirm-type="done"
+          bindinput="onPasswordInput"
+          bindconfirm="onSubmitLogin"
+        />
+      </view>
+
+      <button class="cc-btn cc-btn-primary cc-login-submit" hover-class="cc-press-active" hover-stay-time="120" loading="{{loading}}" disabled="{{loading}}" bindtap="onSubmitLogin">
+        {{loading ? '登录验证中…' : '登录校园圈'}}
+      </button>
+
+      <view class="cc-login-help-row">
+        <view class="cc-forgot-btn cc-pressable" hover-class="cc-press-active" hover-stay-time="120" bindtap="onToggleResetTip">
+          <text class="cc-forgot-txt">忘记密码？</text>
+        </view>
+      </view>
+
+      <view class="cc-alert cc-alert-info cc-reset-tip" wx:if="{{showResetTip}}">
+        <text>封闭圈层不支持自助找回密码。请联系班级管理员在管理后台重置临时密码，重置后需使用临时密码登录并强制修改个人密码。</text>
+      </view>
+    </view>
+
+    <view class="cc-card cc-demo-card">
+      <view class="cc-demo-head">
+        <text class="cc-demo-title">软工2401 示范同学快捷填入</text>
+        <text class="cc-muted">默认演示密码：123456</text>
+      </view>
+      <view class="cc-demo-grid">
+        <view
+          wx:for="{{demoAccounts}}"
+          wx:key="id"
+          class="cc-demo-pill cc-pressable {{studentNo === item.studentNo ? 'is-selected' : ''}}"
+          hover-class="cc-press-active"
+          hover-stay-time="120"
+          data-student-no="{{item.studentNo}}"
+          data-pwd="{{item.pwd}}"
+          bindtap="onSelectDemoAccount"
+        >
+          <view class="cc-demo-pill-top">
+            <text class="cc-demo-name">{{item.name}}</text>
+            <text class="cc-demo-tag">{{item.tag}}</text>
+          </view>
+          <text class="cc-demo-sno">{{item.studentNo}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Forced 40302 Password Change Lock Screen -->
+  <view wx:else class="cc-login-wrap">
+    <view class="cc-card cc-login-card">
+      <view class="cc-alert cc-alert-warn cc-login-notice cc-force-alert">
+        <text>40302 PWD_CHANGE_REQUIRED：检测到首次登录（或密码已被管理员重置），请先设置个人新密码以继续使用校园圈。</text>
+      </view>
+
+      <text class="cc-h2 cc-force-title">强制修改初始密码</text>
+      <text class="cc-muted cc-force-desc">当前账号：{{activeUserName}}（{{activeStudentNo}}）· 完成改密后自动进入发现页</text>
+
+      <view class="cc-alert cc-alert-error cc-login-notice" wx:if="{{pwdError}}">
+        <text>{{pwdError}}</text>
+      </view>
+
+      <view class="cc-form-field">
+        <text class="cc-field-label">原密码 / 临时密码</text>
+        <input
+          class="cc-input"
+          value="{{oldPassword}}"
+          password="true"
+          placeholder="请输入原密码（初始为 123456）"
+          bindinput="onOldPwdInput"
+        />
+      </view>
+
+      <view class="cc-form-field">
+        <text class="cc-field-label">设置新密码</text>
+        <input
+          class="cc-input"
+          value="{{newPassword}}"
+          password="true"
+          placeholder="至少 6 位，且不能与原密码相同"
+          bindinput="onNewPwdInput"
+        />
+      </view>
+
+      <view class="cc-form-field">
+        <text class="cc-field-label">确认新密码</text>
+        <input
+          class="cc-input"
+          value="{{confirmPassword}}"
+          password="true"
+          placeholder="请再次输入新密码"
+          bindinput="onConfirmPwdInput"
+          bindconfirm="onSubmitForcePwd"
+        />
+      </view>
+
+      <view class="cc-pwd-rules">
+        <text class="cc-muted">密码要求：至少 6 位 · 不能与原密码相同 · 两次输入一致</text>
+      </view>
+
+      <button class="cc-btn cc-btn-primary cc-login-submit" hover-class="cc-press-active" hover-stay-time="120" loading="{{pwdLoading}}" disabled="{{pwdLoading}}" bindtap="onSubmitForcePwd">
+        {{pwdLoading ? '保存密码中…' : '保存新密码并进入校园圈'}}
+      </button>
+
+      <button class="cc-btn cc-btn-ghost cc-switch-btn" hover-class="cc-press-active" hover-stay-time="120" bindtap="onSwitchAccount">
+        退出并切换其他同学账号
+      </button>
+    </view>
+  </view>
+</view>

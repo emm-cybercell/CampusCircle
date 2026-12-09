@@ -1,0 +1,9 @@
+{
+  "desc": "CampusCircle 校园圈封闭班级圈小程序索引配置",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

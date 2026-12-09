@@ -1,0 +1,237 @@
+{
+  "runId": "2026-12-09T04-26-28-924Z",
+  "suiteName": "verify-web-upgrade",
+  "browser": {
+    "id": "headless-shell",
+    "version": "156.0.8078.4",
+    "executablePath": "C:\\Users\\emm\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1248\\chrome-headless-shell-win64\\chrome-headless-shell.exe"
+  },
+  "filters": {
+    "mode": "both",
+    "viewport": "both"
+  },
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "durationMs": 31920
+  },
+  "results": [
+    {
+      "id": "web-upgrade.portal.file.desktop",
+      "target": "portal",
+      "deliveryMode": "file",
+      "viewport": "desktop-1440x900",
+      "passed": true,
+      "durationMs": 2255,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "error": null
+    },
+    {
+      "id": "web-upgrade.portal.file.mobile",
+      "target": "portal",
+      "deliveryMode": "file",
+      "viewport": "mobile-390x844",
+      "passed": true,
+      "durationMs": 2696,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "error": null
+    },
+    {
+      "id": "web-upgrade.portal.http.desktop",
+      "target": "portal",
+      "deliveryMode": "http",
+      "viewport": "desktop-1440x900",
+      "passed": true,
+      "durationMs": 3019,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "error": null
+    },
+    {
+      "id": "web-upgrade.portal.http.mobile",
+      "target": "portal",
+      "deliveryMode": "http",
+      "viewport": "mobile-390x844",
+      "passed": true,
+      "durationMs": 2979,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "error": null
+    },
+    {
+      "id": "web-upgrade.app.file.desktop",
+      "target": "app",
+      "deliveryMode": "file",
+      "viewport": "desktop-1440x900",
+      "passed": true,
+      "durationMs": 4861,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "error": null
+    },
+    {
+      "id": "web-upgrade.app.file.mobile",
+      "target": "app",
+      "deliveryMode": "file",
+      "viewport": "mobile-390x844",
+      "passed": true,
+      "durationMs": 5562,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "error": null
+    },
+    {
+      "id": "web-upgrade.app.http.desktop",
+      "target": "app",
+      "deliveryMode": "http",
+      "viewport": "desktop-1440x900",
+      "passed": true,
+      "durationMs": 4867,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "innerWidth": 1440,
+          "expectedWidth": 1440,
+          "limit": 1440,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "error": null
+    },
+    {
+      "id": "web-upgrade.app.http.mobile",
+      "target": "app",
+      "deliveryMode": "http",
+      "viewport": "mobile-390x844",
+      "passed": true,
+      "durationMs": 5393,
+      "audit": {
+        "consoleErrorCount": 0,
+        "pageErrorCount": 0,
+        "localRequestFailCount": 0,
+        "localBadResponseCount": 0,
+        "brokenImageCount": 0,
+        "zeroMediaCount": 0,
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "innerWidth": 390,
+          "expectedWidth": 390,
+          "limit": 390,
+          "hasOverflow": false
+        },
+        "overlapCount": 0,
+        "mobileSmallTapTargetCount": 0
+      },
+      "error": null
+    }
+  ]
+}

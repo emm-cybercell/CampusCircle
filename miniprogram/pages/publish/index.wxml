@@ -1,7 +1,10 @@
-<view class="cc-page cc-publish-page cc-safe-bottom">
+<view class="cc-page cc-publish-page cc-safe-bottom {{isDark ? 'cc-theme-dark' : ''}}">
   <!-- Edit Mode Notice -->
   <view class="cc-alert cc-alert-info cc-pub-banner" wx:if="{{editPostId}}">
-    <text>正在编辑动态 · 保存修改后将重新触发预审，原有评分与评论会保留</text>
+    <text>正在编辑动态 · 保存修改后将重新审核，原有评分与评论会保留</text>
+  </view>
+  <view class="cc-alert cc-alert-info cc-pub-banner" wx:elif="{{draftId}}">
+    <text>正在编辑草稿 · 可继续完善后发布或再次存入草稿箱</text>
   </view>
 
   <!-- Mode Selector Card -->
@@ -14,8 +17,8 @@
         data-mode="image"
         bindtap="onSwitchMediaMode"
       >
-        <image wx:if="{{mediaMode === 'image'}}" class="cc-mode-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%23E11D48'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Crect%20x%3D'3'%20y%3D'3'%20width%3D'18'%20height%3D'18'%20rx%3D'3'%2F%3E%3Ccircle%20cx%3D'8.5'%20cy%3D'8.5'%20r%3D'1.5'%2F%3E%3Cpath%20d%3D'm21%2015-5-5L5%2021'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
-        <image wx:else class="cc-mode-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%2352525B'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Crect%20x%3D'3'%20y%3D'3'%20width%3D'18'%20height%3D'18'%20rx%3D'3'%2F%3E%3Ccircle%20cx%3D'8.5'%20cy%3D'8.5'%20r%3D'1.5'%2F%3E%3Cpath%20d%3D'm21%2015-5-5L5%2021'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
+        <image wx:if="{{mediaMode === 'image'}}" class="cc-mode-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%230071E3'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Crect%20x%3D'3'%20y%3D'3'%20width%3D'18'%20height%3D'18'%20rx%3D'3'%2F%3E%3Ccircle%20cx%3D'8.5'%20cy%3D'8.5'%20r%3D'1.5'%2F%3E%3Cpath%20d%3D'm21%2015-5-5L5%2021'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
+        <image wx:else class="cc-mode-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%236E6E73'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Crect%20x%3D'3'%20y%3D'3'%20width%3D'18'%20height%3D'18'%20rx%3D'3'%2F%3E%3Ccircle%20cx%3D'8.5'%20cy%3D'8.5'%20r%3D'1.5'%2F%3E%3Cpath%20d%3D'm21%2015-5-5L5%2021'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
         <text>图文动态</text>
       </view>
       <view
@@ -25,8 +28,8 @@
         data-mode="video"
         bindtap="onSwitchMediaMode"
       >
-        <image wx:if="{{mediaMode === 'video'}}" class="cc-mode-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%23E11D48'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Crect%20x%3D'2'%20y%3D'5'%20width%3D'15'%20height%3D'14'%20rx%3D'2.5'%2F%3E%3Cpath%20d%3D'm17%2010%205-3v10l-5-3z'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
-        <image wx:else class="cc-mode-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%2352525B'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Crect%20x%3D'2'%20y%3D'5'%20width%3D'15'%20height%3D'14'%20rx%3D'2.5'%2F%3E%3Cpath%20d%3D'm17%2010%205-3v10l-5-3z'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
+        <image wx:if="{{mediaMode === 'video'}}" class="cc-mode-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%230071E3'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Crect%20x%3D'2'%20y%3D'5'%20width%3D'15'%20height%3D'14'%20rx%3D'2.5'%2F%3E%3Cpath%20d%3D'm17%2010%205-3v10l-5-3z'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
+        <image wx:else class="cc-mode-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%236E6E73'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Crect%20x%3D'2'%20y%3D'5'%20width%3D'15'%20height%3D'14'%20rx%3D'2.5'%2F%3E%3Cpath%20d%3D'm17%2010%205-3v10l-5-3z'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
         <text>短视频</text>
       </view>
       <view
@@ -36,9 +39,9 @@
         data-mode="text"
         bindtap="onSwitchMediaMode"
       >
-        <image wx:if="{{mediaMode === 'text'}}" class="cc-mode-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%23E11D48'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M12%2020h9'%2F%3E%3Cpath%20d%3D'M16.5%203.5a2.1%202.1%200%200%201%203%203L7%2019l-4%201%201-4Z'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
-        <image wx:else class="cc-mode-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%2352525B'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M12%2020h9'%2F%3E%3Cpath%20d%3D'M16.5%203.5a2.1%202.1%200%200%201%203%203L7%2019l-4%201%201-4Z'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
-        <text>纯文本</text>
+        <image wx:if="{{mediaMode === 'text'}}" class="cc-mode-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%230071E3'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M12%2020h9'%2F%3E%3Cpath%20d%3D'M16.5%203.5a2.1%202.1%200%200%201%203%203L7%2019l-4%201%201-4Z'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
+        <image wx:else class="cc-mode-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%236E6E73'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M12%2020h9'%2F%3E%3Cpath%20d%3D'M16.5%203.5a2.1%202.1%200%200%201%203%203L7%2019l-4%201%201-4Z'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
+        <text>纯文字</text>
       </view>
     </view>
 
@@ -60,11 +63,8 @@
           <text class="cc-img-add-txt">{{uploadedImages.length}}/9 选图</text>
         </view>
       </view>
-      <view class="cc-media-helper-row" wx:if="{{isMockMode && uploadedImages.length < 9}}">
+      <view class="cc-media-helper-row" wx:if="{{uploadedImages.length < 9}}">
         <text class="cc-muted">支持 JPG/PNG/WEBP，单张不超过 10MB</text>
-        <view class="cc-sample-link" bindtap="onAddSampleImage">
-          <text>+ 添加校园示例图</text>
-        </view>
       </view>
     </view>
 
@@ -90,22 +90,28 @@
         <text class="cc-vid-empty-title">点击选择校园短视频</text>
         <text class="cc-muted">支持 MP4/MOV/WEBM · 建议 60s 内（上限 120s / 50MB）</text>
       </view>
-      <view class="cc-media-helper-row" wx:if="{{isMockMode && !uploadedVideo}}">
-        <text class="cc-muted">无本地视频也可直接体验转码流转</text>
-        <view class="cc-sample-link" bindtap="onAddSampleVideo">
-          <text>+ 添加校园示例视频</text>
-        </view>
-      </view>
     </view>
 
     <!-- Pure Text Hint -->
     <view wx:else class="cc-text-mode-hint">
-      <text class="cc-muted">纯文本动态将以编辑感语录卡片样式呈现在双列瀑布流中</text>
+      <text class="cc-muted">纯文字卡片将以简洁排版呈现标题与正文摘录</text>
     </view>
   </view>
 
-  <!-- Copy Composer + AI Toolbar -->
+  <!-- Title & Body Composer + AI Toolbar -->
   <view class="cc-card cc-pub-card">
+    <view class="cc-pub-section-head">
+      <text class="cc-pub-label">动态标题</text>
+      <text class="cc-muted">{{title.length}} / 40</text>
+    </view>
+    <input
+      class="input-control cc-input cc-pub-title-input"
+      value="{{title}}"
+      maxlength="40"
+      placeholder="写一句吸引人的标题（最多 40 字）"
+      bindinput="onTitleInput"
+    />
+
     <view class="cc-pub-section-head">
       <text class="cc-pub-label">动态正文</text>
       <text class="cc-muted">{{content.length}} / 1000</text>
@@ -118,19 +124,19 @@
       bindinput="onContentInput"
     />
 
-    <!-- Restrained AI Copilot Strip (A1 / A2 / A3) -->
+    <!-- Restrained AI Copilot Strip -->
     <view class="cc-ai-strip">
       <view class="cc-ai-chip cc-pressable" hover-class="cc-press-active" hover-stay-time="120" data-mode="a1" bindtap="onOpenAiSheet">
-        <image class="cc-ai-chip-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%234F46E5'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M12%203l1.9%205.1L19%2010l-5.1%201.9L12%2017l-1.9-5.1L5%2010l5.1-1.9z'%2F%3E%3Cpath%20d%3D'M19%203v4'%2F%3E%3Cpath%20d%3D'M17%205h4'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
-        <text>A1 扩写润色</text>
+        <image class="cc-ai-chip-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%230071E3'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M12%203l1.9%205.1L19%2010l-5.1%201.9L12%2017l-1.9-5.1L5%2010l5.1-1.9z'%2F%3E%3Cpath%20d%3D'M19%203v4'%2F%3E%3Cpath%20d%3D'M17%205h4'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
+        <text>AI 润色</text>
       </view>
       <view class="cc-ai-chip cc-pressable" hover-class="cc-press-active" hover-stay-time="120" data-mode="a2" bindtap="onOpenAiSheet">
-        <image class="cc-ai-chip-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%234F46E5'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M12%202H4a2%202%200%200%200-2%202v8l9.3%209.3a2%202%200%200%200%202.8%200l6.2-6.2a2%202%200%200%200%200-2.8Z'%2F%3E%3Ccircle%20cx%3D'7.5'%20cy%3D'7.5'%20r%3D'1.5'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
-        <text>A2 智能打标</text>
+        <image class="cc-ai-chip-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%230071E3'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M12%202H4a2%202%200%200%200-2%202v8l9.3%209.3a2%202%200%200%200%202.8%200l6.2-6.2a2%202%200%200%200%200-2.8Z'%2F%3E%3Ccircle%20cx%3D'7.5'%20cy%3D'7.5'%20r%3D'1.5'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
+        <text>智能标签</text>
       </view>
       <view class="cc-ai-chip cc-pressable" hover-class="cc-press-active" hover-stay-time="120" data-mode="a3" bindtap="onOpenAiSheet">
-        <image class="cc-ai-chip-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%234F46E5'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M12%2022s8-4%208-10V5l-8-3-8%203v7c0%206%208%2010%208%2010z'%2F%3E%3Cpath%20d%3D'm9%2012%202%202%204-4'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
-        <text>A3 合规预检</text>
+        <image class="cc-ai-chip-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%230071E3'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M12%2022s8-4%208-10V5l-8-3-8%203v7c0%206%208%2010%208%2010z'%2F%3E%3Cpath%20d%3D'm9%2012%202%202%204-4'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
+        <text>发布前检查</text>
       </view>
     </view>
   </view>
@@ -193,14 +199,25 @@
   <!-- Submit Footer -->
   <view class="cc-pub-actions">
     <button
+      wx:if="{{!editPostId}}"
+      class="cc-btn cc-btn-outline cc-pub-draft-btn"
+      hover-class="cc-press-active"
+      hover-stay-time="120"
+      loading="{{savingDraft}}"
+      disabled="{{savingDraft || submitting}}"
+      bindtap="onSaveDraft"
+    >
+      {{savingDraft ? '保存中…' : '存草稿'}}
+    </button>
+    <button
       class="cc-btn cc-btn-primary cc-pub-submit"
       hover-class="cc-press-active"
       hover-stay-time="120"
       loading="{{submitting}}"
-      disabled="{{submitting}}"
+      disabled="{{submitting || savingDraft}}"
       bindtap="onSubmitPost"
     >
-      {{submitting ? '提交中…' : (editPostId ? '保存并重新预审' : '发布动态')}}
+      {{submitting ? '提交中…' : (editPostId ? '保存修改' : '发布动态')}}
     </button>
   </view>
 
@@ -218,6 +235,7 @@
     a3Result="{{aiA3Result}}"
     noticeMsg="{{aiNoticeMsg}}"
     errorMsg="{{aiErrorMsg}}"
+    isDark="{{isDark}}"
     bind:toneChange="onAiToneChange"
     bind:runA1="onRunA1"
     bind:adoptA1="onAdoptA1"

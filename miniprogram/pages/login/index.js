@@ -2,6 +2,7 @@
 
 var api = require('../../services/api');
 var auth = require('../../utils/auth');
+var theme = require('../../utils/theme');
 var validator = require('../../utils/validator');
 
 var DEMO_ACCOUNTS = [
@@ -17,6 +18,7 @@ function getSafeApp() {
 
 var pageConfig = {
   data: {
+    isDark: false,
     mode: 'login',
     studentNo: '',
     password: '',
@@ -35,6 +37,7 @@ var pageConfig = {
   },
 
   onLoad: function (options) {
+    theme.applyPageTheme(this);
     var opts = options || {};
     var app = getSafeApp();
     if (app && typeof app.bootstrapSession === 'function') {
@@ -57,6 +60,7 @@ var pageConfig = {
   },
 
   onShow: function () {
+    theme.applyPageTheme(this);
     var user = auth.getCurrentUser();
     var mustPwd = auth.getMustChangePwd();
     if (mustPwd && user) {

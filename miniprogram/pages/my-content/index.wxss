@@ -1,28 +1,33 @@
 .cc-mine-page {
   display: flex;
   flex-direction: column;
-  gap: 16rpx;
+  gap: 14rpx;
 }
 
 .cc-mine-head {
-  padding: 22rpx 24rpx;
+  padding: 20rpx 24rpx;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16rpx;
 }
 
-.cc-mine-head-info {
-  display: flex;
-  flex-direction: column;
-  gap: 4rpx;
-  min-width: 0;
-  flex: 1;
+.cc-mine-summary {
+  width: 100%;
+  padding: 12rpx 20rpx;
+  border-radius: 14rpx;
+  background-color: #FFFFFF;
+  border: 2rpx solid rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
 }
 
-.cc-mine-pub-btn {
-  flex-shrink: 0;
-  min-width: 164rpx;
+.cc-mine-summary-txt {
+  display: block;
+  font-size: 24rpx;
+  line-height: 1.45;
+  color: #6E6E73;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .cc-status-tabs {
@@ -52,6 +57,7 @@
   font-weight: 500;
   color: #52525B;
   flex-shrink: 0;
+  white-space: nowrap;
   box-sizing: border-box;
 }
 
@@ -97,8 +103,8 @@
 }
 
 .cc-mine-thumb-text {
-  background-color: #EEF2FF;
-  color: #4F46E5;
+  background-color: rgba(0, 113, 227, 0.09);
+  color: #0071E3;
   font-size: 36rpx;
   font-weight: 700;
   display: flex;
@@ -121,6 +127,12 @@
   gap: 10rpx;
 }
 
+.cc-mine-date {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 22rpx;
+}
+
 .cc-mine-content {
   font-size: 27rpx;
   font-weight: 600;
@@ -136,6 +148,7 @@
 
 .cc-mine-stat-txt {
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .cc-mine-cmt-svg {
@@ -178,16 +191,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .cc-mine-act-btn.is-indigo {
-  background-color: #EEF2FF;
-  color: #4F46E5;
+  background-color: rgba(0, 113, 227, 0.09);
+  color: #0071E3;
 }
 
 .cc-mine-act-btn.is-danger {
-  background-color: #FEE2E2;
-  color: #B91C1C;
+  background-color: rgba(255, 59, 48, 0.1);
+  color: #FF3B30;
 }
 
 .cc-appeal-panel {
@@ -244,6 +259,79 @@
   padding-top: 4rpx;
 }
 
+button.cc-btn.cc-appeal-btn-half:not([size='mini']),
 .cc-appeal-btn-half {
   flex: 1;
+  width: auto;
+}
+
+.cc-theme-dark .cc-mine-summary {
+  background-color: #1C1C1E;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.cc-theme-dark .cc-mine-summary-txt {
+  color: #98989D;
+}
+
+.cc-theme-dark .cc-status-tab {
+  background-color: #1C1C1E;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #D1D1D6;
+}
+
+.cc-theme-dark .cc-status-tab.is-active {
+  background-color: #0A84FF;
+  border-color: #0A84FF;
+  color: #FFFFFF;
+}
+
+.cc-theme-dark .cc-mine-card {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.cc-theme-dark .cc-mine-thumb {
+  background-color: #2C2C2E;
+}
+
+.cc-theme-dark .cc-mine-thumb-text {
+  background-color: rgba(10, 132, 255, 0.18);
+  color: #0A84FF;
+}
+
+.cc-theme-dark .cc-mine-content,
+.cc-theme-dark .cc-appeal-label {
+  color: #F5F5F7;
+}
+
+.cc-theme-dark .cc-mine-notice {
+  background-color: #2C2C2E;
+}
+
+.cc-theme-dark .cc-mine-notice-txt {
+  color: #D1D1D6;
+}
+
+.cc-theme-dark .cc-mine-actions {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.cc-theme-dark .cc-mine-act-btn {
+  background-color: #2C2C2E;
+  color: #F5F5F7;
+}
+
+.cc-theme-dark .cc-mine-act-btn.is-indigo {
+  background-color: rgba(10, 132, 255, 0.18);
+  color: #0A84FF;
+}
+
+.cc-theme-dark .cc-mine-act-btn.is-danger {
+  background-color: rgba(255, 69, 58, 0.18);
+  color: #FF453A;
+}
+
+.cc-theme-dark .cc-appeal-close {
+  background-color: #2C2C2E;
+  color: #D1D1D6;
 }

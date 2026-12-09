@@ -1,31 +1,40 @@
 {
   "pages": [
     "pages/feed/index",
+    "pages/messages/index",
     "pages/my-content/index",
     "pages/profile/index",
     "pages/login/index",
     "pages/detail/index",
     "pages/publish/index",
-    "pages/classmate/index"
+    "pages/classmate/index",
+    "pages/chat/index"
   ],
   "window": {
-    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarBackgroundColor": "#F5F5F7",
     "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "校园圈 · 发现",
-    "backgroundColor": "#F6F7F9",
+    "navigationBarTitleText": "校园圈",
+    "backgroundColor": "#F5F5F7",
     "backgroundTextStyle": "dark"
   },
   "tabBar": {
-    "color": "#8A8A93",
-    "selectedColor": "#E11D48",
+    "custom": true,
+    "color": "#6E6E73",
+    "selectedColor": "#0071E3",
     "backgroundColor": "#FFFFFF",
-    "borderStyle": "white",
+    "borderStyle": "black",
     "list": [
       {
         "pagePath": "pages/feed/index",
         "text": "发现",
         "iconPath": "assets/tabs/feed.png",
         "selectedIconPath": "assets/tabs/feed-active.png"
+      },
+      {
+        "pagePath": "pages/messages/index",
+        "text": "消息",
+        "iconPath": "assets/tabs/messages.png",
+        "selectedIconPath": "assets/tabs/messages-active.png"
       },
       {
         "pagePath": "pages/my-content/index",

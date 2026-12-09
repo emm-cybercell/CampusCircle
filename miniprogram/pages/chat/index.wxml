@@ -1,0 +1,79 @@
+<view class="cc-page cc-chat-page {{isDark ? 'cc-theme-dark' : ''}}">
+  <!-- Peer Header -->
+  <view class="cc-card cc-chat-peer" wx:if="{{peer}}">
+    <view class="cc-chat-peer-left cc-pressable" bindtap="onOpenPeerProfile">
+      <image class="cc-chat-peer-avatar" src="{{peer.avatarUrl}}" mode="aspectFill" />
+      <view class="cc-chat-peer-meta">
+        <text class="cc-chat-peer-name">{{peer.nickname}}</text>
+        <text class="cc-muted cc-chat-peer-circle">{{peer.className || (thread && thread.peerCircle) || '校园同学'}}</text>
+      </view>
+    </view>
+    <view class="cc-chat-home-chip cc-pressable" bindtap="onOpenPeerProfile">
+      <text>TA 的主页 →</text>
+    </view>
+  </view>
+
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="cc-chat-loading">
+    <cc-skeleton ratio="4:3" count="{{2}}" isDark="{{isDark}}" />
+  </view>
+
+  <!-- Error -->
+  <view wx:elif="{{errorMsg}}" class="cc-card cc-empty-state">
+    <view class="cc-empty-icon">
+      <text>!</text>
+    </view>
+    <text class="cc-empty-title">无法进入对话</text>
+    <text class="cc-empty-desc">{{errorMsg}}</text>
+    <button class="cc-btn cc-btn-primary cc-chat-back-btn" bindtap="onGoBack">返回消息页</button>
+  </view>
+
+  <!-- Message Thread -->
+  <view wx:else class="cc-chat-list">
+    <view wx:if="{{messages.length === 0}}" class="cc-card cc-empty-state">
+      <text class="cc-empty-title">暂无聊天记录</text>
+      <text class="cc-empty-desc">发送一条友善的问候开启对话吧</text>
+    </view>
+
+    <block wx:else>
+      <view
+        wx:for="{{messages}}"
+        wx:key="id"
+        class="cc-chat-row {{item.isSelf ? 'is-self' : 'is-peer'}}"
+      >
+        <view class="cc-chat-bubble-wrap">
+          <view class="cc-chat-bubble">
+            <text class="cc-chat-bubble-txt">{{item.content}}</text>
+          </view>
+          <text class="cc-muted cc-chat-time">{{item.createdAt}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- Fixed Bottom Composer -->
+  <view class="cc-chat-dock" wx:if="{{!errorMsg}}">
+    <view class="cc-alert cc-alert-error cc-chat-err" wx:if="{{sendError}}">
+      <text>{{sendError}}</text>
+    </view>
+    <view class="cc-chat-dock-row">
+      <input
+        class="cc-input cc-chat-input"
+        value="{{inputText}}"
+        maxlength="500"
+        placeholder="输入私信内容…"
+        confirm-type="send"
+        bindinput="onInputChange"
+        bindconfirm="onSendMessage"
+      />
+      <button
+        class="cc-btn cc-btn-primary cc-chat-send-btn"
+        loading="{{sending}}"
+        disabled="{{sending}}"
+        bindtap="onSendMessage"
+      >
+        发送
+      </button>
+    </view>
+  </view>
+</view>

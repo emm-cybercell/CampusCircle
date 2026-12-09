@@ -27,6 +27,10 @@ body.wx-page {
   min-height: 844px;
   position: relative;
 }
+body.wx-page.is-dark {
+  background: #000000;
+  color: #F5F5F7;
+}
 body.wx-page.has-tabbar {
   padding-bottom: 62px;
 }
@@ -1178,12 +1182,83 @@ function renderWxmlFragment(wxmlText, data = {}, options = {}) {
   return { html: bodyHtml, warnings };
 }
 
-function renderTabBarHtml(appJson, currentRoute) {
-  if (!appJson || !appJson.tabBar || !Array.isArray(appJson.tabBar.list)) return '';
+function renderTabBarHtml(appJson, currentRoute, opts = {}) {
+  if (!appJson || !appJson.tabBar || !Array.isArray(appJson.tabBar.list)) {
+    return { html: '', extraStyles: [] };
+  }
   const list = appJson.tabBar.list;
   const normalizedRoute = String(currentRoute || '').replace(/^\/+/, '');
-  const isTabRoute = list.some((item) => item && String(item.pagePath).replace(/^\/+/, '') === normalizedRoute);
-  if (!isTabRoute) return '';
+  const tabIdx = list.findIndex((item) => item && String(item.pagePath).replace(/^\/+/, '') === normalizedRoute);
+  if (tabIdx === -1) {
+    return { html: '', extraStyles: [] };
+  }
+
+  const {
+    miniprogramDir = null,
+    runtime = null,
+    ctrl = null,
+    assetBaseUrl = null,
+    scale = DEFAULT_RPX_SCALE,
+    warnings = [],
+  } = opts;
+
+  if (appJson.tabBar.custom === true && miniprogramDir && runtime) {
+    const customWxmlPath = path.join(miniprogramDir, 'custom-tab-bar', 'index.wxml');
+    const customJsPath = path.join(miniprogramDir, 'custom-tab-bar', 'index.js');
+    if (fs.existsSync(customWxmlPath) && fs.existsSync(customJsPath)) {
+      const tabBarInst =
+        ctrl && ctrl.instance && typeof ctrl.instance.getTabBar === 'function'
+          ? ctrl.instance.getTabBar()
+          : null;
+      const isDark = Boolean(ctrl && ctrl.data && ctrl.data.isDark);
+      const unreadCount = Number(
+        ctrl && ctrl.data && ctrl.data.unreadCount !== undefined
+          ? ctrl.data.unreadCount
+          : (tabBarInst && tabBarInst.data && tabBarInst.data.unreadCount) || 0
+      );
+      const tbCtrl = runtime.mountComponent(
+        'custom-tab-bar/index',
+        { selected: tabIdx, isDark, unreadCount },
+        { fromDir: miniprogramDir }
+      );
+      const tbStyles = [];
+      const tbJson = fs.existsSync(tbCtrl.files.jsonPath)
+        ? JSON.parse(fs.readFileSync(tbCtrl.files.jsonPath, 'utf8').replace(/^\uFEFF/, ''))
+        : {};
+      const styleIsolation = tbJson.styleIsolation || 'isolated';
+      if (fs.existsSync(tbCtrl.files.wxssPath)) {
+        const tbWxss = fs.readFileSync(tbCtrl.files.wxssPath, 'utf8').replace(/^\uFEFF/, '');
+        tbStyles.push(
+          wxssToCss(tbWxss, {
+            filePath: tbCtrl.files.wxssPath,
+            miniprogramDir,
+            scopeSelector: styleIsolation === 'shared' ? null : '.wx-comp--custom-tab-bar',
+            scale,
+          })
+        );
+      }
+      const tbWxml = fs.readFileSync(tbCtrl.files.wxmlPath, 'utf8').replace(/^\uFEFF/, '');
+      const tbUsing = {
+        ...(appJson.usingComponents || {}),
+        ...(tbJson.usingComponents || {}),
+      };
+      const tbRendered = renderWxmlFragment(tbWxml, tbCtrl.data, {
+        currentWxmlPath: tbCtrl.files.wxmlPath,
+        miniprogramDir,
+        runtime,
+        usingComponents: tbUsing,
+        assetBaseUrl,
+        scale,
+        extraStyles: tbStyles,
+        warnings,
+      });
+      tbCtrl.detach();
+      return {
+        html: `<div class="wx-comp wx-comp--custom-tab-bar" data-component="custom-tab-bar">${tbRendered.html}</div>`,
+        extraStyles: tbStyles,
+      };
+    }
+  }
 
   const itemsHtml = list
     .map((item) => {
@@ -1193,7 +1268,7 @@ function renderTabBarHtml(appJson, currentRoute) {
     })
     .join('');
 
-  return `<nav class="wx-tabbar" role="tablist">${itemsHtml}</nav>`;
+  return { html: `<nav class="wx-tabbar" role="tablist">${itemsHtml}</nav>`, extraStyles: [] };
 }
 
 async function renderPageToHtml({
@@ -1267,6 +1342,21 @@ async function renderPageToHtml({
     componentOverrides,
   });
 
+  const tabBarRes = includeTabBar
+    ? renderTabBarHtml(appJson, ctrl.route, {
+        miniprogramDir: mpDir,
+        runtime,
+        ctrl,
+        assetBaseUrl,
+        scale,
+        warnings,
+      })
+    : { html: '', extraStyles: [] };
+  const tabBarHtml = tabBarRes.html;
+  for (const tbCss of tabBarRes.extraStyles || []) {
+    if (tbCss) extraStyles.push(tbCss);
+  }
+
   // Deduplicate component CSS chunks while preserving order
   const seenCss = new Set();
   for (const chunk of extraStyles) {
@@ -1277,7 +1367,7 @@ async function renderPageToHtml({
   }
 
   const fullCss = cssChunks.join('\n');
-  const tabBarHtml = includeTabBar ? renderTabBarHtml(appJson, ctrl.route) : '';
+  const isDark = Boolean(ctrl && ctrl.data && ctrl.data.isDark);
   const title =
     pageJson.navigationBarTitleText ||
     (appJson.window && appJson.window.navigationBarTitleText) ||
@@ -1291,7 +1381,7 @@ async function renderPageToHtml({
   <title>${escapeHtml(title)}</title>
   <style>${fullCss}</style>
 </head>
-<body class="wx-page${tabBarHtml ? ' has-tabbar' : ''}" data-route="${escapeAttr(ctrl.route)}">
+<body class="wx-page${tabBarHtml ? ' has-tabbar' : ''}${isDark ? ' is-dark' : ''}" data-route="${escapeAttr(ctrl.route)}">
   <main class="wx-page-root">${rendered.html}</main>
   ${tabBarHtml}
 </body>

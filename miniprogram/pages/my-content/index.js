@@ -2,6 +2,7 @@
 
 var env = require('../../config/env');
 var api = require('../../services/api');
+var theme = require('../../utils/theme');
 var validator = require('../../utils/validator');
 
 function getSafeApp() {
@@ -11,10 +12,12 @@ function getSafeApp() {
 var STATUS_TABS = [
   { key: 'ALL', label: '全部' },
   { key: 'AUTO_PASS', label: '已发布' },
+  { key: 'PRIVATE', label: '仅私密' },
   { key: 'PENDING_REVIEW', label: '待复核' },
   { key: 'REJECTED', label: '未通过' },
   { key: 'APPEAL_PENDING', label: '申诉中' },
-  { key: 'DELETED', label: '回收站' }
+  { key: 'DRAFT', label: '草稿箱' },
+  { key: 'DELETED', label: '已删除' }
 ];
 
 function decorateMyPost(raw, isMockMode) {
@@ -27,7 +30,9 @@ function decorateMyPost(raw, isMockMode) {
 
   var noticeLine = '';
   if (p.isDeleted) {
-    noticeLine = '已软删除（' + (p.deletedAt || '已留痕') + '），公共信息流不可见';
+    noticeLine = '已删除（' + (p.deletedAt || '已移除') + '），其他同学不可见，可随时恢复';
+  } else if (p.visibility === 'PRIVATE') {
+    noticeLine = '当前仅自己可见，不会展示在发现页或同学主页';
   } else if (p.appealStatus === 'PENDING') {
     noticeLine = '申诉复核中：' + (p.appealReason || '已提交管理员复核');
   } else if (p.appealReply) {
@@ -35,7 +40,7 @@ function decorateMyPost(raw, isMockMode) {
   } else if (p.moderationStatus !== 'AUTO_PASS' && p.riskReason) {
     noticeLine = p.riskReason;
   } else if (p.mediaType === 'VIDEO' && p.transcodeStatus && p.transcodeStatus !== 'READY') {
-    noticeLine = p.transcodeStatus === 'FAILED' ? '视频转码失败，可进入详情重试' : '视频异步转码中（5–15s）';
+    noticeLine = p.transcodeStatus === 'FAILED' ? '视频处理失败，请进入详情查看' : '视频处理中';
   }
 
   var canEdit = !p.isDeleted && p.moderationStatus !== 'REJECTED' && p.appealStatus !== 'PENDING';
@@ -43,19 +48,47 @@ function decorateMyPost(raw, isMockMode) {
     (p.moderationStatus === 'REJECTED' || p.moderationStatus === 'PENDING_REVIEW') &&
     p.appealStatus !== 'PENDING' &&
     (Number(p.appealCount) || 0) < 2;
+  var canToggleVisibility = !p.isDeleted && p.moderationStatus === 'AUTO_PASS';
+  var pillStatus = p.status || '';
+  if (!p.isDeleted && p.visibility === 'PRIVATE' && p.moderationStatus === 'AUTO_PASS') {
+    pillStatus = 'PRIVATE';
+  }
 
+  p.isDraft = false;
+  p.pillStatus = pillStatus;
   p.thumbUrl = thumbUrl;
   p.avgRatingText = ratingCount > 0 && avgRating > 0 ? avgRating.toFixed(1) : '暂无';
   p.noticeLine = noticeLine;
   p.canEdit = canEdit;
   p.canAppeal = canAppeal;
+  p.canRestore = Boolean(p.isDeleted);
+  p.canToggleVisibility = canToggleVisibility;
   p.canDemoSettle = Boolean(isMockMode && !p.isDeleted && p.moderationStatus === 'PENDING_MOD');
   p.canDemoApproveAppeal = Boolean(isMockMode && !p.isDeleted && p.appealStatus === 'PENDING');
   return p;
 }
 
+function decorateDraft(raw) {
+  var d = Object.assign({}, raw || {});
+  var images = Array.isArray(d.images) ? d.images : [];
+  var video = d.video || null;
+  var thumbUrl = d.coverUrl || images[0] || (video && (video.posterUri || video.thumbUrl)) || '';
+  return Object.assign({}, d, {
+    isDraft: true,
+    status: 'DRAFT',
+    pillStatus: 'DRAFT',
+    moderationStatus: 'DRAFT',
+    appealStatus: 'NONE',
+    isDeleted: false,
+    thumbUrl: thumbUrl,
+    createdDate: (d.updatedAt || '').slice(0, 10) || '草稿',
+    noticeLine: '草稿仅保存在本地草稿箱，支持继续编辑或立即发布'
+  });
+}
+
 var pageConfig = {
   data: {
+    isDark: false,
     statusTabs: STATUS_TABS,
     statusFilter: 'ALL',
     loading: true,
@@ -68,7 +101,13 @@ var pageConfig = {
     appealTargetRisk: '',
     appealReason: '',
     appealError: '',
-    submittingAppeal: false
+    submittingAppeal: false,
+    showDeleteModal: false,
+    deleteTargetId: ''
+  },
+
+  onLoad: function () {
+    theme.applyPageTheme(this, { selected: 2 });
   },
 
   onShow: function () {
@@ -78,7 +117,24 @@ var pageConfig = {
       if (!res.ok) return;
     }
     this.setData({ isMockMode: env.isMockMode() });
+    this.syncThemeAndTabBar();
     this.loadMyPosts();
+  },
+
+  syncThemeAndTabBar: function () {
+    var self = this;
+    var app = getSafeApp();
+    var cachedUnread = (app && app.globalData && Number(app.globalData.unreadCount)) || 0;
+    theme.applyPageTheme(this, { selected: 2, unreadCount: cachedUnread });
+    if (typeof api.getUnreadSummary === 'function') {
+      api.getUnreadSummary().then(function (sum) {
+        var totalUnread = (sum && Number(sum.totalUnread)) || 0;
+        if (app && app.globalData) {
+          app.globalData.unreadCount = totalUnread;
+        }
+        theme.applyPageTheme(self, { selected: 2, unreadCount: totalUnread });
+      }).catch(function () {});
+    }
   },
 
   noop: function () {},
@@ -86,9 +142,30 @@ var pageConfig = {
   loadMyPosts: function () {
     var self = this;
     var isMock = env.isMockMode();
+    var filter = this.data.statusFilter || 'ALL';
     this.setData({ loading: true, errorMsg: '', isMockMode: isMock });
+
+    if (filter === 'DRAFT') {
+      return api.getDrafts().then(function (res) {
+        var rawDrafts = (res && Array.isArray(res.list)) ? res.list : [];
+        var decorated = rawDrafts.map(decorateDraft);
+        self.setData({
+          loading: false,
+          posts: decorated,
+          total: (res && res.total !== undefined) ? res.total : decorated.length
+        });
+        return res;
+      }).catch(function (err) {
+        self.setData({
+          loading: false,
+          errorMsg: (err && err.message) || '加载草稿箱失败'
+        });
+        return null;
+      });
+    }
+
     return api.getMyPosts({
-      status: this.data.statusFilter,
+      status: filter,
       page: 1,
       size: 50
     }).then(function (res) {
@@ -117,7 +194,7 @@ var pageConfig = {
 
   onSelectStatus: function (e) {
     var key = (e && e.currentTarget && e.currentTarget.dataset && e.currentTarget.dataset.key) || 'ALL';
-    if (key === this.data.statusFilter) return;
+    if (key === this.data.statusFilter) return Promise.resolve();
     this.setData({ statusFilter: key });
     return this.loadMyPosts();
   },
@@ -129,8 +206,15 @@ var pageConfig = {
   },
 
   onOpenDetail: function (e) {
-    var postId = e && e.currentTarget && e.currentTarget.dataset && e.currentTarget.dataset.postId;
+    var ds = (e && e.currentTarget && e.currentTarget.dataset) || {};
+    var postId = ds.postId;
     if (!postId) return;
+    if (ds.isDraft) {
+      if (typeof wx !== 'undefined' && typeof wx.navigateTo === 'function') {
+        wx.navigateTo({ url: '/pages/publish/index?draftId=' + encodeURIComponent(postId) });
+      }
+      return;
+    }
     if (typeof wx !== 'undefined' && typeof wx.navigateTo === 'function') {
       wx.navigateTo({ url: '/pages/detail/index?id=' + encodeURIComponent(postId) });
     }
@@ -142,6 +226,104 @@ var pageConfig = {
     if (typeof wx !== 'undefined' && typeof wx.navigateTo === 'function') {
       wx.navigateTo({ url: '/pages/publish/index?editId=' + encodeURIComponent(postId) });
     }
+  },
+
+  onToggleVisibility: function (e) {
+    var self = this;
+    var ds = (e && e.currentTarget && e.currentTarget.dataset) || {};
+    var postId = ds.postId;
+    if (!postId) return Promise.resolve();
+    var currentVis = String(ds.visibility || 'PUBLIC').toUpperCase();
+    var nextVis = currentVis === 'PRIVATE' ? 'PUBLIC' : 'PRIVATE';
+    return api.setPostVisibility(postId, nextVis).then(function (res) {
+      var app = getSafeApp();
+      if (app && app.globalData) {
+        app.globalData.feedNeedsRefresh = true;
+      }
+      if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
+        wx.showToast({
+          title: nextVis === 'PRIVATE' ? '已设为仅私密' : '已设为公开',
+          icon: 'success'
+        });
+      }
+      return self.loadMyPosts().then(function () {
+        return res;
+      });
+    }).catch(function (err) {
+      if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
+        wx.showToast({ title: (err && err.message) || '切换可见状态失败', icon: 'none' });
+      }
+    });
+  },
+
+  onRestorePost: function (e) {
+    var self = this;
+    var postId = e && e.currentTarget && e.currentTarget.dataset && e.currentTarget.dataset.postId;
+    if (!postId) return Promise.resolve();
+    return api.restorePost(postId).then(function (res) {
+      var app = getSafeApp();
+      if (app && app.globalData) {
+        app.globalData.feedNeedsRefresh = true;
+      }
+      if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
+        wx.showToast({ title: '已恢复动态', icon: 'success' });
+      }
+      return self.loadMyPosts().then(function () {
+        return res;
+      });
+    }).catch(function (err) {
+      if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
+        wx.showToast({ title: (err && err.message) || '恢复失败', icon: 'none' });
+      }
+    });
+  },
+
+  onContinueDraft: function (e) {
+    var draftId = e && e.currentTarget && e.currentTarget.dataset && e.currentTarget.dataset.draftId;
+    if (!draftId) return;
+    if (typeof wx !== 'undefined' && typeof wx.navigateTo === 'function') {
+      wx.navigateTo({ url: '/pages/publish/index?draftId=' + encodeURIComponent(draftId) });
+    }
+  },
+
+  onPublishDraft: function (e) {
+    var self = this;
+    var draftId = e && e.currentTarget && e.currentTarget.dataset && e.currentTarget.dataset.draftId;
+    if (!draftId) return Promise.resolve();
+    return api.publishDraft(draftId).then(function (res) {
+      var app = getSafeApp();
+      if (app && app.globalData) {
+        app.globalData.feedNeedsRefresh = true;
+      }
+      if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
+        wx.showToast({ title: '草稿已发布', icon: 'success' });
+      }
+      return self.loadMyPosts().then(function () {
+        return res;
+      });
+    }).catch(function (err) {
+      if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
+        wx.showToast({ title: (err && err.message) || '发布草稿失败', icon: 'none' });
+      }
+    });
+  },
+
+  onDeleteDraft: function (e) {
+    var self = this;
+    var draftId = e && e.currentTarget && e.currentTarget.dataset && e.currentTarget.dataset.draftId;
+    if (!draftId) return Promise.resolve();
+    return api.deleteDraft(draftId).then(function (res) {
+      if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
+        wx.showToast({ title: '草稿已删除', icon: 'success' });
+      }
+      return self.loadMyPosts().then(function () {
+        return res;
+      });
+    }).catch(function (err) {
+      if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
+        wx.showToast({ title: (err && err.message) || '删除草稿失败', icon: 'none' });
+      }
+    });
   },
 
   onDeletePost: function (e) {
@@ -165,9 +347,9 @@ var pageConfig = {
     if (typeof wx !== 'undefined' && typeof wx.showModal === 'function') {
       return new Promise(function (resolve) {
         wx.showModal({
-          title: '确认软删除',
-          content: '删除后公共信息流将不再展示该动态，但会在回收站保留审计留痕。',
-          confirmColor: '#E11D48',
+          title: '确认删除',
+          content: '删除后该动态将不在校园圈展示，确认删除吗？',
+          confirmColor: '#FF3B30',
           success: function (res) {
             if (res && res.confirm) {
               doDelete().then(resolve).catch(resolve);
@@ -179,6 +361,24 @@ var pageConfig = {
       });
     }
     return doDelete();
+  },
+
+  onCancelDeleteModal: function () {
+    this.setData({ showDeleteModal: false, deleteTargetId: '' });
+  },
+
+  onConfirmDeleteModal: function () {
+    var self = this;
+    var postId = this.data.deleteTargetId;
+    this.setData({ showDeleteModal: false, deleteTargetId: '' });
+    if (!postId) return Promise.resolve();
+    return api.deletePost(postId).then(function () {
+      var app = getSafeApp();
+      if (app && app.globalData) {
+        app.globalData.feedNeedsRefresh = true;
+      }
+      return self.loadMyPosts();
+    });
   },
 
   onOpenAppealSheet: function (e) {

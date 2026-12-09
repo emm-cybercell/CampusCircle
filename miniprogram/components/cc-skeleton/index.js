@@ -24,6 +24,10 @@ var componentConfig = {
     compact: {
       type: Boolean,
       value: false
+    },
+    isDark: {
+      type: Boolean,
+      value: false
     }
   },
 

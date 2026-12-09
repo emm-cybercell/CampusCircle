@@ -3,6 +3,7 @@
 var env = require('../../config/env');
 var api = require('../../services/api');
 var format = require('../../utils/format');
+var theme = require('../../utils/theme');
 var validator = require('../../utils/validator');
 
 function getSafeApp() {
@@ -21,12 +22,16 @@ function buildHotTagItems(hotTags, selectedTags) {
 
 var pageConfig = {
   data: {
+    isDark: false,
     editPostId: '',
+    draftId: '',
+    savingDraft: false,
     isMockMode: true,
     mediaMode: 'image',
     uploadedImages: [],
     uploadedVideo: null,
     videoDurationText: '00:00',
+    title: '',
     content: '',
     tags: [],
     tagInput: '',
@@ -49,13 +54,18 @@ var pageConfig = {
   onLoad: function (options) {
     var opts = options || {};
     var editId = opts.editId || opts.id || '';
+    var draftId = editId ? '' : (opts.draftId || '');
     this.setData({
       editPostId: editId,
+      draftId: draftId,
       isMockMode: env.isMockMode()
     });
+    theme.applyPageTheme(this);
     this.loadHotTags();
     if (editId) {
       this.loadEditPost(editId);
+    } else if (draftId) {
+      this.loadDraft(draftId);
     }
   },
 
@@ -66,6 +76,67 @@ var pageConfig = {
       if (!res.ok) return;
     }
     this.setData({ isMockMode: env.isMockMode() });
+    theme.applyPageTheme(this);
+  },
+
+  loadDraft: function (draftId) {
+    var self = this;
+    return api.getDrafts().then(function (res) {
+      var list = (res && Array.isArray(res.list)) ? res.list : [];
+      var draft = null;
+      for (var i = 0; i < list.length; i += 1) {
+        if (list[i].id === draftId) {
+          draft = list[i];
+          break;
+        }
+      }
+      if (!draft) {
+        self.setData({ submitError: '草稿不存在或已被删除' });
+        return null;
+      }
+      var mt = String(draft.mediaType || 'TEXT').toLowerCase();
+      var mediaMode = mt === 'video' ? 'video' : ((mt === 'image' || mt === 'images') ? 'image' : 'text');
+      var mediaList = Array.isArray(draft.media) ? draft.media : [];
+      var imgs = [];
+      var vid = null;
+      if (mediaMode === 'image') {
+        if (mediaList.length > 0) {
+          imgs = mediaList.filter(function (m) { return m.kind === 'IMAGE'; });
+        } else if (Array.isArray(draft.images)) {
+          imgs = draft.images.map(function (u, i) {
+            return { mediaId: 'draft_img_' + i, kind: 'IMAGE', url: u, aspectRatio: draft.aspectRatio || '3:4' };
+          });
+        }
+      } else if (mediaMode === 'video') {
+        var vm = mediaList[0];
+        var dv = draft.video || {};
+        vid = {
+          mediaId: (vm && vm.mediaId) || 'draft_vid',
+          kind: 'VIDEO',
+          thumbUrl: (vm && vm.thumbUrl) || dv.posterUri || dv.posterUrl || draft.coverUrl || '',
+          title: dv.title || '校园短视频',
+          durationSec: dv.durationSec || dv.duration || 24,
+          transcodeStatus: dv.transcodeStatus || 'READY',
+          url: (vm && vm.url) || dv.url || ''
+        };
+      }
+      var tagList = Array.isArray(draft.tags) ? draft.tags.slice() : [];
+      self.setData({
+        draftId: draft.id,
+        mediaMode: mediaMode,
+        uploadedImages: imgs,
+        uploadedVideo: vid,
+        videoDurationText: vid ? format.formatDuration(vid.durationSec) : '00:00',
+        title: draft.title || '',
+        content: draft.content || '',
+        tags: tagList,
+        hotTagItems: buildHotTagItems(self.data.hotTags, tagList)
+      });
+      return draft;
+    }).catch(function (err) {
+      self.setData({ submitError: (err && err.message) || '加载草稿失败' });
+      return null;
+    });
   },
 
   loadHotTags: function () {
@@ -119,6 +190,7 @@ var pageConfig = {
         uploadedImages: imgs,
         uploadedVideo: vid,
         videoDurationText: vid ? format.formatDuration(vid.durationSec) : '00:00',
+        title: post.title || '',
         content: post.content || '',
         tags: tagList,
         hotTagItems: buildHotTagItems(self.data.hotTags, tagList)
@@ -268,6 +340,13 @@ var pageConfig = {
 
   onRemoveVideo: function () {
     this.setData({ uploadedVideo: null, videoDurationText: '00:00' });
+  },
+
+  onTitleInput: function (e) {
+    this.setData({
+      title: (e.detail && e.detail.value) || '',
+      submitError: ''
+    });
   },
 
   onContentInput: function (e) {
@@ -457,11 +536,12 @@ var pageConfig = {
     var self = this;
     if (this.data.submitting) return Promise.resolve();
 
+    var titleText = String(this.data.title || '').trim();
     var text = String(this.data.content || '').trim();
     var hasImages = this.data.mediaMode === 'image' && this.data.uploadedImages.length > 0;
     var hasVideo = this.data.mediaMode === 'video' && Boolean(this.data.uploadedVideo);
-    if (!text && !hasImages && !hasVideo) {
-      this.setData({ submitError: '请填写正文或添加图片/视频' });
+    if (!titleText && !text && !hasImages && !hasVideo) {
+      this.setData({ submitError: '请填写标题、正文或添加图片/视频' });
       return Promise.resolve({ ok: false });
     }
 
@@ -473,10 +553,14 @@ var pageConfig = {
     }
 
     var payload = {
+      title: titleText,
       content: text,
       tags: this.data.tags.slice(),
       mediaIds: mediaIds
     };
+    if (!this.data.editPostId && this.data.draftId) {
+      payload.draftId = this.data.draftId;
+    }
     if (hasImages && this.data.uploadedImages[0] && this.data.uploadedImages[0].aspectRatio) {
       payload.aspectRatio = this.data.uploadedImages[0].aspectRatio;
     }
@@ -508,6 +592,67 @@ var pageConfig = {
         submitError: (err && err.message) || '发布失败，请检查内容后重试'
       });
       return { ok: false, message: (err && err.message) || '发布失败' };
+    });
+  },
+
+  onSaveDraft: function () {
+    var self = this;
+    if (this.data.editPostId || this.data.savingDraft || this.data.submitting) {
+      return Promise.resolve({ ok: false });
+    }
+    var titleText = String(this.data.title || '').trim();
+    var text = String(this.data.content || '').trim();
+    var hasImages = this.data.mediaMode === 'image' && this.data.uploadedImages.length > 0;
+    var hasVideo = this.data.mediaMode === 'video' && Boolean(this.data.uploadedVideo);
+    if (!titleText && !text && !hasImages && !hasVideo) {
+      this.setData({ submitError: '请至少填写标题、正文或添加媒体后再保存草稿' });
+      return Promise.resolve({ ok: false });
+    }
+    var mediaIds = [];
+    var images = [];
+    var media = [];
+    var video = null;
+    if (hasImages) {
+      media = this.data.uploadedImages.slice();
+      mediaIds = media.map(function (m) { return m.mediaId; }).filter(Boolean);
+      images = media.map(function (m) { return m.url; }).filter(Boolean);
+    } else if (hasVideo) {
+      media = [this.data.uploadedVideo];
+      if (this.data.uploadedVideo.mediaId) {
+        mediaIds = [this.data.uploadedVideo.mediaId];
+      }
+      video = Object.assign({}, this.data.uploadedVideo);
+    }
+
+    var payload = {
+      draftId: this.data.draftId || undefined,
+      title: titleText,
+      content: text,
+      tags: this.data.tags.slice(),
+      mediaIds: mediaIds,
+      images: images,
+      video: video,
+      media: media,
+      aspectRatio: (hasImages && media[0] && media[0].aspectRatio) || (hasVideo ? '16:9' : '3:4')
+    };
+
+    this.setData({ savingDraft: true, submitError: '' });
+    return api.saveDraft(payload).then(function (res) {
+      var saved = (res && res.draft) || null;
+      self.setData({
+        savingDraft: false,
+        draftId: (saved && saved.id) || self.data.draftId
+      });
+      if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
+        wx.showToast({ title: '已存入草稿箱', icon: 'success' });
+      }
+      return { ok: true, draft: saved };
+    }).catch(function (err) {
+      self.setData({
+        savingDraft: false,
+        submitError: (err && err.message) || '保存草稿失败'
+      });
+      return { ok: false, message: (err && err.message) || '保存草稿失败' };
     });
   },
 

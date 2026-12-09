@@ -2,6 +2,7 @@
 
 var api = require('../../services/api');
 var format = require('../../utils/format');
+var theme = require('../../utils/theme');
 
 function getSafeApp() {
   return typeof getApp === 'function' ? getApp() : null;
@@ -47,6 +48,7 @@ function buildTagChips(hotTags, selectedTags) {
 var pageConfig = {
   data: {
     user: null,
+    isDark: false,
     loading: true,
     loadingMore: false,
     errorMsg: '',
@@ -81,6 +83,7 @@ var pageConfig = {
   },
 
   onLoad: function () {
+    theme.applyPageTheme(this, { selected: 0 });
     this.loadHotTags();
   },
 
@@ -91,6 +94,7 @@ var pageConfig = {
       if (!res.ok) return;
       this.setData({ user: res.user });
     }
+    this.syncThemeAndTabBar();
     var needsRefresh = !this.data._hasLoadedOnce || (app && app.globalData && app.globalData.feedNeedsRefresh);
     if (app && app.globalData && app.globalData.feedNeedsRefresh) {
       app.globalData.feedNeedsRefresh = false;
@@ -98,6 +102,29 @@ var pageConfig = {
     if (needsRefresh) {
       this.loadPosts({ append: false });
     }
+  },
+
+  syncThemeAndTabBar: function () {
+    var self = this;
+    var app = getSafeApp();
+    var cachedUnread = (app && app.globalData && Number(app.globalData.unreadCount)) || 0;
+    theme.applyPageTheme(this, { selected: 0, unreadCount: cachedUnread });
+    if (typeof api.getUnreadSummary === 'function') {
+      api.getUnreadSummary().then(function (sum) {
+        var totalUnread = (sum && Number(sum.totalUnread)) || 0;
+        if (app && app.globalData) {
+          app.globalData.unreadCount = totalUnread;
+        }
+        theme.applyPageTheme(self, { selected: 0, unreadCount: totalUnread });
+      }).catch(function () {});
+    }
+  },
+
+  onToggleTheme: function () {
+    var app = getSafeApp();
+    var unread = (app && app.globalData && Number(app.globalData.unreadCount)) || 0;
+    theme.toggleTheme(this);
+    theme.applyPageTheme(this, { selected: 0, unreadCount: unread });
   },
 
   onPullDownRefresh: function () {

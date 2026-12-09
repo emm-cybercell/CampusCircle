@@ -38,6 +38,10 @@ var componentConfig = {
     showRateTrigger: {
       type: Boolean,
       value: true
+    },
+    isDark: {
+      type: Boolean,
+      value: false
     }
   },
 
@@ -52,6 +56,7 @@ var componentConfig = {
     transcodeLabel: '',
     transcodeTone: 'warn',
     firstTag: '',
+    displayTitle: '',
     excerptText: '',
     authorName: '',
     authorAvatar: '',
@@ -118,6 +123,8 @@ var componentConfig = {
       var ratingCount = Number(p.ratingCount) || 0;
       var avgRating = Number(p.avgRating) || 0;
       var hasRating = ratingCount > 0 && avgRating > 0;
+      var cleanContent = String(p.content || '').trim();
+      var displayTitle = String(p.title || '').trim() || cleanContent.replace(/\s+/g, ' ').slice(0, 22) || '校园动态';
 
       this.setData({
         editorialThemeIndex: hashThemeIndex(p),
@@ -128,7 +135,8 @@ var componentConfig = {
         transcodeLabel: transcodeLabel,
         transcodeTone: transcodeTone,
         firstTag: tags[0] || '',
-        excerptText: String(p.content || '').trim(),
+        displayTitle: displayTitle,
+        excerptText: cleanContent,
         authorName: p.authorNickname || p.authorName || '同学',
         authorAvatar: p.authorAvatarUrl || p.authorAvatar || '',
         hasRating: hasRating,

@@ -4,7 +4,7 @@ var DEFAULTS = {
   USE_MOCK: true,
   MODE: 'mock',
   BASE_URL: 'https://api.campuscircle.example.edu',
-  CLASS_NAME: '软工2401',
+  CLASS_NAME: '计算机 2024 级',
   TIMEOUTS: {
     DEFAULT: 10000,
     A1_POLISH: 8000,

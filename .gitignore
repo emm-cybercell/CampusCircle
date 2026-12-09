@@ -20,3 +20,6 @@ npm-debug.log*
 *.log
 tmp/
 .temp/
+
+# WeChat DevTools local private config
+project.private.config.json

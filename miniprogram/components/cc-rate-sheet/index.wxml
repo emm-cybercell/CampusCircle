@@ -1,4 +1,4 @@
-<view class="cc-sheet-mask" wx:if="{{visible}}" bindtap="onMaskTap" catchtouchmove="noop">
+<view class="cc-sheet-mask {{isDark ? 'is-dark' : ''}}" wx:if="{{visible}}" bindtap="onMaskTap" catchtouchmove="noop">
   <view class="cc-sheet-panel cc-rate-panel" catchtap="noop">
     <view class="cc-sheet-handle"></view>
     <view class="cc-rate-header">

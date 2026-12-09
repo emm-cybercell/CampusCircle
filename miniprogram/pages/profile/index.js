@@ -3,16 +3,35 @@
 var env = require('../../config/env');
 var api = require('../../services/api');
 var auth = require('../../utils/auth');
+var theme = require('../../utils/theme');
 var validator = require('../../utils/validator');
 
 function getSafeApp() {
   return typeof getApp === 'function' ? getApp() : null;
 }
 
+var INTERACTION_TABS = [
+  { key: 'liked', label: '我赞过的' },
+  { key: 'favorited', label: '我收藏的' },
+  { key: 'commented', label: '我评论的' }
+];
+
 var pageConfig = {
   data: {
+    isDark: false,
     user: null,
     useMock: true,
+    followerCount: 0,
+    followingCount: 0,
+    interactionTabs: INTERACTION_TABS,
+    interactionTab: 'liked',
+    interactions: [],
+    interactionCounts: {
+      liked: 0,
+      favorited: 0,
+      commented: 0
+    },
+    interactionsLoading: false,
     presetAvatars: [],
     pendingAvatar: '',
     nicknameDraft: '',
@@ -29,13 +48,34 @@ var pageConfig = {
     pwdSaving: false
   },
 
+  onLoad: function () {
+    theme.applyPageTheme(this, { selected: 3 });
+  },
+
   onShow: function () {
     var app = getSafeApp();
     if (app && typeof app.ensureAuth === 'function') {
       var res = app.ensureAuth();
       if (!res.ok) return;
     }
+    this.syncThemeAndTabBar();
     this.syncProfileState();
+  },
+
+  syncThemeAndTabBar: function () {
+    var self = this;
+    var app = getSafeApp();
+    var cachedUnread = (app && app.globalData && Number(app.globalData.unreadCount)) || 0;
+    theme.applyPageTheme(this, { selected: 3, unreadCount: cachedUnread });
+    if (typeof api.getUnreadSummary === 'function') {
+      api.getUnreadSummary().then(function (sum) {
+        var totalUnread = (sum && Number(sum.totalUnread)) || 0;
+        if (app && app.globalData) {
+          app.globalData.unreadCount = totalUnread;
+        }
+        theme.applyPageTheme(self, { selected: 3, unreadCount: totalUnread });
+      }).catch(function () {});
+    }
   },
 
   syncProfileState: function () {
@@ -58,6 +98,93 @@ var pageConfig = {
     api.getAiTimeoutSimulated().then(function (flag) {
       self.setData({ aiTimeoutSimulated: Boolean(flag) });
     }).catch(function () {});
+
+    if (typeof api.getFollowList === 'function') {
+      api.getFollowList('me', 'followers').then(function (res) {
+        if (res) {
+          self.setData({
+            followerCount: Number(res.followersCount) || 0,
+            followingCount: Number(res.followingCount) || 0
+          });
+        }
+      }).catch(function () {});
+    }
+
+    this.loadInteractions(this.data.interactionTab);
+  },
+
+  loadInteractions: function (type) {
+    var self = this;
+    var targetType = type || this.data.interactionTab || 'liked';
+    if (typeof api.getMyInteractions !== 'function') {
+      return Promise.resolve();
+    }
+    this.setData({ interactionsLoading: true });
+    return api.getMyInteractions(targetType).then(function (res) {
+      var list = (res && Array.isArray(res.list)) ? res.list : [];
+      var counts = (res && res.counts) || { liked: 0, favorited: 0, commented: 0 };
+      self.setData({
+        interactionsLoading: false,
+        interactionTab: targetType,
+        interactions: list,
+        interactionCounts: counts
+      });
+      return res;
+    }).catch(function () {
+      self.setData({ interactionsLoading: false });
+      return null;
+    });
+  },
+
+  onSelectInteractionTab: function (e) {
+    var key = (e && e.currentTarget && e.currentTarget.dataset && e.currentTarget.dataset.key) || 'liked';
+    if (key === this.data.interactionTab) return Promise.resolve();
+    this.setData({ interactionTab: key });
+    return this.loadInteractions(key);
+  },
+
+  onOpenInteractionPost: function (e) {
+    var postId = e && e.currentTarget && e.currentTarget.dataset && e.currentTarget.dataset.postId;
+    if (!postId) return;
+    if (typeof wx !== 'undefined' && typeof wx.navigateTo === 'function') {
+      wx.navigateTo({ url: '/pages/detail/index?id=' + encodeURIComponent(postId) });
+    }
+  },
+
+  onOpenFollows: function (e) {
+    var sub = (e && e.currentTarget && e.currentTarget.dataset && e.currentTarget.dataset.sub) || 'followers';
+    var followTab = sub === 'followers' ? 'followers' : 'following';
+    var app = getSafeApp();
+    if (app && app.globalData) {
+      app.globalData.pendingMessagesTab = {
+        activeTab: 'follows',
+        followTab: followTab
+      };
+    }
+    if (typeof wx !== 'undefined' && typeof wx.switchTab === 'function') {
+      wx.switchTab({
+        url: '/pages/messages/index',
+        fail: function () {
+          if (typeof wx.navigateTo === 'function') {
+            wx.navigateTo({ url: '/pages/messages/index?tab=follows&sub=' + encodeURIComponent(followTab) });
+          }
+        }
+      });
+    } else if (typeof wx !== 'undefined' && typeof wx.navigateTo === 'function') {
+      wx.navigateTo({ url: '/pages/messages/index?tab=follows&sub=' + encodeURIComponent(followTab) });
+    }
+  },
+
+  onToggleDarkMode: function (e) {
+    var hasDetailVal = e && e.detail && typeof e.detail.value === 'boolean';
+    var nextMode = hasDetailVal
+      ? (e.detail.value ? 'dark' : 'light')
+      : (theme.isDark() ? 'light' : 'dark');
+    theme.setTheme(nextMode);
+    var app = getSafeApp();
+    var unread = (app && app.globalData && Number(app.globalData.unreadCount)) || 0;
+    theme.applyPageTheme(this, { selected: 3, unreadCount: unread });
+    return nextMode;
   },
 
   noop: function () {},
@@ -278,7 +405,7 @@ var pageConfig = {
       self.syncProfileState();
       if (typeof wx !== 'undefined') {
         if (typeof wx.showToast === 'function') {
-          wx.showToast({ title: '演示数据已重置', icon: 'success' });
+          wx.showToast({ title: '本地数据已恢复', icon: 'success' });
         }
         if (typeof wx.switchTab === 'function') {
           wx.switchTab({ url: '/pages/feed/index' });
@@ -287,7 +414,7 @@ var pageConfig = {
       return res;
     }).catch(function (err) {
       if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
-        wx.showToast({ title: (err && err.message) || '重置演示数据失败', icon: 'none' });
+        wx.showToast({ title: (err && err.message) || '恢复初始数据失败', icon: 'none' });
       }
     });
   },
@@ -296,8 +423,8 @@ var pageConfig = {
     var self = this;
     if (typeof wx !== 'undefined' && typeof wx.showModal === 'function') {
       wx.showModal({
-        title: '重置演示数据',
-        content: '将清空本地发布/评论/评分修改并恢复初始示例数据，确认继续？',
+        title: '恢复初始数据',
+        content: '将清空本地发布、评论与评分修改并恢复初始内容，确认继续？',
         success: function (res) {
           if (res && res.confirm) {
             self.performResetDemoData();

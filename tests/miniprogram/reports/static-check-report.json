@@ -1,15 +1,15 @@
 {
-  "runId": "20261209T041009Z",
+  "runId": "20261209T132823Z",
   "suiteName": "miniprogram-static-check",
   "reportDir": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\reports",
-  "startedAt": "2026-12-09T04:10:09.424Z",
-  "finishedAt": "2026-12-09T04:10:09.481Z",
+  "startedAt": "2026-12-09T13:28:23.134Z",
+  "finishedAt": "2026-12-09T13:28:23.207Z",
   "summary": {
     "total": 9,
     "passed": 9,
     "failed": 0,
     "skipped": 0,
-    "durationMs": 57.27
+    "durationMs": 73.57
   },
   "suites": [
     {
@@ -18,7 +18,7 @@
       "passed": 1,
       "failed": 0,
       "skipped": 0,
-      "durationMs": 0.27
+      "durationMs": 0.34
     },
     {
       "name": "Phase 2: Root app files (app.json, app.js, app.wxss)",
@@ -26,7 +26,7 @@
       "passed": 2,
       "failed": 0,
       "skipped": 0,
-      "durationMs": 2.18
+      "durationMs": 2.15
     },
     {
       "name": "Phase 3: Recursive page & component completeness",
@@ -34,7 +34,7 @@
       "passed": 1,
       "failed": 0,
       "skipped": 0,
-      "durationMs": 14.41
+      "durationMs": 17.88
     },
     {
       "name": "Phase 4: Forbidden cross-platform frameworks & UI libraries scan",
@@ -42,7 +42,7 @@
       "passed": 1,
       "failed": 0,
       "skipped": 0,
-      "durationMs": 24.6
+      "durationMs": 33.2
     },
     {
       "name": "Phase 5: All JSON files parseability",
@@ -50,7 +50,7 @@
       "passed": 1,
       "failed": 0,
       "skipped": 0,
-      "durationMs": 1.15
+      "durationMs": 0.99
     },
     {
       "name": "Phase 6: WXML balanced tags, comments & native binding checker",
@@ -58,7 +58,7 @@
       "passed": 1,
       "failed": 0,
       "skipped": 0,
-      "durationMs": 6.51
+      "durationMs": 7.04
     },
     {
       "name": "Phase 7: WXSS brace balance & @import validation",
@@ -66,7 +66,7 @@
       "passed": 1,
       "failed": 0,
       "skipped": 0,
-      "durationMs": 3.03
+      "durationMs": 4.72
     },
     {
       "name": "Phase 8: JS syntax check (CommonJS vm.Script)",
@@ -74,17 +74,17 @@
       "passed": 1,
       "failed": 0,
       "skipped": 0,
-      "durationMs": 4.95
+      "durationMs": 7.1
     }
   ],
   "results": [
     {
       "id": "T0001",
       "suite": "Phase 1: project.config.json",
-      "name": "project.config.json exists, is valid JSON, compileType=miniprogram, appid=touristappid",
+      "name": "project.config.json exists, is valid JSON, compileType=miniprogram, valid appid",
       "meta": {},
       "status": "passed",
-      "durationMs": 0.27,
+      "durationMs": 0.34,
       "error": null
     },
     {
@@ -102,7 +102,7 @@
       "name": "app.json defines valid pages, subpackages, and tabBar; app.js calls App()",
       "meta": {},
       "status": "passed",
-      "durationMs": 1.86,
+      "durationMs": 1.83,
       "error": null
     },
     {
@@ -111,7 +111,7 @@
       "name": "every registered page and referenced component has complete valid files",
       "meta": {},
       "status": "passed",
-      "durationMs": 14.41,
+      "durationMs": 17.88,
       "error": null
     },
     {
@@ -120,7 +120,7 @@
       "name": "zero uni-app, Taro, Vant, TDesign, WeUI, or Vue directives anywhere in target",
       "meta": {},
       "status": "passed",
-      "durationMs": 24.6,
+      "durationMs": 33.2,
       "error": null
     },
     {
@@ -129,7 +129,7 @@
       "name": "every .json file in target parses cleanly",
       "meta": {},
       "status": "passed",
-      "durationMs": 1.15,
+      "durationMs": 0.99,
       "error": null
     },
     {
@@ -138,7 +138,7 @@
       "name": "all .wxml files have balanced tags, closed comments, and valid native bindings",
       "meta": {},
       "status": "passed",
-      "durationMs": 6.51,
+      "durationMs": 7.04,
       "error": null
     },
     {
@@ -147,7 +147,7 @@
       "name": "all .wxss files have balanced braces and valid local imports",
       "meta": {},
       "status": "passed",
-      "durationMs": 3.03,
+      "durationMs": 4.72,
       "error": null
     },
     {
@@ -156,7 +156,7 @@
       "name": "all .js files compile cleanly as CommonJS modules",
       "meta": {},
       "status": "passed",
-      "durationMs": 4.95,
+      "durationMs": 7.1,
       "error": null
     }
   ],

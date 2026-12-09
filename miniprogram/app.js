@@ -2,9 +2,11 @@
 
 var env = require('./config/env');
 var auth = require('./utils/auth');
+var theme = require('./utils/theme');
 
 var TAB_PAGES = [
   'pages/feed/index',
+  'pages/messages/index',
   'pages/my-content/index',
   'pages/profile/index'
 ];
@@ -19,6 +21,9 @@ var appConfig = {
     aiTimeoutSimulated: false,
     simulateTranscodeFail: false,
     feedNeedsRefresh: false,
+    theme: 'light',
+    isDark: false,
+    unreadCount: 0,
     windowInfo: {
       statusBarHeight: 20,
       windowWidth: 390,
@@ -30,8 +35,37 @@ var appConfig = {
   },
 
   onLaunch: function () {
+    this.initTheme();
     this.refreshWindowInfo();
     this.bootstrapSession();
+  },
+
+  initTheme: function () {
+    var mode = theme.getTheme();
+    this.globalData.theme = mode;
+    this.globalData.isDark = mode === 'dark';
+    theme.applyNavBarColor(mode);
+    return mode;
+  },
+
+  getTheme: function () {
+    return theme.getTheme();
+  },
+
+  isDark: function () {
+    return theme.isDark();
+  },
+
+  setTheme: function (mode) {
+    return theme.setTheme(mode);
+  },
+
+  toggleTheme: function (page) {
+    return theme.toggleTheme(page);
+  },
+
+  applyPageTheme: function (page, extraTabBarData) {
+    return theme.applyPageTheme(page, extraTabBarData);
   },
 
   refreshWindowInfo: function () {

@@ -1,4 +1,4 @@
-<view class="cc-sheet-mask" wx:if="{{visible}}" bindtap="onMaskTap" catchtouchmove="noop">
+<view class="cc-sheet-mask {{isDark ? 'is-dark' : ''}}" wx:if="{{visible}}" bindtap="onMaskTap" catchtouchmove="noop">
   <view class="cc-sheet-panel cc-ai-panel" catchtap="noop">
     <view class="cc-sheet-handle"></view>
     <view class="cc-ai-header">
@@ -29,8 +29,8 @@
             data-tone="lively"
             bindtap="onSelectTone"
           >
-            <image class="cc-ai-pill-icon" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%234F46E5'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M12%203l1.9%205.1L19%2010l-5.1%201.9L12%2017l-1.9-5.1L5%2010l5.1-1.9z'%2F%3E%3Cpath%20d%3D'M19%203v4'%2F%3E%3Cpath%20d%3D'M17%205h4'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
-            <text>活泼 (lively)</text>
+            <image class="cc-ai-pill-icon" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%230071E3'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M12%203l1.9%205.1L19%2010l-5.1%201.9L12%2017l-1.9-5.1L5%2010l5.1-1.9z'%2F%3E%3Cpath%20d%3D'M19%203v4'%2F%3E%3Cpath%20d%3D'M17%205h4'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
+            <text>轻松</text>
           </view>
           <view
             class="cc-ai-tone-pill cc-pressable {{tone === 'minimal' ? 'is-active' : ''}}"
@@ -39,8 +39,8 @@
             data-tone="minimal"
             bindtap="onSelectTone"
           >
-            <image class="cc-ai-pill-icon" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%234F46E5'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M14%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V8z'%2F%3E%3Cpath%20d%3D'M14%202v6h6'%2F%3E%3Cpath%20d%3D'M8%2013h8'%2F%3E%3Cpath%20d%3D'M8%2017h5'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
-            <text>简约 (minimal)</text>
+            <image class="cc-ai-pill-icon" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%230071E3'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M14%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V8z'%2F%3E%3Cpath%20d%3D'M14%202v6h6'%2F%3E%3Cpath%20d%3D'M8%2013h8'%2F%3E%3Cpath%20d%3D'M8%2017h5'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
+            <text>简约</text>
           </view>
         </view>
 
@@ -61,7 +61,7 @@
         </button>
 
         <view class="cc-alert cc-alert-warn cc-ai-msg" wx:if="{{a2Source === 'HISTORY_FALLBACK'}}">
-          <text>AI 助手超时，已自动回退历史高频标签 (HISTORY_FALLBACK)</text>
+          <text>已为您匹配常用话题标签</text>
         </view>
 
         <view class="cc-ai-candidates" wx:if="{{candidateItems.length > 0}}">
@@ -87,7 +87,7 @@
           <input
             class="cc-input cc-ai-rewrite-input"
             value="{{rewriteValue}}"
-            placeholder="输入改写后的标签（<=16字）"
+            placeholder="输入改写后的标签（≤16字）"
             bindinput="onRewriteInput"
           />
           <button class="cc-btn cc-btn-primary cc-ai-rewrite-apply" bindtap="onApplyRewrite">应用改写</button>
@@ -97,23 +97,18 @@
       <!-- Mode A3: Pre-Moderation -->
       <view wx:if="{{mode === 'a3'}}" class="cc-ai-body">
         <button class="cc-btn cc-btn-indigo cc-ai-trigger" loading="{{loading}}" bindtap="onRunA3">
-          {{loading ? 'Gate 1 + Gate 2 检测中…' : '运行 Gate 1 + Gate 2 预检'}}
+          {{loading ? '内容检查中…' : '开始发布前检查'}}
         </button>
 
         <view class="cc-ai-a3-card" wx:if="{{a3Result}}">
           <view class="cc-ai-a3-row">
-            <text class="cc-ai-a3-key">Gate 1 DFA 判定</text>
-            <text class="cc-ai-a3-val cc-ai-a3-val--{{a3Tone}}">{{a3Result.dfaLevel || 'NONE'}}</text>
-          </view>
-          <view class="cc-ai-a3-row">
-            <text class="cc-ai-a3-key">Gate 2 风险分</text>
-            <text class="cc-ai-a3-val cc-ai-a3-val--{{a3Tone}}">{{a3ScoreText}} / 1.00</text>
+            <text class="cc-ai-a3-key">检查结论</text>
+            <text class="cc-ai-a3-val cc-ai-a3-val--{{a3Tone}}">{{a3StatusLabel}}</text>
           </view>
           <view class="cc-ai-gauge-track">
             <view class="cc-ai-gauge-fill cc-ai-gauge-fill--{{a3Tone}}" style="width: {{a3Percent}}%;"></view>
           </view>
           <text class="cc-ai-a3-reason">{{a3Result.riskReason}}</text>
-          <text class="cc-ai-a3-status">预期审核去向：{{a3StatusLabel}}</text>
         </view>
       </view>
     </scroll-view>

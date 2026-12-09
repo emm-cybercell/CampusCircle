@@ -82,3 +82,20 @@
   background-size: 220% 100%;
   animation: ccShimmerWave 1.4s ease-in-out infinite;
 }
+
+.cc-skel-list.is-dark .cc-skel-card {
+  background-color: #1C1C1E;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.32);
+}
+
+.cc-skel-list.is-dark .cc-skel-card--compact {
+  background-color: #2C2C2E;
+  box-shadow: none;
+}
+
+.cc-skel-list.is-dark .cc-skel-media,
+.cc-skel-list.is-dark .cc-skel-line,
+.cc-skel-list.is-dark .cc-skel-avatar {
+  background: linear-gradient(110deg, #2C2C2E 25%, #3A3A3C 45%, #2C2C2E 65%);
+  background-size: 220% 100%;
+}

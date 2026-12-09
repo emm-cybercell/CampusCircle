@@ -1,13 +1,13 @@
-<view class="cc-page cc-classmate-page cc-safe-bottom">
+<view class="cc-page cc-classmate-page cc-safe-bottom {{isDark ? 'cc-theme-dark' : ''}}">
   <!-- Loading Skeleton -->
   <view wx:if="{{loading}}" class="cc-classmate-loading">
     <view class="cc-card cc-classmate-hero-skel"></view>
     <view class="cc-masonry-grid">
       <view class="cc-masonry-col">
-        <cc-skeleton ratio="3:4" count="{{1}}" />
+        <cc-skeleton ratio="3:4" count="{{1}}" isDark="{{isDark}}" />
       </view>
       <view class="cc-masonry-col">
-        <cc-skeleton ratio="1:1" count="{{1}}" />
+        <cc-skeleton ratio="1:1" count="{{1}}" isDark="{{isDark}}" />
       </view>
     </view>
   </view>
@@ -31,7 +31,7 @@
           <text class="cc-h2 cc-classmate-name">{{classmate.nickname}}</text>
           <view class="cc-classmate-meta-row">
             <text class="cc-classmate-badge">学号 {{classmate.studentNo || '保密'}}</text>
-            <text class="cc-classmate-badge">{{classmate.className || '软工2401'}} · 同班圈层</text>
+            <text class="cc-classmate-badge" wx:if="{{classmate.className}}">{{classmate.className}}</text>
           </view>
           <text class="cc-muted cc-classmate-bio">{{classmate.bio || '该同学暂未填写个人简介'}}</text>
         </view>
@@ -40,13 +40,37 @@
       <view class="cc-classmate-stats">
         <view class="cc-stat-cell">
           <text class="cc-stat-num">{{stats.postCount}}</text>
-          <text class="cc-stat-label">已发布动态</text>
+          <text class="cc-stat-label">公开动态</text>
         </view>
         <view class="cc-stat-divider"></view>
         <view class="cc-stat-cell">
           <text class="cc-stat-num cc-stat-num--gold">{{stats.avgRatingText}}</text>
           <text class="cc-stat-label">获评均分</text>
         </view>
+        <view class="cc-stat-divider"></view>
+        <view class="cc-stat-cell">
+          <text class="cc-stat-num">{{followersCount}}</text>
+          <text class="cc-stat-label">粉丝</text>
+        </view>
+      </view>
+
+      <view class="cc-classmate-actions" wx:if="{{!isSelf}}">
+        <button
+          class="cc-btn {{isFollowing ? 'cc-btn-outline' : 'cc-btn-primary'}} cc-classmate-act-btn"
+          hover-class="cc-press-active"
+          hover-stay-time="120"
+          bindtap="onToggleFollow"
+        >
+          {{isFollowing ? '已关注' : '+ 关注同学'}}
+        </button>
+        <button
+          class="cc-btn cc-btn-outline cc-classmate-act-btn"
+          hover-class="cc-press-active"
+          hover-stay-time="120"
+          bindtap="onOpenDm"
+        >
+          发私信
+        </button>
       </view>
     </view>
 
@@ -71,6 +95,7 @@
           wx:for="{{leftList}}"
           wx:key="id"
           post="{{item}}"
+          isDark="{{isDark}}"
           bind:cardTap="onCardTap"
           bind:rateTap="onOpenRateSheet"
           bind:likeTap="onToggleLike"
@@ -81,6 +106,7 @@
           wx:for="{{rightList}}"
           wx:key="id"
           post="{{item}}"
+          isDark="{{isDark}}"
           bind:cardTap="onCardTap"
           bind:rateTap="onOpenRateSheet"
           bind:likeTap="onToggleLike"
@@ -96,6 +122,7 @@
     avgRating="{{rateSheet.avgRating}}"
     ratingCount="{{rateSheet.ratingCount}}"
     myScore="{{rateSheet.myScore}}"
+    isDark="{{isDark}}"
     bind:confirm="onConfirmRate"
     bind:close="onCloseRateSheet"
   />

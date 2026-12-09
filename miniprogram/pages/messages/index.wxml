@@ -1,0 +1,227 @@
+<view class="cc-page cc-messages-page cc-safe-bottom {{isDark ? 'cc-theme-dark' : ''}}">
+  <!-- Header Card -->
+  <view class="cc-card cc-msg-head">
+    <view class="cc-msg-head-row">
+      <view class="cc-msg-head-left">
+        <text class="cc-h2">消息中心</text>
+        <text class="cc-muted cc-msg-sub">{{unreadSummary.totalUnread > 0 ? ('未读 ' + unreadSummary.totalUnread + ' 条') : '所有消息均已读'}}</text>
+      </view>
+      <view
+        class="cc-msg-read-btn cc-pressable"
+        hover-class="cc-press-active"
+        hover-stay-time="120"
+        bindtap="onMarkAllRead"
+      >
+        <text class="cc-msg-read-txt">全部已读</text>
+      </view>
+    </view>
+
+    <!-- Primary Segmented Tabs -->
+    <view class="cc-msg-tabs">
+      <view
+        class="cc-msg-tab cc-pressable {{activeTab === 'chat' ? 'is-active' : ''}}"
+        hover-class="cc-press-active"
+        hover-stay-time="120"
+        data-tab="chat"
+        bindtap="onSelectTab"
+      >
+        <text>私信</text>
+        <text wx:if="{{unreadSummary.unreadMessages > 0}}" class="cc-msg-badge">{{unreadSummary.unreadMessages}}</text>
+      </view>
+      <view
+        class="cc-msg-tab cc-pressable {{activeTab === 'notify' ? 'is-active' : ''}}"
+        hover-class="cc-press-active"
+        hover-stay-time="120"
+        data-tab="notify"
+        bindtap="onSelectTab"
+      >
+        <text>互动通知</text>
+        <text wx:if="{{unreadSummary.unreadNotifications > 0}}" class="cc-msg-badge">{{unreadSummary.unreadNotifications}}</text>
+      </view>
+      <view
+        class="cc-msg-tab cc-pressable {{activeTab === 'follows' ? 'is-active' : ''}}"
+        hover-class="cc-press-active"
+        hover-stay-time="120"
+        data-tab="follows"
+        bindtap="onSelectTab"
+      >
+        <text>关注粉丝</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Loading Skeleton -->
+  <view wx:if="{{loading}}" class="cc-msg-list">
+    <cc-skeleton ratio="4:3" count="{{2}}" isDark="{{isDark}}" />
+  </view>
+
+  <!-- Error State -->
+  <view wx:elif="{{errorMsg}}" class="cc-card cc-empty-state">
+    <view class="cc-empty-icon">
+      <text>!</text>
+    </view>
+    <text class="cc-empty-title">加载失败</text>
+    <text class="cc-empty-desc">{{errorMsg}}</text>
+    <button class="cc-btn cc-btn-primary cc-msg-retry-btn" bindtap="onRetry">重新加载</button>
+  </view>
+
+  <!-- Tab 1: Direct Message Threads -->
+  <view wx:elif="{{activeTab === 'chat'}}" class="cc-msg-list">
+    <view wx:if="{{conversations.length === 0}}" class="cc-card cc-empty-state">
+      <view class="cc-empty-icon">
+        <text>✉</text>
+      </view>
+      <text class="cc-empty-title">暂无私信会话</text>
+      <text class="cc-empty-desc">可在动态详情或同学主页发起私信交流</text>
+    </view>
+    <block wx:else>
+      <view
+        wx:for="{{conversations}}"
+        wx:key="threadId"
+        class="cc-card cc-conv-card cc-pressable"
+        hover-class="cc-press-active"
+        hover-stay-time="120"
+        data-peer-id="{{item.peerId}}"
+        bindtap="onOpenChat"
+      >
+        <image class="cc-msg-avatar" src="{{item.peerAvatarUrl}}" mode="aspectFill" />
+        <view class="cc-conv-body">
+          <view class="cc-conv-top">
+            <text class="cc-conv-name">{{item.peerNickname}}</text>
+            <text class="cc-muted cc-conv-time">{{item.updatedAt}}</text>
+          </view>
+          <view class="cc-conv-bottom">
+            <text class="cc-conv-preview">{{item.lastMessage || '点击开始对话'}}</text>
+            <view wx:if="{{item.unreadCount > 0}}" class="cc-conv-unread">
+              <text class="cc-conv-unread-txt">{{item.unreadCount}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- Tab 2: Interaction Notifications -->
+  <view wx:elif="{{activeTab === 'notify'}}" class="cc-msg-list">
+    <view wx:if="{{notifications.length === 0}}" class="cc-card cc-empty-state">
+      <view class="cc-empty-icon">
+        <text>✦</text>
+      </view>
+      <text class="cc-empty-title">暂无互动通知</text>
+      <text class="cc-empty-desc">同学的点赞、收藏、评论与关注都会汇总在这里</text>
+    </view>
+    <block wx:else>
+      <view
+        wx:for="{{notifications}}"
+        wx:key="id"
+        class="cc-card cc-notif-card cc-pressable {{!item.isRead ? 'is-unread' : ''}}"
+        hover-class="cc-press-active"
+        hover-stay-time="120"
+        data-id="{{item.id}}"
+        data-post-id="{{item.postId}}"
+        data-actor-id="{{item.actorId}}"
+        bindtap="onTapNotification"
+      >
+        <image class="cc-msg-avatar" src="{{item.actorAvatarUrl}}" mode="aspectFill" />
+        <view class="cc-notif-body">
+          <view class="cc-notif-top">
+            <view class="cc-notif-title-wrap">
+              <text class="cc-conv-name">{{item.actorNickname}}</text>
+              <text class="cc-notif-action">{{item.actionText}}</text>
+            </view>
+            <view wx:if="{{!item.isRead}}" class="cc-notif-dot"></view>
+          </view>
+          <text wx:if="{{item.postTitle}}" class="cc-notif-post">《{{item.postTitle}}》</text>
+          <text wx:if="{{item.snippet}}" class="cc-notif-snippet">{{item.snippet}}</text>
+          <text class="cc-muted cc-notif-time">{{item.createdAt}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- Tab 3: Followers & Following -->
+  <view wx:else class="cc-msg-list">
+    <view class="cc-follow-subtabs">
+      <view
+        class="cc-follow-subtab cc-pressable {{followTab === 'followers' ? 'is-active' : ''}}"
+        hover-class="cc-press-active"
+        hover-stay-time="120"
+        data-sub="followers"
+        bindtap="onSelectFollowTab"
+      >
+        <text>关注我的人 ({{followers.length}})</text>
+      </view>
+      <view
+        class="cc-follow-subtab cc-pressable {{followTab === 'following' ? 'is-active' : ''}}"
+        hover-class="cc-press-active"
+        hover-stay-time="120"
+        data-sub="following"
+        bindtap="onSelectFollowTab"
+      >
+        <text>我关注的同学 ({{following.length}})</text>
+      </view>
+    </view>
+
+    <view wx:if="{{followTab === 'followers'}}">
+      <view wx:if="{{followers.length === 0}}" class="cc-card cc-empty-state">
+        <text class="cc-empty-title">暂无关注者</text>
+        <text class="cc-empty-desc">多发布校园日常，会有更多同学关注你</text>
+      </view>
+      <view wx:else class="cc-msg-list">
+        <view class="cc-card cc-follow-card" wx:for="{{followers}}" wx:key="id">
+          <view class="cc-follow-left cc-pressable" data-user-id="{{item.id}}" bindtap="onOpenClassmate">
+            <image class="cc-msg-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
+            <view class="cc-follow-info">
+              <text class="cc-conv-name">{{item.nickname}}</text>
+              <text class="cc-muted cc-follow-bio">{{item.bio || item.className || '同班同学'}}</text>
+            </view>
+          </view>
+          <view class="cc-follow-actions">
+            <view
+              class="cc-follow-btn cc-pressable {{item.isFollowing ? 'is-following' : ''}}"
+              data-user-id="{{item.id}}"
+              data-following="{{item.isFollowing}}"
+              bindtap="onToggleFollow"
+            >
+              <text>{{item.isFollowing ? '已关注' : '关注'}}</text>
+            </view>
+            <view class="cc-dm-btn cc-pressable" data-peer-id="{{item.id}}" bindtap="onOpenChat">
+              <text>私信</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else>
+      <view wx:if="{{following.length === 0}}" class="cc-card cc-empty-state">
+        <text class="cc-empty-title">暂未关注同学</text>
+        <text class="cc-empty-desc">可在发现页或同学主页关注感兴趣的朋友</text>
+      </view>
+      <view wx:else class="cc-msg-list">
+        <view class="cc-card cc-follow-card" wx:for="{{following}}" wx:key="id">
+          <view class="cc-follow-left cc-pressable" data-user-id="{{item.id}}" bindtap="onOpenClassmate">
+            <image class="cc-msg-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
+            <view class="cc-follow-info">
+              <text class="cc-conv-name">{{item.nickname}}</text>
+              <text class="cc-muted cc-follow-bio">{{item.bio || item.className || '同班同学'}}</text>
+            </view>
+          </view>
+          <view class="cc-follow-actions">
+            <view
+              class="cc-follow-btn cc-pressable {{item.isFollowing ? 'is-following' : ''}}"
+              data-user-id="{{item.id}}"
+              data-following="{{item.isFollowing}}"
+              bindtap="onToggleFollow"
+            >
+              <text>{{item.isFollowing ? '已关注' : '关注'}}</text>
+            </view>
+            <view class="cc-dm-btn cc-pressable" data-peer-id="{{item.id}}" bindtap="onOpenChat">
+              <text>私信</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

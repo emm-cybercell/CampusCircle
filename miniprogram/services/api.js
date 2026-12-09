@@ -223,6 +223,132 @@ function appealPost(postId, payload) {
   return requestModule.post('/api/v1/posts/' + encodeURIComponent(postId) + '/appeal', payload || {});
 }
 
+function restorePost(postId) {
+  return requestModule.post('/api/v1/posts/' + encodeURIComponent(postId) + '/restore', {});
+}
+
+function setPostVisibility(postId, visibility) {
+  return requestModule.put('/api/v1/posts/' + encodeURIComponent(postId) + '/visibility', {
+    visibility: visibility
+  });
+}
+
+function favoritePost(postId) {
+  return requestModule.put('/api/v1/posts/' + encodeURIComponent(postId) + '/favorite', {});
+}
+
+function unfavoritePost(postId) {
+  return requestModule.del('/api/v1/posts/' + encodeURIComponent(postId) + '/favorite', {});
+}
+
+// 4b. Drafts & Personal Interactions (R3, R4)
+function getDrafts() {
+  return requestModule.get('/api/v1/drafts', {});
+}
+
+function saveDraft(payload) {
+  return requestModule.post('/api/v1/drafts', payload || {});
+}
+
+function updateDraft(draftId, payload) {
+  return requestModule.put('/api/v1/drafts/' + encodeURIComponent(draftId), payload || {});
+}
+
+function deleteDraft(draftId) {
+  return requestModule.del('/api/v1/drafts/' + encodeURIComponent(draftId), {});
+}
+
+function publishDraft(draftOrId) {
+  var resolveDraft = typeof draftOrId === 'string'
+    ? getDrafts().then(function (res) {
+        var list = (res && res.list) || [];
+        for (var i = 0; i < list.length; i += 1) {
+          if (list[i].id === draftOrId) return list[i];
+        }
+        throw requestModule.ApiError({ code: 404, message: '草稿不存在' });
+      })
+    : Promise.resolve(draftOrId);
+
+  return resolveDraft.then(function (draft) {
+    if (!draft) {
+      throw requestModule.ApiError({ code: 404, message: '草稿不存在' });
+    }
+    var media = Array.isArray(draft.media) ? draft.media : [];
+    var mediaIds = [];
+    for (var i = 0; i < media.length; i += 1) {
+      if (media[i] && media[i].mediaId) {
+        mediaIds.push(media[i].mediaId);
+      }
+    }
+    var payload = {
+      title: draft.title || '',
+      content: draft.content || '',
+      tags: Array.isArray(draft.tags) ? draft.tags : [],
+      aspectRatio: draft.aspectRatio || '3:4',
+      draftId: draft.id
+    };
+    if (mediaIds.length > 0) {
+      payload.mediaIds = mediaIds;
+    } else if (draft.video) {
+      payload.mediaPreview = Object.assign({ kind: 'VIDEO' }, draft.video);
+    } else if (Array.isArray(draft.images) && draft.images.length > 0) {
+      payload.mediaPreview = { kind: 'IMAGE', images: draft.images.slice() };
+    }
+    return createPost(payload);
+  });
+}
+
+function getMyInteractions(type) {
+  return requestModule.get('/api/v1/users/me/interactions', {
+    type: type || 'liked'
+  });
+}
+
+// 4c. Follows, Notifications & Direct Messages (R2)
+function followUser(userId) {
+  return requestModule.put('/api/v1/users/' + encodeURIComponent(userId) + '/follow', {});
+}
+
+function unfollowUser(userId) {
+  return requestModule.del('/api/v1/users/' + encodeURIComponent(userId) + '/follow', {});
+}
+
+function getFollowList(userId, type) {
+  var uid = userId || 'me';
+  return requestModule.get('/api/v1/users/' + encodeURIComponent(uid) + '/follows', {
+    type: type || 'followers'
+  });
+}
+
+function getUnreadSummary() {
+  return requestModule.get('/api/v1/messages/unread', {});
+}
+
+function getNotifications(query) {
+  return requestModule.get('/api/v1/messages/notifications', query || {});
+}
+
+function markNotificationsRead(ids) {
+  return requestModule.put('/api/v1/messages/notifications/read', {
+    ids: Array.isArray(ids) ? ids : []
+  });
+}
+
+function getConversations() {
+  return requestModule.get('/api/v1/messages/conversations', {});
+}
+
+function getConversationMessages(peerId) {
+  return requestModule.get('/api/v1/messages/conversations/' + encodeURIComponent(peerId), {});
+}
+
+function sendDirectMessage(peerId, content) {
+  var text = typeof content === 'string' ? content : ((content && content.content) || '');
+  return requestModule.post('/api/v1/messages/conversations/' + encodeURIComponent(peerId), {
+    content: text
+  });
+}
+
 // 5. Supplemental Domain & QA/Demo Helpers
 function getHotTags() {
   if (env.isMockMode()) {
@@ -438,6 +564,25 @@ module.exports = {
   ratePost: ratePost,
   createComment: createComment,
   appealPost: appealPost,
+  restorePost: restorePost,
+  setPostVisibility: setPostVisibility,
+  favoritePost: favoritePost,
+  unfavoritePost: unfavoritePost,
+  getDrafts: getDrafts,
+  saveDraft: saveDraft,
+  updateDraft: updateDraft,
+  deleteDraft: deleteDraft,
+  publishDraft: publishDraft,
+  getMyInteractions: getMyInteractions,
+  followUser: followUser,
+  unfollowUser: unfollowUser,
+  getFollowList: getFollowList,
+  getUnreadSummary: getUnreadSummary,
+  getNotifications: getNotifications,
+  markNotificationsRead: markNotificationsRead,
+  getConversations: getConversations,
+  getConversationMessages: getConversationMessages,
+  sendDirectMessage: sendDirectMessage,
   getHotTags: getHotTags,
   getPresetAvatars: getPresetAvatars,
   getClassmates: getClassmates,

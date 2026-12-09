@@ -3,6 +3,7 @@
 var api = require('../../services/api');
 var auth = require('../../utils/auth');
 var format = require('../../utils/format');
+var theme = require('../../utils/theme');
 
 function getSafeApp() {
   return typeof getApp === 'function' ? getApp() : null;
@@ -37,7 +38,12 @@ function splitColumns(list) {
 
 var pageConfig = {
   data: {
+    isDark: false,
     authorId: '',
+    isSelf: false,
+    isFollowing: false,
+    followersCount: 0,
+    followingCount: 0,
     loading: true,
     errorMsg: '',
     classmate: null,
@@ -64,6 +70,7 @@ var pageConfig = {
     var cur = auth.getCurrentUser();
     var targetId = opts.authorId || (cur && cur.id) || '';
     this.setData({ authorId: targetId });
+    theme.applyPageTheme(this);
   },
 
   onShow: function () {
@@ -72,6 +79,7 @@ var pageConfig = {
       var res = app.ensureAuth();
       if (!res.ok) return;
     }
+    theme.applyPageTheme(this);
     this.loadClassmateData();
   },
 
@@ -97,10 +105,17 @@ var pageConfig = {
     return api.getClassmateDetail(authorId, { page: 1, size: 50 }).then(function (res) {
       var list = (res && res.list) || [];
       var cols = splitColumns(list);
+      var cur = auth.getCurrentUser();
+      var author = (res && res.author) || {};
+      var stats = (res && res.stats) || { postCount: list.length, avgRatingText: '暂无' };
       self.setData({
         loading: false,
         classmate: res.author,
-        stats: res.stats || { postCount: list.length, avgRatingText: '暂无' },
+        isSelf: Boolean(cur && author.id === cur.id),
+        isFollowing: Boolean(author.isFollowing || stats.isFollowing),
+        followersCount: Number(author.followersCount !== undefined ? author.followersCount : stats.followersCount) || 0,
+        followingCount: Number(author.followingCount !== undefined ? author.followingCount : stats.followingCount) || 0,
+        stats: stats,
         posts: list,
         leftList: cols.leftList,
         rightList: cols.rightList
@@ -206,6 +221,37 @@ var pageConfig = {
       leftList: cols.leftList,
       rightList: cols.rightList
     });
+  },
+
+  onToggleFollow: function () {
+    var self = this;
+    var authorId = this.data.authorId;
+    if (!authorId || this.data.isSelf) return Promise.resolve();
+    var currently = Boolean(this.data.isFollowing);
+    var req = currently ? api.unfollowUser(authorId) : api.followUser(authorId);
+    return req.then(function (res) {
+      var next = res ? Boolean(res.isFollowing) : !currently;
+      self.setData({
+        isFollowing: next,
+        followersCount: res && res.followersCount !== undefined ? Number(res.followersCount) : Math.max(0, self.data.followersCount + (next ? 1 : -1))
+      });
+      if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
+        wx.showToast({ title: next ? '已关注' : '已取消关注', icon: 'success' });
+      }
+      return res;
+    }).catch(function (err) {
+      if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
+        wx.showToast({ title: (err && err.message) || '操作失败', icon: 'none' });
+      }
+    });
+  },
+
+  onOpenDm: function () {
+    var authorId = this.data.authorId;
+    if (!authorId || this.data.isSelf) return;
+    if (typeof wx !== 'undefined' && typeof wx.navigateTo === 'function') {
+      wx.navigateTo({ url: '/pages/chat/index?peerId=' + encodeURIComponent(authorId) });
+    }
   },
 
   onGoBack: function () {

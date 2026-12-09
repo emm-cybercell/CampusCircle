@@ -4,6 +4,7 @@ var env = require('../../config/env');
 var api = require('../../services/api');
 var auth = require('../../utils/auth');
 var format = require('../../utils/format');
+var theme = require('../../utils/theme');
 var validator = require('../../utils/validator');
 
 function getSafeApp() {
@@ -24,6 +25,7 @@ function countAllComments(list) {
 
 var pageConfig = {
   data: {
+    isDark: false,
     postId: '',
     loading: true,
     errorMsg: '',
@@ -40,6 +42,9 @@ var pageConfig = {
     commentCount: 0,
     authorInitial: '同',
     isOwner: false,
+    isFollowingAuthor: false,
+    isFavorited: false,
+    favoriteCount: 0,
     isMockMode: true,
     showRateSheet: false,
     commentInput: '',
@@ -52,6 +57,7 @@ var pageConfig = {
     var opts = options || {};
     var id = opts.id || opts.postId || 'p1';
     this.setData({ postId: id });
+    theme.applyPageTheme(this);
   },
 
   onShow: function () {
@@ -60,6 +66,7 @@ var pageConfig = {
       var res = app.ensureAuth();
       if (!res.ok) return;
     }
+    theme.applyPageTheme(this);
     this.loadDetail();
   },
 
@@ -82,6 +89,7 @@ var pageConfig = {
     var curUser = auth.getCurrentUser();
     var nickname = String(p.authorNickname || '同学');
 
+    var isOwner = Boolean(curUser && p.authorId === curUser.id);
     this.setData({
       post: p,
       normalizedType: normalizedType,
@@ -92,9 +100,19 @@ var pageConfig = {
       riskScoreText: Number(p.riskScore || 0).toFixed(2),
       commentCount: p.commentCount !== undefined ? Number(p.commentCount) : countAllComments(p.comments),
       authorInitial: nickname.slice(0, 1) || '同',
-      isOwner: Boolean(curUser && p.authorId === curUser.id),
+      isOwner: isOwner,
+      isFavorited: Boolean(p.isFavorited),
+      favoriteCount: Number(p.favoriteCount) || 0,
       isMockMode: env.isMockMode()
     });
+    if (!isOwner && p.authorId && typeof api.getFollowList === 'function') {
+      var self = this;
+      api.getFollowList('me', 'following').then(function (res) {
+        var list = (res && Array.isArray(res.list)) ? res.list : [];
+        var following = list.some(function (u) { return u.id === p.authorId; });
+        self.setData({ isFollowingAuthor: following });
+      }).catch(function () {});
+    }
   },
 
   loadDetail: function () {
@@ -163,12 +181,82 @@ var pageConfig = {
     }
   },
 
+  onToggleFollowAuthor: function () {
+    var self = this;
+    var post = this.data.post;
+    if (!post || !post.authorId || this.data.isOwner) return Promise.resolve();
+    var currently = Boolean(this.data.isFollowingAuthor);
+    var req = currently ? api.unfollowUser(post.authorId) : api.followUser(post.authorId);
+    return req.then(function (res) {
+      var next = res ? Boolean(res.isFollowing) : !currently;
+      self.setData({ isFollowingAuthor: next });
+      if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
+        wx.showToast({ title: next ? '已关注' : '已取消关注', icon: 'success' });
+      }
+      return res;
+    }).catch(function (err) {
+      if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
+        wx.showToast({ title: (err && err.message) || '操作失败', icon: 'none' });
+      }
+    });
+  },
+
+  onOpenDm: function () {
+    var post = this.data.post;
+    if (!post || !post.authorId || this.data.isOwner) return;
+    if (typeof wx !== 'undefined' && typeof wx.navigateTo === 'function') {
+      wx.navigateTo({ url: '/pages/chat/index?peerId=' + encodeURIComponent(post.authorId) });
+    }
+  },
+
+  onToggleFavorite: function () {
+    var self = this;
+    var post = this.data.post;
+    if (!post) return Promise.resolve();
+    var prevFavorited = !!post.isFavorited;
+    var prevFavCount = Number(post.favoriteCount || 0);
+    var nextFav = !prevFavorited;
+    var nextCount = Math.max(0, prevFavCount + (nextFav ? 1 : -1));
+    this.setData({
+      'post.isFavorited': nextFav,
+      'post.favoriteCount': nextCount,
+      isFavorited: nextFav,
+      favoriteCount: nextCount
+    });
+    var app = getSafeApp();
+    if (app && app.globalData) {
+      app.globalData.feedNeedsRefresh = true;
+    }
+
+    var req = nextFav ? api.favoritePost(post.id) : api.unfavoritePost(post.id);
+    return req.then(function (res) {
+      if (res) {
+        self.setData({
+          'post.isFavorited': Boolean(res.isFavorited),
+          'post.favoriteCount': Number(res.favoriteCount) || 0,
+          isFavorited: Boolean(res.isFavorited),
+          favoriteCount: Number(res.favoriteCount) || 0
+        });
+      }
+      return res;
+    }).catch(function () {
+      self.setData({
+        'post.isFavorited': prevFavorited,
+        'post.favoriteCount': prevFavCount,
+        isFavorited: prevFavorited,
+        favoriteCount: prevFavCount
+      });
+    });
+  },
+
   onToggleLike: function () {
     var self = this;
     var post = this.data.post;
     if (!post) return Promise.resolve();
-    var nextLiked = !post.isLiked;
-    var nextCount = Math.max(0, (Number(post.likeCount) || 0) + (nextLiked ? 1 : -1));
+    var prevLiked = !!post.isLiked;
+    var prevLikeCount = Number(post.likeCount || 0);
+    var nextLiked = !prevLiked;
+    var nextCount = Math.max(0, prevLikeCount + (nextLiked ? 1 : -1));
     this.setData({
       'post.isLiked': nextLiked,
       'post.likeCount': nextCount
@@ -189,8 +277,8 @@ var pageConfig = {
       return res;
     }).catch(function () {
       self.setData({
-        'post.isLiked': Boolean(post.isLiked),
-        'post.likeCount': Number(post.likeCount) || 0
+        'post.isLiked': prevLiked,
+        'post.likeCount': prevLikeCount
       });
     });
   },
@@ -322,8 +410,8 @@ var pageConfig = {
       return new Promise(function (resolve) {
         wx.showModal({
           title: '删除动态',
-          content: '软删除后信息流将不可见，但可在「我的内容」回收站中查看记录。确认删除吗？',
-          confirmColor: '#E11D48',
+          content: '删除后其他同学将无法查看该动态。确认删除吗？',
+          confirmColor: '#FF3B30',
           success: function (res) {
             if (res && res.confirm) {
               performDelete().then(resolve).catch(resolve);

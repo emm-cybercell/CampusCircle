@@ -29,6 +29,10 @@ var componentConfig = {
     myScore: {
       type: Number,
       value: 0
+    },
+    isDark: {
+      type: Boolean,
+      value: false
     }
   },
 

@@ -2,1160 +2,612 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>校园圈 CampusCircle · 课堂汇报演示台</title>
-  <style>
-    :root {
-      --bg: #FAF8F6;
-      --surface: #FFFFFF;
-      --surface-soft: #F3F4F6;
-      --ink: #18181B;
-      --ink-muted: #52525B;
-      --ink-subtle: #64748B;
-      --border: #E4E4E7;
-      --border-rose: #FECDD3;
-      --rose: #E11D48;
-      --rose-hover: #BE123C;
-      --rose-soft: #FFF1F2;
-      --indigo: #4F46E5;
-      --indigo-soft: #EEF2FF;
-      --emerald: #047857;
-      --emerald-soft: #D1FAE5;
-      --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    * { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      max-width: 100%;
-      overflow-x: hidden;
-      font-family: var(--font);
-      color: var(--ink);
-      background:
-        radial-gradient(880px 380px at 8% -4%, rgba(225, 29, 72, 0.08), transparent 60%),
-        radial-gradient(820px 360px at 95% 0%, rgba(79, 70, 229, 0.08), transparent 58%),
-        var(--bg);
-      min-height: 100vh;
-      font-size: 14px;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    [hidden] { display: none !important; }
-    .tabular-nums { font-variant-numeric: tabular-nums; }
-    button, a { font: inherit; cursor: pointer; }
-    :focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
-
-    @keyframes ccStageIntro {
-      0% { opacity: 0.88; transform: translateY(8px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    body.is-intro-active .stage-bar,
-    body.is-intro-active .stage-main {
-      animation: ccStageIntro 0.42s var(--ease-out) both;
-    }
-
-    /* Sticky Shrinking Stage Bar */
-    .stage-bar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.90);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      transition: padding 0.2s var(--ease-out), box-shadow 0.2s ease, background-color 0.2s ease;
-    }
-
-    .stage-bar.is-scrolled {
-      padding: 8px 24px;
-      background: rgba(255, 255, 255, 0.96);
-      box-shadow: 0 8px 24px -12px rgba(24, 24, 27, 0.16);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      filter: drop-shadow(0 6px 12px rgba(225, 29, 72, 0.24));
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 800;
-      line-height: 1.25;
-      letter-spacing: -0.015em;
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--ink-subtle);
-    }
-
-    /* Liquid Slider Nav Tabs */
-    .nav-tabs {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 4px;
-      background: var(--surface-soft);
-      padding: 4px;
-      border-radius: 9999px;
-      border: 1px solid var(--border);
-      max-width: 100%;
-    }
-
-    .nav-liquid-pill {
-      position: absolute;
-      top: 4px;
-      left: 0;
-      border-radius: 9999px;
-      background: var(--ink);
-      pointer-events: none;
-      opacity: 0;
-      transition: transform 0.28s var(--ease-out), width 0.28s var(--ease-out), opacity 0.16s ease;
-      z-index: 0;
-    }
-
-    .nav-tab {
-      position: relative;
-      z-index: 1;
-      border: none;
-      background: transparent;
-      color: var(--ink-muted);
-      padding: 8px 16px;
-      border-radius: 9999px;
-      font-size: 13px;
-      font-weight: 600;
-      transition: color 0.16s ease, transform 0.2s var(--ease-spring);
-      white-space: nowrap;
-    }
-
-    .nav-tab:active { transform: scale(0.96); }
-
-    .nav-tab.is-active {
-      color: #FFFFFF;
-    }
-
-    .nav-tabs.no-pill .nav-tab.is-active {
-      background: var(--ink);
-    }
-
-    .bar-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .btn-ghost, .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 38px;
-      padding: 0 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.2s var(--ease-spring), box-shadow 0.16s ease;
-      white-space: nowrap;
-    }
-
-    .btn-ghost:active, .btn-primary:active { transform: scale(0.96); }
-
-    .btn-primary {
-      background: var(--rose);
-      border-color: var(--rose);
-      color: #FFFFFF;
-      box-shadow: 0 4px 14px -4px rgba(225, 29, 72, 0.45);
-    }
-
-    .btn-ghost:hover {
-      background: var(--surface-soft);
-      border-color: #D4D4D8;
-    }
-
-    .btn-primary:hover {
-      background: var(--rose-hover);
-      border-color: var(--rose-hover);
-    }
-
-    /* Main Container */
-    .stage-main {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 20px 24px 40px;
-    }
-
-    .tab-panel { display: none; }
-    .tab-panel.is-active { display: block; }
-
-    /* Tab 1: Live Interactive Demo */
-    .live-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 390px;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .live-layout.is-wide {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .live-layout.is-wide .cue-panel {
-      display: none;
-    }
-
-    .stage-canvas {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      box-shadow: 0 10px 30px -12px rgba(24, 24, 27, 0.08);
-    }
-
-    .canvas-toolbar {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .status-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 9999px;
-      background: var(--rose-soft);
-      border: 1px solid var(--border-rose);
-      color: var(--rose-hover);
-    }
-
-    .device-frame {
-      width: 406px;
-      max-width: 100%;
-      background: #18181B;
-      border-radius: 42px;
-      padding: 12px;
-      box-shadow: 0 24px 48px -16px rgba(24, 24, 27, 0.42);
-      transition: width 0.25s var(--ease-out), border-radius 0.25s ease;
-    }
-
-    .device-frame.is-desktop-mode {
-      width: 100%;
-      border-radius: 18px;
-      padding: 8px;
-      background: #27272A;
-    }
-
-    .device-notch {
-      width: 112px;
-      height: 18px;
-      border-radius: 9999px;
-      background: #09090B;
-      margin: 0 auto 8px;
-    }
-
-    .device-frame.is-desktop-mode .device-notch {
-      display: none;
-    }
-
-    .device-screen {
-      width: 100%;
-      height: 760px;
-      border-radius: 30px;
-      overflow: hidden;
-      background: #FFFFFF;
-    }
-
-    .device-frame.is-desktop-mode .device-screen {
-      height: 760px;
-      border-radius: 12px;
-    }
-
-    .device-screen iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-    }
-
-    /* Cue Card Panel */
-    .cue-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 10px 30px -12px rgba(24, 24, 27, 0.06);
-    }
-
-    .cue-panel h2 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 800;
-    }
-
-    .cue-sub {
-      margin: 0;
-      font-size: 13px;
-      color: var(--ink-muted);
-    }
-
-    .cue-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .cue-item {
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.2s var(--ease-out);
-    }
-
-    .cue-item.is-current,
-    .cue-item:hover {
-      background: var(--rose-soft);
-      border-color: var(--border-rose);
-      transform: translateX(2px);
-    }
-
-    .cue-step {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--indigo);
-      background: var(--indigo-soft);
-      padding: 2px 8px;
-      border-radius: 9999px;
-      margin-bottom: 4px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .cue-title {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-
-    .cue-desc {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      line-height: 1.5;
-    }
-
-    /* Tab 2: Miniprogram 15 Screenshots Gallery */
-    .shots-layout {
-      display: grid;
-      grid-template-columns: 340px minmax(0, 1fr);
-      gap: 24px;
-      align-items: start;
-    }
-
-    .shots-sidebar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .metrics-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .metric-box {
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      border-radius: 12px;
-      padding: 10px 6px;
-      text-align: center;
-    }
-
-    .metric-val {
-      font-size: 16px;
-      font-weight: 800;
-      line-height: 1.2;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .metric-lbl {
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    .shots-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 620px;
-      overflow-y: auto;
-    }
-
-    .shot-btn {
-      width: 100%;
-      text-align: left;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--ink);
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      transition: border-color 0.16s ease, background-color 0.16s ease;
-    }
-
-    .shot-btn.is-active {
-      background: var(--rose-soft);
-      border-color: var(--rose);
-      color: var(--rose-hover);
-    }
-
-    .shot-btn-title {
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .shot-btn-sub {
-      font-size: 11.5px;
-      color: var(--ink-subtle);
-    }
-
-    .shots-stage {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .shot-viewer-head {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .shot-viewer-phone {
-      width: 390px;
-      max-width: 100%;
-      background: #18181B;
-      border-radius: 38px;
-      padding: 10px;
-      box-shadow: 0 22px 44px -16px rgba(24, 24, 27, 0.36);
-    }
-
-    .shot-viewer-img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 28px;
-      background: #F6F7F9;
-    }
-
-    /* Tab 3: Scroll Storytelling + 3D Card Flip + Architecture */
-    .story-banner {
-      background: var(--surface);
-      border: 1px solid var(--border-rose);
-      border-radius: 22px;
-      padding: 20px;
-      margin-bottom: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .story-steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .story-act-card {
-      padding: 14px;
-      border-radius: 16px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease-out);
-    }
-
-    .story-act-card.is-active {
-      background: var(--rose-soft);
-      border-color: var(--rose);
-      transform: translateY(-2px);
-    }
-
-    .story-act-num {
-      display: inline-flex;
-      width: fit-content;
-      padding: 2px 9px;
-      border-radius: 9999px;
-      background: var(--indigo-soft);
-      color: var(--indigo);
-      font-size: 11.5px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .arch-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .arch-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-    }
-
-    .arch-card h3 {
-      margin: 0 0 12px;
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    .arch-card ul {
-      margin: 0;
-      padding-left: 18px;
-      color: var(--ink-muted);
-      font-size: 13.5px;
-      line-height: 1.7;
-    }
-
-    /* 3D Card Flip in Tab 3 */
-    .stage-flip-scene {
-      perspective: 1000px;
-      margin-top: 20px;
-    }
-
-    .stage-flip-inner {
-      display: grid;
-      transform-style: preserve-3d;
-      transition: transform 0.48s var(--ease-out);
-    }
-
-    .stage-flip-inner.is-flipped {
-      transform: rotateY(180deg);
-    }
-
-    .stage-flip-face {
-      grid-area: 1 / 1;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-    }
-
-    .stage-flip-back {
-      transform: rotateY(180deg);
-      visibility: hidden;
-      background: linear-gradient(135deg, #FFF1F2 0%, #EEF2FF 100%);
-      border-color: var(--border-rose);
-    }
-
-    .stage-flip-inner.is-flipped .stage-flip-front {
-      visibility: hidden;
-    }
-
-    .stage-flip-inner.is-flipped .stage-flip-back {
-      visibility: visible;
-    }
-
-    .flip-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .motion-pill-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .motion-pill {
-      padding: 5px 11px;
-      border-radius: 9999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-muted);
-    }
-
-    code {
-      font-family: Consolas, Menlo, monospace;
-      font-size: 12px;
-      background: #F1F5F9;
-      padding: 2px 6px;
-      border-radius: 6px;
-      color: #0F172A;
-    }
-
-    @media (max-width: 1080px) {
-      .live-layout,
-      .shots-layout,
-      .arch-grid,
-      .story-steps-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    @media (max-width: 767px) {
-      .stage-bar {
-        padding: 10px 12px;
-      }
-      .stage-main {
-        padding: 14px 12px 28px;
-      }
-      .stage-canvas,
-      .cue-panel,
-      .shots-stage {
-        padding: 14px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.001ms !important;
-      }
-    }
-  </style>
-</head>
-<body>
-  <header id="stageBar" class="stage-bar">
-    <div class="brand">
-      <div class="brand-logo" aria-hidden="true">
-        <svg viewBox="0 0 36 36" width="38" height="38">
-          <defs>
-            <linearGradient id="stageLogoGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#E11D48"/>
-              <stop offset="100%" stop-color="#4F46E5"/>
-            </linearGradient>
-          </defs>
-          <rect x="2" y="2" width="32" height="32" rx="10" fill="url(#stageLogoGrad)"/>
-          <circle cx="13" cy="14" r="3.5" fill="#FFFFFF"/>
-          <path d="M8 26c1.5-4 5-6 10-6s8.5 2 10 6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-          <circle cx="25" cy="12" r="2.5" fill="#FDE68A"/>
-        </svg>
-      </div>
-      <div>
-        <div class="brand-title">校园圈 CampusCircle · 课堂汇报演示台</div>
-        <div class="brand-sub">Editorial Campus Rose · 离线解压即演示 · 小红书风格图文瀑布流</div>
-      </div>
-    </div>
-
-    <div id="stageNavTabs" class="nav-tabs" role="tablist" aria-label="演示模式切换">
-      <span class="nav-liquid-pill" aria-hidden="true"></span>
-      <button type="button" role="tab" aria-selected="true" class="nav-tab is-active" data-tab="live">1. 实时可交互演示</button>
-      <button type="button" role="tab" aria-selected="false" class="nav-tab" data-tab="shots">2. 原生小程序实拍 (15帧)</button>
-      <button type="button" role="tab" aria-selected="false" class="nav-tab" data-tab="arch">3. 工程结构与设计规范</button>
-    </div>
-
-    <div class="bar-actions">
-      <a class="btn-primary" href="./app/index.html" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-          <polyline points="15 3 21 3 21 9"/>
-          <line x1="10" y1="14" x2="21" y2="3"/>
-        </svg>
-        <span>全屏独立打开交互页</span>
-      </a>
-    </div>
-  </header>
-
-  <main class="stage-main">
-    <!-- Tab 1: Live Interactive Frame + Cue Card -->
-    <section id="tab-live" class="tab-panel is-active">
-      <div id="liveLayout" class="live-layout">
-        <div class="stage-canvas">
-          <div class="canvas-toolbar">
-            <span class="status-chip">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="9"/>
-                <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/>
-              </svg>
-              <span>当前交互：小红书双列瀑布流（100% 离线可点击）</span>
-            </span>
-            <div class="bar-actions">
-              <button type="button" id="btnToggleViewport" class="btn-ghost">切换宽屏展开</button>
-              <button type="button" id="btnToggleCue" class="btn-ghost">隐藏提词卡</button>
-              <button type="button" id="btnReloadFrame" class="btn-ghost">刷新演示画面</button>
-            </div>
-          </div>
-
-          <div id="deviceFrame" class="device-frame">
-            <div class="device-notch"></div>
-            <div class="device-screen">
-              <iframe id="demoIframe" src="./app/index.html" title="校园圈小红书风格交互演示"></iframe>
-            </div>
-          </div>
-        </div>
-
-        <aside class="cue-panel">
-          <h2>2 分钟课堂演示路线</h2>
-          <p class="cue-sub">按下面 6 步点击左侧实时界面，点击提词卡可标记当前讲解进度：</p>
-          <ol id="cueList" class="cue-list">
-            <li class="cue-item is-current">
-              <span class="cue-step">STEP 1 · 首页瀑布流</span>
-              <div class="cue-title">双列错落卡片 + 纸感留白</div>
-              <div class="cue-desc">滑动浏览校园图文、视频与纯文语录卡；在顶部搜索框输入 <code>期末图书馆复习</code> 演示 <strong>A4 自然语言语义检索</strong>。</div>
-            </li>
-            <li class="cue-item">
-              <span class="cue-step">STEP 2 · 同班圈层主页</span>
-              <div class="cue-title">点击任意作者头像或 3D 翻面</div>
-              <div class="cue-desc">查看「软工2401」同班同学主页聚合与获评统计，点击「翻转卡片」展示背面圈层数据分布。</div>
-            </li>
-            <li class="cue-item">
-              <span class="cue-step">STEP 3 · 详情与 1–5 星评分</span>
-              <div class="cue-title">点进任一卡片打开详情</div>
-              <div class="cue-desc">展示多图堆叠/轮播、视频播放、<strong>A4 摘要</strong>、<strong>1–5 星评分实时重算均分</strong>与二级回复评论。</div>
-            </li>
-            <li class="cue-item">
-              <span class="cue-step">STEP 4 · AI 辅助发帖</span>
-              <div class="cue-title">点击「+ 发布动态」</div>
-              <div class="cue-desc">输入一句话点击 <strong>A1 扩写润色</strong>（切换活泼/简约语气）+ <strong>A2 智能打标</strong>（勾选/改写标签）+ <strong>A3 预审</strong>。</div>
-            </li>
-            <li class="cue-item">
-              <span class="cue-step">STEP 5 · 我的内容与申诉</span>
-              <div class="cue-title">进入「我的内容」页</div>
-              <div class="cue-desc">展示已发布/待人工/未通过状态流转、编辑重审、<strong>发起申诉</strong>与软删除。</div>
-            </li>
-            <li class="cue-item">
-              <span class="cue-step">STEP 6 · 原生工程与重置</span>
-              <div class="cue-title">切换上方 Tab 2 展示原生真机截图</div>
-              <div class="cue-desc">如多人轮流试用，点界面内「重置演示数据」可一键恢复干净初始状态。</div>
-            </li>
-          </ol>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Tab 2: 15 Miniprogram Screenshots Gallery -->
-    <section id="tab-shots" class="tab-panel">
-      <div class="shots-layout">
-        <aside class="shots-sidebar">
-          <div class="metrics-row">
-            <div class="metric-box">
-              <div class="metric-val tabular-nums" data-stage-count="9" data-suffix=" / 9">9 / 9</div>
-              <div class="metric-lbl">原生语法检查</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val tabular-nums" data-stage-count="15" data-suffix=" / 15">15 / 15</div>
-              <div class="metric-lbl">390×844 视觉</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val tabular-nums" data-stage-count="7" data-suffix=" / 7">7 / 7</div>
-              <div class="metric-lbl">全链路功能</div>
-            </div>
-          </div>
-          <div id="shotsList" class="shots-list"></div>
-        </aside>
-
-        <div class="shots-stage">
-          <div class="shot-viewer-head">
-            <div>
-              <strong id="shotTitle">pages/feed/index · 发现页瀑布流</strong>
-              <div id="shotSub" class="brand-sub">原生微信小程序 WXML/WXSS 实拍（390×844）</div>
-            </div>
-            <div class="bar-actions">
-              <button type="button" id="btnPrevShot" class="btn-ghost">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M15 18l-6-6 6-6"/>
-                </svg>
-                <span>上一张</span>
-              </button>
-              <button type="button" id="btnNextShot" class="btn-ghost">
-                <span>下一张</span>
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M9 18l6-6-6-6"/>
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <div class="shot-viewer-phone">
-            <img id="shotImg" class="shot-viewer-img" src="./shots/pages-feed-index.png" alt="小程序实拍截图">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tab 3: Engineering Architecture, Scroll Storytelling & 3D Flip Card -->
-    <section id="tab-arch" class="tab-panel">
-      <div class="story-banner">
-        <div class="flip-head">
-          <div>
-            <h3 style="margin:0; font-size:17px;">CampusCircle 三幕式班级协作流程</h3>
-            <div class="brand-sub">点击或滚动高亮当前协作阶段，直观展示从内容创作到审核互评的完整闭环</div>
-          </div>
-        </div>
-        <div id="stageStoryGrid" class="story-steps-grid">
-          <div class="story-act-card is-active" data-stage-act="1">
-            <span class="story-act-num">ACT 01 · 创作记录</span>
-            <strong>纯文本语录 / 多图画廊 / 短视频</strong>
-            <span class="brand-sub">支持本地图片最多 9 张、短视频转码态模拟及 4 种长宽比贪心瀑布流排布。</span>
-          </div>
-          <div class="story-act-card" data-stage-act="2">
-            <span class="story-act-num">ACT 02 · A1–A4 AI 辅助</span>
-            <strong>扩写润色 · 智能打标 · 双闸门预审</strong>
-            <span class="brand-sub">Gate 1 DFA 敏感词实时拦截（42201）+ Gate 2 语义风险分级，支持超时降级回退。</span>
-          </div>
-          <div class="story-act-card" data-stage-act="3">
-            <span class="story-act-num">ACT 03 · 熟人互评闭环</span>
-            <strong>点赞与 1–5 星评分分离 · 申诉复核</strong>
-            <span class="brand-sub">一人一帖可改分实时重算均分，支持被拒/待审申诉与软删除审计留痕。</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="arch-grid">
-        <div class="arch-card">
-          <h3>原生微信小程序工程架构（<code>miniprogram/</code>）</h3>
-          <ul>
-            <li><strong>技术栈</strong>：严格纯原生 WXML / WXSS / JS，零第三方 UI 库、零跨端框架。</li>
-            <li><strong>7 个核心页面</strong>：<code>feed</code>（双列瀑布流）、<code>detail</code>（图文/视频详情与评分评论）、<code>publish</code>（发布与 A1/A2/A3）、<code>my-content</code>（状态与申诉闭环）、<code>profile</code>（资料头像改密）、<code>login</code>（首登强改密）、<code>classmate</code>（同班主页）。</li>
-            <li><strong>6 个自定义组件</strong>：<code>cc-feed-card</code>、<code>cc-filter-sheet</code>、<code>cc-rate-sheet</code>、<code>cc-ai-sheet</code>、<code>cc-status-pill</code>、<code>cc-skeleton</code>。</li>
-          </ul>
-        </div>
-
-        <div class="arch-card">
-          <h3>前后端解耦与联调架构（<code>config/env.js</code>）</h3>
-          <ul>
-            <li><strong>一键切换真实后端</strong>：已封装 <code>config/env.js</code> + <code>services/request.js</code> + <code>services/api.js</code>，覆盖 19 个 REST/JWT 接口；后端就绪后修改 <code>USE_MOCK: false</code> 与 <code>BASE_URL</code> 即可联调。</li>
-            <li><strong>JSP 管理后台联动</strong>：支持 <code>校园圈后台-JSP联调版/</code>（JDK 17 + Tomcat 10.1 + MySQL 8）人工复核、申诉裁决与软删除审计。</li>
-            <li><strong>双端零外网离线可演示</strong>：Web 演示端支持 <code>file://</code> 与 <code>http://</code> 双协议独立运行。</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- 3D Flip Showcase Card -->
-      <div class="stage-flip-scene">
-        <div id="stageFlipInner" class="stage-flip-inner">
-          <div class="stage-flip-face stage-flip-front">
-            <div class="flip-head">
-              <div>
-                <h3 style="margin:0; font-size:17px;">Editorial Campus Rose 视觉与动效体系</h3>
-                <div class="brand-sub">零外网 CDN · 全量 inline SVG 图标 · WCAG AA 对比度 · prefers-reduced-motion 兼容</div>
-              </div>
-              <button type="button" id="btnStageFlipToBack" class="btn-ghost">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
-                  <path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
-                </svg>
-                <span>翻转卡片</span>
-              </button>
-            </div>
-            <div class="motion-pill-grid">
-              <span class="motion-pill">纸感暖白 #FAF8F6</span>
-              <span class="motion-pill">珊瑚玫瑰 #E11D48</span>
-              <span class="motion-pill">AI 靛蓝 #4F46E5</span>
-              <span class="motion-pill">评分琥珀 #B45309</span>
-              <span class="motion-pill">24×24 SVG 线性图标</span>
-            </div>
-          </div>
-
-          <div class="stage-flip-face stage-flip-back">
-            <div class="flip-head">
-              <div>
-                <h3 style="margin:0; font-size:17px;">21 项网页动效与微交互已落地清单</h3>
-                <div class="brand-sub">9 项页面级动效 + 12 项交互控件微反馈（背面统计视图）</div>
-              </div>
-              <button type="button" id="btnStageFlipToFront" class="btn-ghost">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
-                  <path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
-                </svg>
-                <span>翻转卡片</span>
-              </button>
-            </div>
-            <div class="motion-pill-grid">
-              <span class="motion-pill">1. 开场微序列</span>
-              <span class="motion-pill">2. 演示台吸顶收缩</span>
-              <span class="motion-pill">3. 卡片滚动渐显</span>
-              <span class="motion-pill">4. 几何视差滚动</span>
-              <span class="motion-pill">5. 三幕滚动叙事</span>
-              <span class="motion-pill">6. 无障碍悬停菜单</span>
-              <span class="motion-pill">7. 班级热点跑马灯</span>
-              <span class="motion-pill">8. 同班带横向滚动</span>
-              <span class="motion-pill">9. Lightbox 遮罩展开</span>
-              <span class="motion-pill">10–21. 回弹/开关/波纹/点赞炸裂/描边/液态滑块/滚动计数/骨架屏/翻面/汉堡叉/堆叠/抽屉</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>校园圈</title>
   <script>
     (function () {
-      var reduced = false;
       try {
-        reduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        var t = localStorage.getItem('campuscircle_theme');
+        if (t === 'dark') document.documentElement.dataset.theme = 'dark';
       } catch (e) {}
-
-      if (!reduced) {
-        try {
-          if (window.sessionStorage.getItem('cc_stage_intro') !== '1') {
-            window.sessionStorage.setItem('cc_stage_intro', '1');
-            document.body.classList.add('is-intro-active');
-            window.setTimeout(function () {
-              document.body.classList.remove('is-intro-active');
-            }, 460);
-          }
-        } catch (err) {}
-      }
-
-      var stageBar = document.getElementById('stageBar');
-      window.addEventListener('scroll', function () {
-        if (!stageBar) return;
-        stageBar.classList.toggle('is-scrolled', (window.scrollY || window.pageYOffset || 0) > 18);
-      }, { passive: true });
-
-      var navTabs = document.getElementById('stageNavTabs');
-      var navPill = navTabs ? navTabs.querySelector('.nav-liquid-pill') : null;
-      var tabBtns = document.querySelectorAll('.nav-tab');
-      var panels = document.querySelectorAll('.tab-panel');
-
-      function updateNavLiquid() {
-        if (!navTabs || !navPill) return;
-        var active = navTabs.querySelector('.nav-tab.is-active');
-        if (!active || active.offsetWidth <= 0) {
-          navTabs.classList.add('no-pill');
-          navPill.style.opacity = '0';
-          return;
-        }
-        navTabs.classList.remove('no-pill');
-        navPill.style.width = active.offsetWidth + 'px';
-        navPill.style.height = active.offsetHeight + 'px';
-        navPill.style.top = active.offsetTop + 'px';
-        navPill.style.transform = 'translateX(' + active.offsetLeft + 'px)';
-        navPill.style.opacity = '1';
-      }
-
-      function animateStageCounters() {
-        var els = document.querySelectorAll('[data-stage-count]');
-        for (var i = 0; i < els.length; i += 1) {
-          (function (el) {
-            var target = Number(el.getAttribute('data-stage-count')) || 0;
-            var suffix = el.getAttribute('data-suffix') || '';
-            if (reduced || typeof window.requestAnimationFrame !== 'function') {
-              el.textContent = target + suffix;
-              return;
-            }
-            var start = 0;
-            var dur = 260;
-            function step(ts) {
-              if (!start) start = ts;
-              var p = Math.min(1, (ts - start) / dur);
-              var val = Math.round(target * (0.4 + 0.6 * p));
-              el.textContent = (p >= 1 ? target : val) + suffix;
-              if (p < 1) window.requestAnimationFrame(step);
-            }
-            window.requestAnimationFrame(step);
-          })(els[i]);
-        }
-      }
-
-      for (var i = 0; i < tabBtns.length; i++) {
-        tabBtns[i].addEventListener('click', function () {
-          var target = this.getAttribute('data-tab');
-          for (var j = 0; j < tabBtns.length; j++) {
-            var act = tabBtns[j] === this;
-            tabBtns[j].classList.toggle('is-active', act);
-            tabBtns[j].setAttribute('aria-selected', act ? 'true' : 'false');
-          }
-          for (var k = 0; k < panels.length; k++) {
-            panels[k].classList.toggle('is-active', panels[k].id === 'tab-' + target);
-          }
-          updateNavLiquid();
-          if (target === 'shots') animateStageCounters();
-        });
-      }
-
-      window.addEventListener('resize', updateNavLiquid);
-      updateNavLiquid();
-
-      // Cue items highlight on click
-      var cueItems = document.querySelectorAll('#cueList .cue-item');
-      for (var c = 0; c < cueItems.length; c++) {
-        (function (item) {
-          item.addEventListener('click', function () {
-            for (var m = 0; m < cueItems.length; m++) {
-              cueItems[m].classList.toggle('is-current', cueItems[m] === item);
-            }
-          });
-        })(cueItems[c]);
-      }
-
-      // Tab 3 Story acts & 3D Flip Card
-      var storyActs = document.querySelectorAll('#stageStoryGrid .story-act-card');
-      for (var sa = 0; sa < storyActs.length; sa++) {
-        (function (card) {
-          card.addEventListener('click', function () {
-            for (var x = 0; x < storyActs.length; x++) {
-              storyActs[x].classList.toggle('is-active', storyActs[x] === card);
-            }
-          });
-        })(storyActs[sa]);
-      }
-
-      var stageFlipInner = document.getElementById('stageFlipInner');
-      var btnToBack = document.getElementById('btnStageFlipToBack');
-      var btnToFront = document.getElementById('btnStageFlipToFront');
-      if (btnToBack && stageFlipInner) {
-        btnToBack.addEventListener('click', function () {
-          stageFlipInner.classList.add('is-flipped');
-        });
-      }
-      if (btnToFront && stageFlipInner) {
-        btnToFront.addEventListener('click', function () {
-          stageFlipInner.classList.remove('is-flipped');
-        });
-      }
-
-      var deviceFrame = document.getElementById('deviceFrame');
-      var liveLayout = document.getElementById('liveLayout');
-      var btnViewport = document.getElementById('btnToggleViewport');
-      var btnCue = document.getElementById('btnToggleCue');
-      var btnReload = document.getElementById('btnReloadFrame');
-      var demoIframe = document.getElementById('demoIframe');
-
-      btnViewport.addEventListener('click', function () {
-        var isWide = deviceFrame.classList.toggle('is-desktop-mode');
-        this.textContent = isWide ? '切回手机竖屏' : '切换宽屏展开';
-      });
-
-      btnCue.addEventListener('click', function () {
-        var hidden = liveLayout.classList.toggle('is-wide');
-        this.textContent = hidden ? '显示提词卡' : '隐藏提词卡';
-      });
-
-      btnReload.addEventListener('click', function () {
-        demoIframe.src = './app/index.html';
-      });
-
-      var SHOTS = [
-        { file: 'pages-feed-index.png', title: 'pages/feed/index · 发现页瀑布流', sub: '双列错落卡片 + A4 语义检索 + 热门标签' },
-        { file: 'pages-feed-index--showFilterSheet.png', title: 'pages/feed/index · 多维筛选抽屉', sub: '标签多选 + 日期预设/自定义区间 + A4 联动' },
-        { file: 'pages-feed-index--showRateSheet.png', title: 'pages/feed/index · 1–5 星评分抽屉', sub: '点赞与评分分离 · 一人一帖可修改重算均分' },
-        { file: 'pages-detail-index.png', title: 'pages/detail/index · 动态详情页', sub: '多图轮播 + A4 一句话摘要 + 评分与二级评论' },
-        { file: 'pages-detail-index--showRateSheet.png', title: 'pages/detail/index · 详情评分面板', sub: '底部半屏评分组件' },
-        { file: 'pages-publish-index.png', title: 'pages/publish/index · 发布与编辑页', sub: '图文(最多9图)/短视频/纯文本 + AI 助手触发条' },
-        { file: 'pages-publish-index--showAiSheet.png', title: 'pages/publish/index · AI 创作助手抽屉', sub: 'A1 扩写润色 + A2 智能打标 + A3 合规预检' },
-        { file: 'pages-my-content-index.png', title: 'pages/my-content/index · 我的内容管理', sub: '状态筛选药丸 + 编辑重审 + 软删除回收站' },
-        { file: 'pages-my-content-index--showAppealSheet.png', title: 'pages/my-content/index · 发起申诉抽屉', sub: '系统风险提示回显 + 10–300 字申诉理由提交' },
-        { file: 'pages-classmate-index.png', title: 'pages/classmate/index · 同班同学主页', sub: '封闭班级圈层聚合（发帖数/获评均分/公开动态）' },
-        { file: 'pages-classmate-index--rateSheet.png', title: 'pages/classmate/index · 同学主页评分', sub: '同学主页内直接支持点赞与评分' },
-        { file: 'pages-profile-index.png', title: 'pages/profile/index · 个人中心', sub: '资料编辑 + 头像上传 + 演示切号与 AI 超时开关' },
-        { file: 'pages-profile-index--showPwdSheet.png', title: 'pages/profile/index · 修改登录密码', sub: '原密码/新密码/确认密码校验' },
-        { file: 'pages-login-index.png', title: 'pages/login/index · 班级账号登录', sub: '学号密码登录 + Mock 快速切换账号' },
-        { file: 'pages-login-index--forcePwd.png', title: 'pages/login/index · 首登强制改密', sub: '拦截 40302 状态，强制修改初始密码后解锁' }
-      ];
-
-      var shotsList = document.getElementById('shotsList');
-      var shotImg = document.getElementById('shotImg');
-      var shotTitle = document.getElementById('shotTitle');
-      var shotSub = document.getElementById('shotSub');
-      var currentShot = 0;
-
-      function selectShot(idx) {
-        currentShot = (idx + SHOTS.length) % SHOTS.length;
-        var item = SHOTS[currentShot];
-        shotImg.src = './shots/' + item.file;
-        shotTitle.textContent = item.title;
-        shotSub.textContent = item.sub;
-        var btns = shotsList.querySelectorAll('.shot-btn');
-        for (var b = 0; b < btns.length; b++) {
-          btns[b].classList.toggle('is-active', b === currentShot);
-        }
-      }
-
-      for (var s = 0; s < SHOTS.length; s++) {
-        (function (index) {
-          var item = SHOTS[index];
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'shot-btn' + (index === 0 ? ' is-active' : '');
-          btn.innerHTML = '<span class="shot-btn-title">' + (index + 1) + '. ' + item.title + '</span><span class="shot-btn-sub">' + item.sub + '</span>';
-          btn.addEventListener('click', function () {
-            selectShot(index);
-          });
-          shotsList.appendChild(btn);
-        })(s);
-      }
-
-      document.getElementById('btnPrevShot').addEventListener('click', function () {
-        selectShot(currentShot - 1);
-      });
-      document.getElementById('btnNextShot').addEventListener('click', function () {
-        selectShot(currentShot + 1);
-      });
     })();
   </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="appRoot" class="app-root">
+    <!-- Desktop Fixed Left Sidebar (>= 900px) -->
+    <aside class="desktop-sidebar" aria-label="主导航">
+      <button type="button" id="brandHomeBtn" class="brand-btn" aria-label="返回校园圈发现页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+            <rect width="32" height="32" rx="9" fill="#0071E3"/>
+            <circle cx="16" cy="16" r="6.5" stroke="#FFFFFF" stroke-width="2.2"/>
+            <circle cx="23.5" cy="9" r="2" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">校园圈</span>
+      </button>
+
+      <nav class="side-nav" aria-label="桌面功能区">
+        <button type="button" class="side-nav-item is-active" data-view="feed" aria-current="page">
+          <svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-5.5a1.5 1.5 0 0 1 3 0V21H18a1 1 0 0 0 1-1V9.5"/>
+          </svg>
+          <span>发现</span>
+        </button>
+
+        <button type="button" class="side-nav-item" data-view="messages">
+          <svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>
+          </svg>
+          <span class="side-nav-label">消息</span>
+          <span id="sideMsgBadge" class="nav-badge tabular-nums" hidden>0</span>
+        </button>
+
+        <button type="button" class="side-nav-item" data-view="circle">
+          <svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="8.5" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9.5" r="2.5"/><path d="M16.5 20a5 5 0 0 1 5-4.8"/>
+          </svg>
+          <span>同学圈</span>
+        </button>
+
+        <button type="button" class="side-nav-item" data-view="mine">
+          <svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.5 9.5h7"/><path d="M8.5 13.5h7"/><path d="M8.5 17.5h4"/>
+          </svg>
+          <span>我的内容</span>
+        </button>
+
+        <button type="button" class="side-nav-item" data-view="profile">
+          <svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8.5" r="3.75"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>
+          </svg>
+          <span>个人中心</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-pressed="false" aria-label="切换夜间模式">
+          <svg class="ic theme-ic-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="ic theme-ic-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <span id="themeToggleLabel">夜间模式</span>
+        </button>
+
+        <button type="button" id="desktopPublishBtn" class="btn-primary btn-sidebar-publish">
+          <svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"/><path d="M5 12h14"/>
+          </svg>
+          <span>发布动态</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="app-main">
+      <!-- Sticky Liquid-Glass Topbar (Single Clean Row on both Desktop & Mobile) -->
+      <header id="topBar" class="topbar glass-bar" role="banner">
+        <div class="topbar-inner">
+          <div class="mobile-brand-mini" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+              <rect width="32" height="32" rx="8" fill="#0071E3"/>
+              <circle cx="16" cy="16" r="6.5" stroke="#FFFFFF" stroke-width="2.2"/>
+              <circle cx="23.5" cy="9" r="2" fill="#FFFFFF"/>
+            </svg>
+          </div>
+
+          <form id="searchForm" class="search-pill" role="search">
+            <svg class="search-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              aria-label="搜索动态"
+              placeholder="搜索校园动态、话题或同学"
+              autocomplete="off"
+            >
+            <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="清空搜索" hidden>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6L6 18"/><path d="M6 6l12 12"/>
+              </svg>
+            </button>
+          </form>
+
+          <div class="topbar-actions">
+            <button type="button" id="filterTriggerBtn" class="btn-pill-glass" aria-expanded="false" aria-controls="filterPanel">
+              <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6h16"/><path d="M7 12h10"/><path d="M10 18h4"/>
+              </svg>
+              <span class="filter-btn-label">筛选</span>
+              <span id="filterBadgeDot" class="filter-badge-dot tabular-nums" hidden>0</span>
+            </button>
+
+            <button type="button" id="mobileThemeToggleBtn" class="btn-icon-glass mobile-only-flex" aria-pressed="false" aria-label="切换夜间模式">
+              <svg class="ic theme-ic-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+              </svg>
+              <svg class="ic theme-ic-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+              </svg>
+            </button>
+
+            <button type="button" id="topUserBtn" class="user-pill-btn hide-sm" aria-label="个人中心">
+              <img id="topUserAvatar" class="avatar-sm" src="" alt="">
+              <span id="topUserName" class="user-pill-name">林知夏</span>
+            </button>
+            <button type="button" id="topLoginBtn" class="btn-primary btn-compact" hidden>登录</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Global Feedback Toast -->
+      <div id="toastBanner" class="toast-pill" role="status" aria-live="polite" hidden></div>
+
+      <!-- Views Container -->
+      <main class="main-container">
+        <!-- 1. Feed Discovery View -->
+        <section id="viewFeed" class="view-section" aria-label="校园发现">
+          <div class="topic-bar-wrap">
+            <div id="topicBar" class="topic-bar" role="tablist" aria-label="话题分类"></div>
+          </div>
+
+          <div id="activeFilterStrip" class="active-filter-strip" hidden>
+            <span id="activeFilterSummary" class="active-filter-text"></span>
+            <button type="button" id="clearAllFiltersBtn" class="link-btn">清除筛选</button>
+          </div>
+
+          <div id="masonryGrid" class="masonry-grid"></div>
+
+          <div id="feedEmpty" class="empty-panel" hidden>
+            <h2 class="empty-title">暂无匹配的动态</h2>
+            <p class="empty-desc">试试更换搜索词或调整筛选条件</p>
+            <button type="button" id="emptyClearBtn" class="btn-secondary">查看全部动态</button>
+          </div>
+        </section>
+
+        <!-- 2. Messages View (Follows, Notifications, 1-on-1 DM Chat) -->
+        <section id="viewMessages" class="view-section" aria-label="消息中心" hidden>
+          <div class="section-head section-head-row">
+            <div>
+              <h1 class="page-h1">消息中心</h1>
+              <p class="page-sub">查看私信对话、互动通知与关注动态</p>
+            </div>
+            <button type="button" id="markAllReadBtn" class="btn-secondary btn-compact">全部已读</button>
+          </div>
+
+          <div class="seg-scroll">
+            <div id="messagesTabs" class="seg-control" role="tablist" aria-label="消息分类">
+              <button type="button" role="tab" class="seg-btn is-active" data-msg-tab="ALL" aria-selected="true">全部动态</button>
+              <button type="button" role="tab" class="seg-btn" data-msg-tab="DM" aria-selected="false">私信聊天</button>
+              <button type="button" role="tab" class="seg-btn" data-msg-tab="NOTIFY" aria-selected="false">互动通知</button>
+              <button type="button" role="tab" class="seg-btn" data-msg-tab="FOLLOW" aria-selected="false">关注与粉丝</button>
+            </div>
+          </div>
+
+          <div id="messagesContainer"></div>
+        </section>
+
+        <!-- 3. Classmates / Circle View -->
+        <section id="viewCircle" class="view-section" aria-label="同学圈" hidden>
+          <div class="section-head">
+            <h1 class="page-h1">同学圈</h1>
+            <p class="page-sub">查看圈内同学近况与公开发布的校园日常</p>
+          </div>
+          <div id="circleMembersPanel" class="unified-panel"></div>
+        </section>
+
+        <!-- 4. Selected Classmate Sub-View -->
+        <section id="viewClassmate" class="view-section" aria-label="同学主页" hidden>
+          <div class="subview-bar">
+            <button type="button" id="classmateBackBtn" class="btn-secondary btn-compact">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
+              </svg>
+              <span>返回</span>
+            </button>
+          </div>
+          <div id="classmateHeroPanel" class="unified-panel classmate-hero-panel"></div>
+          <div class="sub-grid-head">
+            <h2 class="section-h2">公开动态</h2>
+          </div>
+          <div id="classmateMasonryGrid" class="masonry-grid"></div>
+          <div id="classmateEmpty" class="empty-panel" hidden>
+            <h2 class="empty-title">暂无公开动态</h2>
+            <p class="empty-desc">该同学还没有公开发布的动态</p>
+          </div>
+        </section>
+
+        <!-- 5. My Content View (Lifecycle Management: Publish, Private, Drafts, Deleted/Restore) -->
+        <section id="viewMine" class="view-section" aria-label="我的内容" hidden>
+          <div class="section-head section-head-row">
+            <div>
+              <h1 class="page-h1">我的内容</h1>
+              <p class="page-sub">管理动态状态、私密权限与草稿内容</p>
+            </div>
+            <button type="button" id="minePublishBtn" class="btn-primary btn-compact hide-sm">+ 发布动态</button>
+          </div>
+
+          <div class="seg-scroll">
+            <div id="mineStatusTabs" class="seg-control" role="tablist" aria-label="内容状态">
+              <button type="button" role="tab" class="seg-btn is-active" data-status="ALL" aria-selected="true">全部</button>
+              <button type="button" role="tab" class="seg-btn" data-status="PUBLISHED" aria-selected="false">已发布</button>
+              <button type="button" role="tab" class="seg-btn" data-status="PRIVATE" aria-selected="false">仅私密</button>
+              <button type="button" role="tab" class="seg-btn" data-status="PENDING_REVIEW" aria-selected="false">审核中</button>
+              <button type="button" role="tab" class="seg-btn" data-status="REJECTED" aria-selected="false">未通过</button>
+              <button type="button" role="tab" class="seg-btn" data-status="APPEALING" aria-selected="false">申诉中</button>
+              <button type="button" role="tab" class="seg-btn" data-status="DRAFT" aria-selected="false">草稿箱</button>
+              <button type="button" role="tab" class="seg-btn" data-status="DELETED" aria-selected="false">已删除</button>
+            </div>
+          </div>
+
+          <div id="mineSummaryBar" class="mine-summary-bar tabular-nums">共 0 条 · 管理动态状态与申诉记录</div>
+
+          <div id="mineListPanel" class="unified-panel mine-list-panel"></div>
+          <div id="mineEmpty" class="empty-panel" hidden>
+            <h2 class="empty-title">当前分类暂无内容</h2>
+            <p class="empty-desc">发布一条动态，记录今天的校园时刻</p>
+            <button type="button" id="mineEmptyPublishBtn" class="btn-primary">去发布</button>
+          </div>
+        </section>
+
+        <!-- 6. Personal Profile, Theme, Interaction Records & Account Security View -->
+        <section id="viewProfile" class="view-section" aria-label="个人中心" hidden>
+          <div class="reading-col">
+            <div class="section-head">
+              <h1 class="page-h1">个人中心</h1>
+              <p class="page-sub">管理个人资料、外观模式、互动记录与账号安全</p>
+            </div>
+            <div id="profileContainer"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Fixed iOS Liquid-Glass Bottom Tab Bar (< 900px) — 5 Symmetric Slots -->
+    <nav id="mobileTabBar" class="mobile-tabbar glass-bar" aria-label="底部导航">
+      <button type="button" class="tab-item is-active" data-tab="feed">
+        <svg class="ic tab-ic-line" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-5.5a1.5 1.5 0 0 1 3 0V21H18a1 1 0 0 0 1-1V9.5"/>
+        </svg>
+        <svg class="ic tab-ic-fill" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5H14.5V16a2 2 0 0 0-5 0v5.5H4.5A1.5 1.5 0 0 1 3 20z"/>
+        </svg>
+        <span>发现</span>
+      </button>
+
+      <button type="button" class="tab-item" data-tab="messages">
+        <span class="tab-ic-wrap">
+          <svg class="ic tab-ic-line" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>
+          </svg>
+          <svg class="ic tab-ic-fill" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>
+          </svg>
+          <span id="mobMsgBadge" class="tab-badge tabular-nums" hidden>0</span>
+        </span>
+        <span>消息</span>
+      </button>
+
+      <button type="button" class="tab-item tab-item-compose" data-tab="publish" aria-label="发布动态">
+        <span class="tab-plus-pill">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14"/><path d="M5 12h14"/>
+          </svg>
+        </span>
+      </button>
+
+      <button type="button" class="tab-item" data-tab="mine">
+        <svg class="ic tab-ic-line" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.5 9.5h7"/><path d="M8.5 13.5h7"/><path d="M8.5 17.5h4"/>
+        </svg>
+        <svg class="ic tab-ic-fill" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="3.5"/>
+          <path d="M8.5 9.5h7" stroke="#FFFFFF" stroke-width="1.8"/><path d="M8.5 13.5h7" stroke="#FFFFFF" stroke-width="1.8"/><path d="M8.5 17.5h4" stroke="#FFFFFF" stroke-width="1.8"/>
+        </svg>
+        <span>我的</span>
+      </button>
+
+      <button type="button" class="tab-item" data-tab="profile">
+        <svg class="ic tab-ic-line" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8.5" r="3.75"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>
+        </svg>
+        <svg class="ic tab-ic-fill" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0Z"/>
+        </svg>
+        <span>个人</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Filter Popover (Desktop) / Edge-Anchored Bottom Sheet (Mobile) -->
+  <div id="filterScrim" class="sheet-scrim" hidden></div>
+  <div id="filterPanel" class="filter-popover glass-overlay" role="dialog" aria-label="筛选动态" hidden>
+    <div class="sheet-grabber mobile-only-block" aria-hidden="true"></div>
+    <div class="filter-pop-head">
+      <h2 class="filter-pop-title">筛选动态</h2>
+      <button type="button" id="filterCloseBtn" class="icon-close-btn" aria-label="关闭筛选">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M18 6L6 18"/><path d="M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="filter-pop-body">
+      <div class="filter-group">
+        <div class="filter-group-label">话题标签</div>
+        <div id="filterTagsGrid" class="filter-chips"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-label">发布时间</div>
+        <div id="filterDatePresets" class="filter-chips">
+          <button type="button" class="chip-pill is-active" data-preset="all">全部</button>
+          <button type="button" class="chip-pill" data-preset="today">今天</button>
+          <button type="button" class="chip-pill" data-preset="week">近 7 天</button>
+          <button type="button" class="chip-pill" data-preset="month">本月</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-label">自定义日期</div>
+        <div class="date-range-row">
+          <input type="date" id="filterStartDate" class="date-input" aria-label="开始日期">
+          <span class="date-sep">至</span>
+          <input type="date" id="filterEndDate" class="date-input" aria-label="结束日期">
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-pop-footer">
+      <button type="button" id="filterResetBtn" class="btn-secondary btn-compact">重置</button>
+      <button type="button" id="filterApplyBtn" class="btn-primary btn-compact">应用筛选</button>
+    </div>
+  </div>
+
+  <!-- Post Detail Modal (Desktop Split-Pane Lightbox / Mobile Fullscreen Vertical Page) -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="动态详情" hidden>
+    <div id="detailDialog" class="modal-surface detail-surface"></div>
+  </div>
+
+  <!-- Compose / Edit Post Modal -->
+  <div id="composeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="发布动态" hidden>
+    <div class="modal-surface compose-surface">
+      <div class="modal-head">
+        <h2 id="composeHeading" class="modal-title">发布动态</h2>
+        <button type="button" class="icon-close-btn" data-close-modal="composeModal" aria-label="关闭">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M18 6L6 18"/><path d="M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="composeForm" class="compose-body" novalidate>
+        <div id="composeError" class="inline-alert inline-alert-error" hidden></div>
+
+        <div class="form-field">
+          <label for="composeTitle" class="field-lbl">标题</label>
+          <input type="text" id="composeTitle" class="input-field" maxlength="40" placeholder="写一句吸引人的标题（最多 40 字）">
+        </div>
+
+        <div class="form-field">
+          <div class="field-lbl-row">
+            <label for="composeContent" class="field-lbl">正文</label>
+            <span id="composeCount" class="field-counter tabular-nums">0 / 1000</span>
+          </div>
+          <textarea id="composeContent" class="textarea-field" rows="4" maxlength="1000" placeholder="分享此刻想法、经历或细节…"></textarea>
+        </div>
+
+        <!-- Subtle AI Tools Strip -->
+        <div class="ai-strip-panel">
+          <div class="ai-strip-row">
+            <div class="seg-control seg-mini" role="group" aria-label="润色风格">
+              <button type="button" class="seg-btn is-active" data-tone="lively">轻松</button>
+              <button type="button" class="seg-btn" data-tone="minimal">简约</button>
+            </div>
+            <div class="ai-strip-actions">
+              <button type="button" id="aiPolishBtn" class="btn-chip-accent">AI 润色</button>
+              <button type="button" id="aiTagsBtn" class="btn-chip-accent">智能标签</button>
+              <button type="button" id="aiPrecheckBtn" class="btn-chip-neutral">发布前检查</button>
+            </div>
+          </div>
+          <div id="aiOutputCard" class="ai-result-card" hidden></div>
+        </div>
+
+        <!-- Media Selector -->
+        <div class="form-field">
+          <div class="field-lbl-row">
+            <span class="field-lbl">媒体内容</span>
+            <div id="composeMediaTabs" class="seg-control seg-mini" role="tablist">
+              <button type="button" class="seg-btn is-active" data-media="IMAGE">图片</button>
+              <button type="button" class="seg-btn" data-media="VIDEO">视频</button>
+              <button type="button" class="seg-btn" data-media="TEXT">纯文字</button>
+            </div>
+          </div>
+
+          <div id="composeMediaImagesBox" class="media-picker-box">
+            <div id="composeImagesPreview" class="thumb-grid"></div>
+            <label class="upload-tile" for="composeImageInput">
+              <input type="file" id="composeImageInput" accept="image/*" multiple hidden>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                <path d="M12 5v14"/><path d="M5 12h14"/>
+              </svg>
+              <span>添加图片（最多 9 张）</span>
+            </label>
+          </div>
+
+          <div id="composeMediaVideoBox" class="media-picker-box" hidden>
+            <div id="composeVideoPreview" class="video-preview-row" hidden></div>
+            <label id="composeVideoLabel" class="upload-tile" for="composeVideoInput">
+              <input type="file" id="composeVideoInput" accept="video/mp4,video/quicktime,video/*" hidden>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="15" height="14" rx="2.5"/><path d="M17 10l5-3v10l-5-3z"/>
+              </svg>
+              <span>选择视频（MP4 / MOV）</span>
+            </label>
+          </div>
+
+          <div id="composeMediaTextHint" class="text-only-hint" hidden>
+            纯文字卡片将以简洁排版呈现标题与摘要
+          </div>
+        </div>
+
+        <!-- Tags -->
+        <div class="form-field">
+          <div class="field-lbl-row">
+            <span class="field-lbl">话题标签</span>
+            <span id="composeTagCount" class="field-counter tabular-nums">0 / 5</span>
+          </div>
+          <div id="composeSelectedTags" class="selected-tags-row" hidden></div>
+          <div class="tag-input-row">
+            <input type="text" id="composeTagInput" class="input-field" maxlength="16" placeholder="输入自定义标签（如 期中打卡）">
+            <button type="button" id="composeAddTagBtn" class="btn-secondary btn-compact">添加</button>
+          </div>
+          <div id="composeHotTags" class="filter-chips"></div>
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" class="btn-secondary" data-close-modal="composeModal">取消</button>
+          <button type="button" id="composeSaveDraftBtn" class="btn-secondary">存草稿</button>
+          <button type="submit" id="composeSubmitBtn" class="btn-primary">发布</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Appeal Modal -->
+  <div id="appealModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="发起申诉" hidden>
+    <div class="modal-surface small-surface">
+      <div class="modal-head">
+        <h2 class="modal-title">发起复核申诉</h2>
+        <button type="button" class="icon-close-btn" data-close-modal="appealModal" aria-label="关闭">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M18 6L6 18"/><path d="M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="appealForm" class="compose-body" novalidate>
+        <div id="appealReasonHint" class="inline-alert inline-alert-warn" hidden></div>
+        <div id="appealError" class="inline-alert inline-alert-error" hidden></div>
+        <div class="form-field">
+          <label for="appealTextarea" class="field-lbl">申诉说明（10–300 字）</label>
+          <textarea id="appealTextarea" class="textarea-field" rows="4" maxlength="300" placeholder="请补充说明发布背景与内容用途…"></textarea>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-secondary" data-close-modal="appealModal">取消</button>
+          <button type="submit" class="btn-primary">提交申诉</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="editProfileModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="编辑个人资料" hidden>
+    <div class="modal-surface small-surface">
+      <div class="modal-head">
+        <h2 class="modal-title">编辑个人资料</h2>
+        <button type="button" class="icon-close-btn" data-close-modal="editProfileModal" aria-label="关闭">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M18 6L6 18"/><path d="M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="editProfileForm" class="compose-body" novalidate>
+        <div id="editProfileError" class="inline-alert inline-alert-error" hidden></div>
+        <div class="avatar-edit-row">
+          <img id="modalAvatarPreview" class="avatar-lg" src="" alt="">
+          <label class="btn-secondary btn-compact" for="modalAvatarFile">
+            <input type="file" id="modalAvatarFile" accept="image/*" hidden>
+            <span>更换头像</span>
+          </label>
+        </div>
+        <div id="modalPresetAvatars" class="preset-avatar-strip"></div>
+        <div class="form-field">
+          <label for="modalNickname" class="field-lbl">昵称</label>
+          <input type="text" id="modalNickname" class="input-field" maxlength="20" placeholder="请输入昵称">
+        </div>
+        <div class="form-field">
+          <label for="modalBio" class="field-lbl">个人简介</label>
+          <textarea id="modalBio" class="textarea-field" rows="3" maxlength="120" placeholder="介绍一下自己…"></textarea>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-secondary" data-close-modal="editProfileModal">取消</button>
+          <button type="submit" class="btn-primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Password Change Modal -->
+  <div id="pwdModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="修改密码" hidden>
+    <div class="modal-surface small-surface">
+      <div class="modal-head">
+        <h2 id="pwdModalHeading" class="modal-title">修改登录密码</h2>
+        <button type="button" id="pwdCloseBtn" class="icon-close-btn" data-close-modal="pwdModal" aria-label="关闭">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M18 6L6 18"/><path d="M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="pwdForm" class="compose-body" novalidate>
+        <div id="pwdForceNotice" class="inline-alert inline-alert-warn" hidden>为了您的账号安全，首次登录请先设置个人新密码。</div>
+        <div id="pwdError" class="inline-alert inline-alert-error" hidden></div>
+        <div class="form-field">
+          <label for="oldPwdInput" class="field-lbl">原密码</label>
+          <input type="password" id="oldPwdInput" class="input-field" placeholder="请输入当前密码">
+        </div>
+        <div class="form-field">
+          <label for="newPwdInput" class="field-lbl">新密码</label>
+          <input type="password" id="newPwdInput" class="input-field" placeholder="至少 6 位，不能与原密码相同">
+        </div>
+        <div class="form-field">
+          <label for="confirmPwdInput" class="field-lbl">确认新密码</label>
+          <input type="password" id="confirmPwdInput" class="input-field" placeholder="请再次输入新密码">
+        </div>
+        <div class="modal-foot">
+          <button type="button" id="pwdCancelBtn" class="btn-secondary" data-close-modal="pwdModal">取消</button>
+          <button type="submit" class="btn-primary">保存新密码</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Login / Account Switch Modal -->
+  <div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="登录校园圈" hidden>
+    <div class="modal-surface small-surface">
+      <div class="modal-head">
+        <h2 class="modal-title">登录校园圈</h2>
+        <button type="button" class="icon-close-btn" data-close-modal="loginModal" aria-label="关闭">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M18 6L6 18"/><path d="M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="loginForm" class="compose-body" novalidate>
+        <p class="modal-sub">使用校园实名学号与登录密码进入圈子</p>
+        <div id="loginError" class="inline-alert inline-alert-error" hidden></div>
+        <div class="form-field">
+          <label for="loginStudentNo" class="field-lbl">学号</label>
+          <input type="text" id="loginStudentNo" class="input-field" placeholder="请输入学号">
+        </div>
+        <div class="form-field">
+          <label for="loginPassword" class="field-lbl">密码</label>
+          <input type="password" id="loginPassword" class="input-field" placeholder="请输入密码">
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-secondary" data-close-modal="loginModal">取消</button>
+          <button type="submit" class="btn-primary">登录</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

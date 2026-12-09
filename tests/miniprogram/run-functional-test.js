@@ -68,7 +68,7 @@ async function main() {
       const profileCtrl = rt.mountPage('pages/profile/index', {});
       await profileCtrl.flush();
       profileCtrl.instance.onNicknameInput({ detail: { value: '林知夏_测试' } });
-      profileCtrl.instance.onBioInput({ detail: { value: '软工2401 · 原生小程序联调测试' } });
+      profileCtrl.instance.onBioInput({ detail: { value: '计算机 2024 级 · 原生小程序联调测试' } });
       const uploadRes = await profileCtrl.instance.handlePickedAvatarFile({
         path: 'temp://avatar.png',
         size: 120000,
@@ -77,17 +77,18 @@ async function main() {
       assertTrue(uploadRes.ok, 'avatar upload should succeed');
       const saved = await api.updateProfile({
         nickname: '林知夏_测试',
-        bio: '软工2401 · 原生小程序联调测试',
+        bio: '计算机 2024 级 · 原生小程序联调测试',
       });
       assertEqual(saved.nickname, '林知夏_测试');
       assertEqual(auth.getCurrentUser().nickname, '林知夏_测试');
-      await api.updateProfile({ nickname: '林知夏', bio: '软工2401 学习委员 · 喜欢图书馆晚自习和校园扫街摄影' });
+      await api.updateProfile({ nickname: '林知夏', bio: '计算机 2024 级 · 喜欢图书馆晚自习和校园扫街摄影' });
     }, results);
 
     await runTest('F03: Feed 双列瀑布流加载、标签/日期/A4 语义检索、点赞与 1-5 星评分', async () => {
       const feedCtrl = rt.mountPage('pages/feed/index', {});
       await feedCtrl.flush();
       assertTrue(feedCtrl.data.posts.length >= 5, 'feed should render >= 5 seeded posts');
+      assertTrue(Boolean(feedCtrl.data.posts[0].title), 'feed cards should include dedicated post title');
       assertTrue(feedCtrl.data.leftList.length > 0 && feedCtrl.data.rightList.length > 0, 'both masonry columns should have items');
 
       // A4 semantic search
@@ -116,6 +117,7 @@ async function main() {
       const detailCtrl = rt.mountPage('pages/detail/index', { id: 'p1' });
       await detailCtrl.flush();
       assertTrue(Boolean(detailCtrl.data.post && detailCtrl.data.post.id === 'p1'), 'detail should load p1');
+      assertTrue(Boolean(detailCtrl.data.post.title), 'detail should include dedicated post title');
 
       // Level-1 comment
       detailCtrl.instance.onCommentInput({ detail: { value: '笔记整理得非常清晰！' } });
@@ -141,6 +143,7 @@ async function main() {
     await runTest('F05: Publish AI A1/A2/A3、超时降级、图文与视频转码发布', async () => {
       const pubCtrl = rt.mountPage('pages/publish/index', {});
       await pubCtrl.flush();
+      pubCtrl.instance.onTitleInput({ detail: { value: '图书馆三楼晚自习笔记' } });
       pubCtrl.instance.onContentInput({ detail: { value: '今晚图书馆三楼继续刷软件工程用例图' } });
 
       // A1 polish normal + adopt
@@ -170,11 +173,13 @@ async function main() {
       await pubCtrl.instance.onAddSampleImage();
       const created = await pubCtrl.instance.onSubmitPost();
       assertTrue(created.ok, 'image post creation should succeed');
+      assertEqual(created.data.post.title, '图书馆三楼晚自习笔记');
 
       // Video upload & transcode READY progression
       const pubVideoCtrl = rt.mountPage('pages/publish/index', {});
       await pubVideoCtrl.flush();
       pubVideoCtrl.instance.onSwitchMediaMode({ currentTarget: { dataset: { mode: 'video' } } });
+      pubVideoCtrl.instance.onTitleInput({ detail: { value: '操场夜跑打卡视频' } });
       pubVideoCtrl.instance.onContentInput({ detail: { value: '操场夜跑打卡视频' } });
       await pubVideoCtrl.instance.onAddSampleVideo();
       const vidCreated = await pubVideoCtrl.instance.onSubmitPost();
@@ -230,6 +235,298 @@ async function main() {
       assertTrue(Boolean(captured[0].header && captured[0].header.Authorization), 'Bearer token header must be attached');
       env.resetConfig();
       assertTrue(env.isMockMode(), 'env.resetConfig should restore mock mode');
+    }, results);
+
+    await runTest('F08: Dark Mode 主题切换、持久化与 custom-tab-bar 联动', async () => {
+      await api.demoLoginAsUser('u1');
+      const theme = rt.loadModule('utils/theme');
+      const feedCtrl = rt.mountPage('pages/feed/index', {});
+      await feedCtrl.flush();
+
+      theme.setTheme('light');
+      theme.applyPageTheme(feedCtrl.instance);
+      assertFalse(theme.isDark(), 'initial theme should be light');
+      assertFalse(Boolean(feedCtrl.data.isDark), 'page isDark should be false in light mode');
+
+      const tabBar = feedCtrl.instance.getTabBar();
+      assertTrue(Boolean(tabBar), 'tab page getTabBar() must return custom-tab-bar instance');
+      assertFalse(Boolean(tabBar.data.isDark), 'tabBar isDark should initially be false');
+
+      const toggledDark = theme.toggleTheme(feedCtrl.instance);
+      assertEqual(toggledDark, 'dark');
+      assertTrue(theme.isDark(), 'theme.isDark() should be true after toggle');
+      assertEqual(rt.wx.getStorageSync('cc_theme'), 'dark');
+      assertTrue(Boolean(rt.app.globalData.isDark), 'app.globalData.isDark should sync');
+      assertTrue(Boolean(feedCtrl.data.isDark), 'page isDark should update to true');
+      assertTrue(Boolean(tabBar.data.isDark), 'custom-tab-bar isDark should update to true');
+      assertTrue(Boolean(tabBar.data.resolvedDark), 'custom-tab-bar resolvedDark should update to true');
+
+      // Re-apply with unreadCount and verify persistence, then restore light
+      theme.applyPageTheme(feedCtrl.instance, { selected: 0, unreadCount: 5 });
+      assertEqual(tabBar.data.badgeText, '5');
+
+      const toggledLight = theme.toggleTheme(feedCtrl.instance);
+      assertEqual(toggledLight, 'light');
+      assertEqual(rt.wx.getStorageSync('cc_theme'), 'light');
+      assertFalse(Boolean(feedCtrl.data.isDark), 'page isDark should restore to false');
+      assertFalse(Boolean(tabBar.data.isDark), 'custom-tab-bar isDark should restore to false');
+      feedCtrl.unload();
+    }, results);
+
+    await runTest('F09: 关注、通知、未读汇总与 1-on-1 私信聊天校验闭环', async () => {
+      await api.resetDemoData();
+      await api.demoLoginAsUser('u1');
+
+      // Follow / Unfollow + self-follow guard
+      let selfFollowBlocked = false;
+      try {
+        await api.followUser('u1');
+      } catch (err) {
+        selfFollowBlocked = err && err.code === 400;
+      }
+      assertTrue(selfFollowBlocked, 'followUser(self) must reject with 400');
+
+      const folRes = await api.followUser('u4');
+      assertTrue(Boolean(folRes.isFollowing), 'followUser(u4) should return isFollowing=true');
+      const followingList = await api.getFollowList('u1', 'following');
+      assertTrue(
+        followingList.list.some((u) => u.id === 'u4'),
+        'getFollowList(following) should include u4'
+      );
+      const unfolRes = await api.unfollowUser('u4');
+      assertFalse(Boolean(unfolRes.isFollowing), 'unfollowUser(u4) should return isFollowing=false');
+
+      // Notifications & unread summary
+      const notifRes = await api.getNotifications({ type: 'ALL' });
+      assertTrue(notifRes.list.length >= 6, 'seeded notifications should have >= 6 items');
+      const types = new Set(notifRes.list.map((n) => n.type));
+      for (const expectedType of ['FOLLOW', 'LIKE', 'FAVORITE', 'COMMENT', 'REPLY']) {
+        assertTrue(types.has(expectedType), `notifications should cover ${expectedType}`);
+      }
+      const unreadBefore = await api.getUnreadSummary();
+      assertTrue(unreadBefore.totalUnread > 0, 'seeded unread summary should be > 0');
+
+      // Conversations & opening u3 thread clears unread messages
+      const convs = await api.getConversations();
+      assertTrue(convs.list.length >= 2, 'should have >= 2 seeded DM conversations');
+      const u3Conv = convs.list.find((c) => c.peerId === 'u3');
+      assertTrue(Boolean(u3Conv && u3Conv.unreadCount >= 1), 'u3 thread should initially have unread');
+
+      const threadU3 = await api.getConversationMessages('u3');
+      assertTrue(threadU3.list.length >= 2, 'u3 thread should have >= 2 messages');
+      assertEqual(threadU3.unread.unreadMessages, 0);
+
+      // Send DM & validation guards (400 self, 404 missing, 42201 DFA)
+      const sent = await api.sendDirectMessage('u2', '今晚七点半图书馆三楼见');
+      assertEqual(sent.message.content, '今晚七点半图书馆三楼见');
+      assertEqual(sent.thread.lastMessage, '今晚七点半图书馆三楼见');
+
+      let selfDmCode = 0;
+      try {
+        await api.sendDirectMessage('u1', 'hello');
+      } catch (err) {
+        selfDmCode = err && err.code;
+      }
+      assertEqual(selfDmCode, 400);
+
+      let missingDmCode = 0;
+      try {
+        await api.sendDirectMessage('u_nonexistent', 'hello');
+      } catch (err) {
+        missingDmCode = err && err.code;
+      }
+      assertEqual(missingDmCode, 404);
+
+      let dfaDmCode = 0;
+      try {
+        await api.sendDirectMessage('u2', '代考包过加群');
+      } catch (err) {
+        dfaDmCode = err && err.code;
+      }
+      assertEqual(dfaDmCode, 42201);
+
+      const markRes = await api.markNotificationsRead([]);
+      assertEqual(markRes.unread.unreadNotifications, 0);
+
+      // Regression (Gate 2): Profile 关注/粉丝 -> messages tab/sub-tab handoff
+      const profileCtrl = rt.mountPage('pages/profile/index', {});
+      await profileCtrl.flush();
+      profileCtrl.instance.onOpenFollows({ currentTarget: { dataset: { sub: 'followers' } } });
+      assertTrue(
+        Boolean(
+          rt.app.globalData.pendingMessagesTab &&
+            rt.app.globalData.pendingMessagesTab.activeTab === 'follows' &&
+            rt.app.globalData.pendingMessagesTab.followTab === 'followers'
+        ),
+        'onOpenFollows should set app.globalData.pendingMessagesTab to follows/followers'
+      );
+      const messagesCtrl = rt.mountPage('pages/messages/index', {});
+      messagesCtrl.instance.onShow();
+      await messagesCtrl.flush();
+      assertEqual(messagesCtrl.data.activeTab, 'follows');
+      assertEqual(messagesCtrl.data.followTab, 'followers');
+      assertEqual(rt.app.globalData.pendingMessagesTab, null);
+      messagesCtrl.unload();
+      profileCtrl.unload();
+    }, results);
+
+    await runTest('F10: 动态私密权限、软删除恢复与草稿箱全流程', async () => {
+      await api.resetDemoData();
+      await api.demoLoginAsUser('u1');
+
+      // Private visibility hides post from public Feed, Classmate & non-author detail/interactions
+      const privRes = await api.setPostVisibility('p1', 'PRIVATE');
+      assertEqual(privRes.visibility, 'PRIVATE');
+
+      const publicFeed = await api.getPosts({ page: 1, size: 50 });
+      assertFalse(publicFeed.list.some((p) => p.id === 'p1'), 'PRIVATE post p1 must be hidden from public Feed');
+
+      const myPriv = await api.getMyPosts({ status: 'PRIVATE', page: 1, size: 20 });
+      assertTrue(myPriv.list.some((p) => p.id === 'p1'), 'PRIVATE post p1 must appear in my-content PRIVATE tab');
+
+      await api.demoLoginAsUser('u2');
+      const classmateU1 = await api.getClassmateDetail('u1');
+      assertFalse(classmateU1.list.some((p) => p.id === 'p1'), 'PRIVATE post p1 must be excluded from Classmate detail');
+
+      let nonAuthorDetailErr = 0;
+      try {
+        await api.getPostDetail('p1');
+      } catch (err) {
+        nonAuthorDetailErr = err && err.code;
+      }
+      assertEqual(nonAuthorDetailErr, 404);
+
+      let nonAuthorLikeErr = 0;
+      try {
+        await api.likePost('p1');
+      } catch (err) {
+        nonAuthorLikeErr = err && err.code;
+      }
+      assertEqual(nonAuthorLikeErr, 404);
+
+      await api.demoLoginAsUser('u1');
+      const pubAgain = await api.setPostVisibility('p1', 'PUBLIC');
+      assertEqual(pubAgain.visibility, 'PUBLIC');
+
+      // Soft delete & restore
+      await api.deletePost('p3');
+      const delList = await api.getMyPosts({ status: 'DELETED', page: 1, size: 20 });
+      assertTrue(delList.list.some((p) => p.id === 'p3' && p.isDeleted), 'p3 should appear in DELETED list');
+      const restored = await api.restorePost('p3');
+      assertFalse(Boolean(restored.isDeleted), 'restorePost should clear isDeleted');
+      assertEqual(restored.moderationStatus, 'AUTO_PASS');
+
+      // Drafts: seeded >= 2, save/update/publish/delete
+      const draftsBefore = await api.getDrafts();
+      assertTrue(draftsBefore.list.length >= 2, 'should have >= 2 seeded drafts');
+
+      const savedDraftRes = await api.saveDraft({
+        title: '草稿测试标题',
+        content: '记录一段待发布的校园随笔草稿',
+        tags: ['#学习打卡'],
+      });
+      const draftId = savedDraftRes.draft.id;
+      assertTrue(Boolean(draftId), 'saveDraft should return draft id');
+
+      const updatedDraftRes = await api.updateDraft(draftId, {
+        title: '草稿更新标题',
+        content: '更新后的校园随笔草稿正文内容',
+      });
+      assertEqual(updatedDraftRes.draft.id, draftId);
+      assertEqual(updatedDraftRes.draft.title, '草稿更新标题');
+
+      const pubDraftRes = await api.publishDraft(draftId);
+      assertTrue(Boolean(pubDraftRes.postId), 'publishDraft should create a post');
+      const draftsAfterPub = await api.getDrafts();
+      assertFalse(draftsAfterPub.list.some((d) => d.id === draftId), 'published draft must be removed from drafts');
+
+      // Publishing seeded draft_1 (with image) must succeed cleanly
+      const seededPubRes = await api.publishDraft('draft_1');
+      assertTrue(Boolean(seededPubRes.postId), 'publishing seeded draft_1 must succeed without invalid media error');
+
+      // Delete draft_2
+      await api.deleteDraft('draft_2');
+      const draftsAfterDel = await api.getDrafts();
+      assertFalse(draftsAfterDel.list.some((d) => d.id === 'draft_2'), 'deleteDraft must remove draft_2');
+    }, results);
+
+    await runTest('F11: 收藏与个人互动记录同步、>=16 篇富文本动态与零水印封面校验', async () => {
+      await api.resetDemoData();
+      await api.demoLoginAsUser('u1');
+
+      const mockData = rt.loadModule('mock/mock-data');
+      const feedAll = await api.getPosts({ page: 1, size: 50 });
+      assertTrue(feedAll.total >= 16, `expected >= 16 public seeded posts, got ${feedAll.total}`);
+
+      // Verify zero SVG cover text overlays in seeded posts & mock helpers
+      for (const p of feedAll.list) {
+        if (p.coverUrl && /^data:image\/svg\+xml/i.test(p.coverUrl)) {
+          const decoded = decodeURIComponent(p.coverUrl);
+          assertFalse(/<text\b/i.test(decoded), `post ${p.id} SVG cover must not contain <text> watermark`);
+        }
+      }
+      const samplePhoto = decodeURIComponent(mockData.makeCampusPhotoUri('library', '3:4', 'test'));
+      assertFalse(/<text\b/i.test(samplePhoto), 'makeCampusPhotoUri must not contain <text> overlay');
+      const samplePoster = mockData.makeVideoPosterUri('test');
+      assertFalse(/<text\b/i.test(decodeURIComponent(samplePoster)), 'makeVideoPosterUri must not contain <text> overlay');
+
+      // Favorite / unfavorite & live sync into getMyInteractions('favorited')
+      await api.favoritePost('p4');
+      const p4Detail = await api.getPostDetail('p4');
+      assertTrue(Boolean(p4Detail.isFavorited), 'p4 should be favorited');
+      const favList = await api.getMyInteractions('favorited');
+      assertTrue(favList.list.some((p) => p.id === 'p4'), 'getMyInteractions(favorited) must include p4');
+
+      await api.unfavoritePost('p4');
+      const favListAfter = await api.getMyInteractions('favorited');
+      assertFalse(favListAfter.list.some((p) => p.id === 'p4'), 'unfavoritePost must sync out of favorited list');
+
+      // Like & Comment live sync into getMyInteractions('liked' | 'commented')
+      await api.likePost('p12');
+      const likedList = await api.getMyInteractions('liked');
+      assertTrue(likedList.list.some((p) => p.id === 'p12'), 'getMyInteractions(liked) must include p12');
+
+      await api.createComment('p4', { content: '番茄肥牛面加溏心蛋确实很香' });
+      const commentedList = await api.getMyInteractions('commented');
+      const cmtMatch = commentedList.list.find((p) => p.id === 'p4');
+      assertTrue(Boolean(cmtMatch), 'getMyInteractions(commented) must include p4');
+      assertEqual(cmtMatch.myLatestComment, '番茄肥牛面加溏心蛋确实很香');
+
+      // Regression (Gate 2): Detail optimistic like/favorite rollback snapshot on API failure
+      const detailCtrl = rt.mountPage('pages/detail/index', { id: 'p1' });
+      await detailCtrl.flush();
+      const prevLiked = Boolean(detailCtrl.data.post.isLiked);
+      const prevLikeCount = Number(detailCtrl.data.post.likeCount);
+      const prevFavorited = Boolean(detailCtrl.data.post.isFavorited);
+      const prevFavCount = Number(detailCtrl.data.post.favoriteCount);
+
+      const origLike = api.likePost;
+      const origUnlike = api.unlikePost;
+      const origFav = api.favoritePost;
+      const origUnfav = api.unfavoritePost;
+      try {
+        api.likePost = () => Promise.reject(new Error('network fail'));
+        api.unlikePost = () => Promise.reject(new Error('network fail'));
+        api.favoritePost = () => Promise.reject(new Error('network fail'));
+        api.unfavoritePost = () => Promise.reject(new Error('network fail'));
+
+        await detailCtrl.instance.onToggleLike();
+        await detailCtrl.instance.onToggleFavorite();
+        await detailCtrl.flush();
+
+        assertEqual(Boolean(detailCtrl.data.post.isLiked), prevLiked);
+        assertEqual(Number(detailCtrl.data.post.likeCount), prevLikeCount);
+        assertEqual(Boolean(detailCtrl.data.post.isFavorited), prevFavorited);
+        assertEqual(Number(detailCtrl.data.post.favoriteCount), prevFavCount);
+        assertEqual(Boolean(detailCtrl.data.isFavorited), prevFavorited);
+        assertEqual(Number(detailCtrl.data.favoriteCount), prevFavCount);
+      } finally {
+        api.likePost = origLike;
+        api.unlikePost = origUnlike;
+        api.favoritePost = origFav;
+        api.unfavoritePost = origUnfav;
+        detailCtrl.unload();
+      }
     }, results);
 
     const passed = results.filter((r) => r.passed).length;

@@ -1,4 +1,4 @@
-<view class="cc-page cc-detail-page">
+<view class="cc-page cc-detail-page {{isDark ? 'cc-theme-dark' : ''}}">
   <!-- Loading Skeleton -->
   <view wx:if="{{loading}}" class="cc-card cc-detail-skel">
     <view class="cc-skel-row">
@@ -48,7 +48,26 @@
         moderationStatus="{{post.moderationStatus}}"
         appealStatus="{{post.appealStatus}}"
         isDeleted="{{post.isDeleted}}"
+        isDark="{{isDark}}"
       />
+      <view wx:elif="{{!isOwner}}" class="cc-author-actions">
+        <view
+          class="cc-author-act-btn cc-pressable {{isFollowingAuthor ? 'is-following' : ''}}"
+          hover-class="cc-press-active"
+          hover-stay-time="120"
+          bindtap="onToggleFollowAuthor"
+        >
+          <text>{{isFollowingAuthor ? '已关注' : '关注'}}</text>
+        </view>
+        <view
+          class="cc-author-act-btn is-dm cc-pressable"
+          hover-class="cc-press-active"
+          hover-stay-time="120"
+          bindtap="onOpenDm"
+        >
+          <text>私信</text>
+        </view>
+      </view>
       <view wx:else class="cc-class-chip cc-pressable" hover-class="cc-press-active" hover-stay-time="120" bindtap="onAuthorTap">
         <text>TA 的主页 →</text>
       </view>
@@ -93,41 +112,36 @@
         <view class="cc-video-overlay">
           <view wx:if="{{transcodeStatus === 'READY'}}" class="cc-video-ready-bar">
             <view class="cc-video-pill">
-              <text>{{isPlayingVideo ? '▶ 模拟播放中' : '▶ 视频已就绪'}} · {{videoDurationText}}</text>
+              <text>{{isPlayingVideo ? '▶ 正在播放' : '▶ 视频已就绪'}} · {{videoDurationText}}</text>
             </view>
             <button class="cc-btn cc-btn-primary cc-video-play-btn" bindtap="onToggleVideoPlay">
-              {{isPlayingVideo ? '暂停播放' : '点击播放视频'}}
+              {{isPlayingVideo ? '暂停播放' : '播放视频'}}
             </button>
           </view>
           <view wx:elif="{{transcodeStatus === 'FAILED'}}" class="cc-video-state-box">
-            <text class="cc-video-state-title">FFmpeg 视频转码失败</text>
-            <text class="cc-video-state-sub">可点击重试完成模拟转码</text>
-            <button wx:if="{{isMockMode}}" class="cc-btn cc-btn-primary cc-video-action-btn" bindtap="onDemoRetryTranscode">
-              模拟重新转码
-            </button>
+            <text class="cc-video-state-title">视频暂时无法播放</text>
+            <text class="cc-video-state-sub">请稍后重试或重新上传视频</text>
           </view>
           <view wx:else class="cc-video-state-box">
-            <text class="cc-video-state-title">视频异步转码中（约 5–15s）</text>
-            <text class="cc-video-state-sub">首帧封面已先行就绪，不阻塞浏览</text>
-            <button wx:if="{{isMockMode}}" class="cc-btn cc-btn-indigo cc-video-action-btn" bindtap="onDemoCompleteTranscode">
-              模拟转码完成
-            </button>
+            <text class="cc-video-state-title">视频处理中</text>
+            <text class="cc-video-state-sub">处理完成后即可流畅播放</text>
           </view>
         </view>
       </view>
     </view>
 
-    <!-- A4 AI Summary Card -->
+    <!-- AI Summary Card -->
     <view class="cc-card cc-a4-box" wx:if="{{post.aiSummary}}">
       <view class="cc-a4-head cc-pressable" hover-class="cc-press-active" hover-stay-time="120" bindtap="onToggleAiSummary">
-        <text class="cc-a4-badge">AI 摘要 · A4</text>
+        <text class="cc-a4-badge">内容摘要</text>
         <text class="cc-a4-toggle">{{aiSummaryExpanded ? '收起' : '展开'}}</text>
       </view>
       <text wx:if="{{aiSummaryExpanded}}" class="cc-a4-text">{{post.aiSummary}}</text>
     </view>
 
-    <!-- Body Copy + Tags + Owner Moderation Feedback -->
+    <!-- Title + Body Copy + Tags + Owner Moderation Feedback -->
     <view class="cc-card cc-body-card">
+      <text class="cc-detail-title" wx:if="{{post.title}}">{{post.title}}</text>
       <text class="cc-detail-content">{{post.content}}</text>
 
       <view class="cc-detail-tags" wx:if="{{post.tags && post.tags.length > 0}}">
@@ -139,7 +153,7 @@
         wx:if="{{isOwner && (post.moderationStatus !== 'AUTO_PASS' || (post.appealStatus && post.appealStatus !== 'NONE'))}}"
         class="cc-owner-mod-box"
       >
-        <text class="cc-owner-mod-title">审核与风控说明（{{post.dfaLevel || 'NONE'}} · 风险分 {{riskScoreText}}）</text>
+        <text class="cc-owner-mod-title">审核说明</text>
         <text class="cc-owner-mod-desc" wx:if="{{post.riskReason}}">{{post.riskReason}}</text>
         <text class="cc-owner-mod-desc" wx:if="{{post.appealReply}}">复核答复：{{post.appealReply}}</text>
       </view>
@@ -151,7 +165,7 @@
       </view>
     </view>
 
-    <!-- Separated Interaction Card: Like vs 1-5 Star Rating -->
+    <!-- Separated Interaction Card: Like + Favorite + 1-5 Star Rating + Comments -->
     <view class="cc-card cc-interact-card">
       <view
         class="cc-interact-like cc-pressable {{post.isLiked ? 'is-liked' : ''}}"
@@ -163,11 +177,21 @@
         <text class="cc-interact-like-txt">{{post.isLiked ? '已赞' : '点赞'}} {{post.likeCount || 0}}</text>
       </view>
 
+      <view
+        class="cc-interact-fav cc-pressable {{post.isFavorited ? 'is-favorited' : ''}}"
+        hover-class="cc-press-active"
+        hover-stay-time="120"
+        bindtap="onToggleFavorite"
+      >
+        <text class="cc-interact-fav-icon">{{post.isFavorited ? '★' : '☆'}}</text>
+        <text class="cc-interact-like-txt">{{post.isFavorited ? '已藏' : '收藏'}} {{post.favoriteCount || 0}}</text>
+      </view>
+
       <view class="cc-interact-rate cc-pressable" hover-class="cc-press-active" hover-stay-time="120" bindtap="onOpenRateSheet">
         <text class="cc-interact-star">★</text>
         <view class="cc-interact-rate-meta">
-          <text class="cc-interact-rate-main">{{avgRatingText}}（{{post.ratingCount || 0}}人评分）</text>
-          <text class="cc-interact-rate-sub">{{post.myScore > 0 ? ('我的评分：' + post.myScore + ' 星 · 点击修改') : '点此打 1–5 分'}}</text>
+          <text class="cc-interact-rate-main">{{avgRatingText}}（{{post.ratingCount || 0}}人）</text>
+          <text class="cc-interact-rate-sub">{{post.myScore > 0 ? ('已评 ' + post.myScore + ' 星') : '点此打 1–5 分'}}</text>
         </view>
       </view>
 
@@ -272,6 +296,7 @@
     avgRating="{{post.avgRating}}"
     ratingCount="{{post.ratingCount}}"
     myScore="{{post.myScore}}"
+    isDark="{{isDark}}"
     bind:confirm="onConfirmRate"
     bind:close="onCloseRateSheet"
   />

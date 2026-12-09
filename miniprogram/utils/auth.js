@@ -7,7 +7,8 @@ var STORAGE_KEYS = {
   MUST_CHANGE_PWD: 'cc_must_change_pwd',
   AI_TIMEOUT_ENABLED: 'cc_ai_timeout_enabled',
   TRANSCODE_FAIL_ENABLED: 'cc_transcode_fail_enabled',
-  MOCK_DB: 'cc_mock_db_v1'
+  MOCK_DB: 'cc_mock_db_v1',
+  THEME: 'cc_theme'
 };
 
 var memoryStore = Object.create(null);

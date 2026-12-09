@@ -75,11 +75,11 @@
 }
 
 .cc-filter-pill.is-active {
-  background-color: #FFF1F2;
-  color: #BE123C;
-  border-color: #FDA4AF;
+  background-color: rgba(0, 113, 227, 0.1);
+  color: #0071E3;
+  border-color: rgba(0, 113, 227, 0.35);
   font-weight: 600;
-  box-shadow: 0 4rpx 12rpx rgba(225, 29, 72, 0.1);
+  box-shadow: 0 4rpx 12rpx rgba(0, 113, 227, 0.1);
 }
 
 .cc-filter-dates {
@@ -131,12 +131,80 @@
   border-top: 2rpx solid #E4E4E7;
 }
 
+button.cc-btn.cc-filter-reset:not([size='mini']),
 .cc-filter-reset {
   width: 35%;
   height: 88rpx;
 }
 
+button.cc-btn.cc-filter-apply:not([size='mini']),
 .cc-filter-apply {
   flex: 1;
+  width: auto;
   height: 88rpx;
+}
+
+.cc-sheet-mask.is-dark {
+  background-color: rgba(0, 0, 0, 0.72);
+}
+
+.cc-sheet-mask.is-dark .cc-sheet-panel {
+  background-color: #1C1C1E;
+  box-shadow: 0 -8rpx 32rpx rgba(0, 0, 0, 0.45);
+}
+
+.cc-sheet-mask.is-dark .cc-sheet-handle {
+  background-color: #48484A;
+}
+
+.cc-sheet-mask.is-dark .cc-filter-title,
+.cc-sheet-mask.is-dark .cc-filter-label,
+.cc-sheet-mask.is-dark .cc-date-val {
+  color: #F5F5F7;
+}
+
+.cc-sheet-mask.is-dark .cc-filter-close,
+.cc-sheet-mask.is-dark .cc-filter-pill,
+.cc-sheet-mask.is-dark .cc-date-box {
+  background-color: #2C2C2E;
+  color: #D1D1D6;
+}
+
+.cc-sheet-mask.is-dark .cc-filter-close-txt {
+  color: #D1D1D6;
+}
+
+.cc-sheet-mask.is-dark .cc-filter-pill.is-active {
+  background-color: rgba(10, 132, 255, 0.18);
+  color: #409CFF;
+  border-color: rgba(10, 132, 255, 0.42);
+}
+
+.cc-sheet-mask.is-dark .cc-date-cap,
+.cc-sheet-mask.is-dark .cc-date-sep {
+  color: #98989D;
+}
+
+.cc-sheet-mask.is-dark .cc-filter-footer {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+.cc-sheet-mask.is-dark .cc-btn-ghost {
+  background-color: rgba(255, 255, 255, 0.10);
+  color: #D1D1D6;
+}
+
+.cc-sheet-mask.is-dark .cc-btn-primary {
+  background-color: #0A84FF;
+  color: #FFFFFF;
+}
+
+.cc-sheet-mask.is-dark .cc-alert-info {
+  background-color: rgba(10, 132, 255, 0.18);
+  color: #409CFF;
+}
+
+.cc-sheet-mask.is-dark .cc-alert-warn {
+  background-color: rgba(255, 159, 10, 0.18);
+  color: #FFB340;
 }

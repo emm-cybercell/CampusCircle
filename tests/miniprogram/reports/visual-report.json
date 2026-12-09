@@ -1,5 +1,5 @@
 {
-  "runId": "2026-12-09T04:10:13.579Z",
+  "runId": "2026-12-09T13:28:31.209Z",
   "targetDir": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\miniprogram",
   "browser": {
     "id": "headless-shell",
@@ -7,8 +7,8 @@
     "executablePath": "C:\\Users\\emm\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1248\\chrome-headless-shell-win64\\chrome-headless-shell.exe"
   },
   "summary": {
-    "totalPages": 15,
-    "passed": 15,
+    "totalPages": 24,
+    "passed": 24,
     "failed": 0
   },
   "pages": [
@@ -42,6 +42,25 @@
           "passed": true,
           "checkedCount": 1,
           "smallTargets": []
+        },
+        "customTabBar": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "mineSummary": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "wrappedBadges": {
+          "passed": true,
+          "items": []
+        },
+        "darkMode": {
+          "active": false,
+          "passed": true,
+          "bodyBg": "rgb(245, 245, 247)"
         }
       },
       "logs": {
@@ -84,6 +103,25 @@
           "passed": true,
           "checkedCount": 2,
           "smallTargets": []
+        },
+        "customTabBar": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "mineSummary": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "wrappedBadges": {
+          "passed": true,
+          "items": []
+        },
+        "darkMode": {
+          "active": false,
+          "passed": true,
+          "bodyBg": "rgb(245, 245, 247)"
         }
       },
       "logs": {
@@ -125,14 +163,82 @@
         },
         "cards": {
           "detected": true,
-          "count": 7,
+          "count": 10,
           "passed": true,
           "failures": []
         },
         "touchTargets": {
           "passed": true,
-          "checkedCount": 4,
+          "checkedCount": 6,
           "smallTargets": []
+        },
+        "customTabBar": {
+          "detected": true,
+          "passed": true,
+          "failures": [],
+          "metrics": {
+            "slotCount": 5,
+            "labels": [
+              "发现",
+              "消息",
+              "+",
+              "我的",
+              "个人"
+            ],
+            "slotMetrics": [
+              {
+                "label": "发现",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 42.32,
+                "isCompose": false
+              },
+              {
+                "label": "消息",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 118.66,
+                "isCompose": false
+              },
+              {
+                "label": "+",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 194.99,
+                "isCompose": true
+              },
+              {
+                "label": "我的",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 271.33,
+                "isCompose": false
+              },
+              {
+                "label": "个人",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 347.67,
+                "isCompose": false
+              }
+            ],
+            "plusBtnWidth": 45.75,
+            "plusBtnCenterX": 194.98
+          }
+        },
+        "mineSummary": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "wrappedBadges": {
+          "passed": true,
+          "items": []
+        },
+        "darkMode": {
+          "active": false,
+          "passed": true,
+          "bodyBg": "rgb(245, 245, 247)"
         }
       },
       "logs": {
@@ -174,14 +280,82 @@
         },
         "cards": {
           "detected": true,
-          "count": 7,
+          "count": 10,
           "passed": true,
           "failures": []
         },
         "touchTargets": {
           "passed": true,
-          "checkedCount": 21,
+          "checkedCount": 22,
           "smallTargets": []
+        },
+        "customTabBar": {
+          "detected": true,
+          "passed": true,
+          "failures": [],
+          "metrics": {
+            "slotCount": 5,
+            "labels": [
+              "发现",
+              "消息",
+              "+",
+              "我的",
+              "个人"
+            ],
+            "slotMetrics": [
+              {
+                "label": "发现",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 42.32,
+                "isCompose": false
+              },
+              {
+                "label": "消息",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 118.66,
+                "isCompose": false
+              },
+              {
+                "label": "+",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 194.99,
+                "isCompose": true
+              },
+              {
+                "label": "我的",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 271.33,
+                "isCompose": false
+              },
+              {
+                "label": "个人",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 347.67,
+                "isCompose": false
+              }
+            ],
+            "plusBtnWidth": 45.75,
+            "plusBtnCenterX": 194.98
+          }
+        },
+        "mineSummary": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "wrappedBadges": {
+          "passed": true,
+          "items": []
+        },
+        "darkMode": {
+          "active": false,
+          "passed": true,
+          "bodyBg": "rgb(245, 245, 247)"
         }
       },
       "logs": {
@@ -223,14 +397,82 @@
         },
         "cards": {
           "detected": true,
-          "count": 7,
+          "count": 10,
           "passed": true,
           "failures": []
         },
         "touchTargets": {
           "passed": true,
-          "checkedCount": 13,
+          "checkedCount": 15,
           "smallTargets": []
+        },
+        "customTabBar": {
+          "detected": true,
+          "passed": true,
+          "failures": [],
+          "metrics": {
+            "slotCount": 5,
+            "labels": [
+              "发现",
+              "消息",
+              "+",
+              "我的",
+              "个人"
+            ],
+            "slotMetrics": [
+              {
+                "label": "发现",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 42.32,
+                "isCompose": false
+              },
+              {
+                "label": "消息",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 118.66,
+                "isCompose": false
+              },
+              {
+                "label": "+",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 194.99,
+                "isCompose": true
+              },
+              {
+                "label": "我的",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 271.33,
+                "isCompose": false
+              },
+              {
+                "label": "个人",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 347.67,
+                "isCompose": false
+              }
+            ],
+            "plusBtnWidth": 45.75,
+            "plusBtnCenterX": 194.98
+          }
+        },
+        "mineSummary": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "wrappedBadges": {
+          "passed": true,
+          "items": []
+        },
+        "darkMode": {
+          "active": false,
+          "passed": true,
+          "bodyBg": "rgb(245, 245, 247)"
         }
       },
       "logs": {
@@ -242,6 +484,343 @@
       },
       "failures": [],
       "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-feed-index--showRateSheet.png"
+    },
+    {
+      "route": "pages/feed/index",
+      "state": "dark",
+      "passed": true,
+      "checks": {
+        "overflow": {
+          "passed": true,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "media": {
+          "passed": true,
+          "brokenImages": [],
+          "zeroMedia": []
+        },
+        "masonry": {
+          "detected": true,
+          "passed": true,
+          "failures": [],
+          "metrics": {
+            "leftW": 180.97,
+            "rightW": 180.98,
+            "colGap": 7.27,
+            "leftPad": 10.39,
+            "rightPad": 10.39
+          }
+        },
+        "cards": {
+          "detected": true,
+          "count": 10,
+          "passed": true,
+          "failures": []
+        },
+        "touchTargets": {
+          "passed": true,
+          "checkedCount": 6,
+          "smallTargets": []
+        },
+        "customTabBar": {
+          "detected": true,
+          "passed": true,
+          "failures": [],
+          "metrics": {
+            "slotCount": 5,
+            "labels": [
+              "发现",
+              "消息",
+              "+",
+              "我的",
+              "个人"
+            ],
+            "slotMetrics": [
+              {
+                "label": "发现",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 42.32,
+                "isCompose": false
+              },
+              {
+                "label": "消息",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 118.66,
+                "isCompose": false
+              },
+              {
+                "label": "+",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 194.99,
+                "isCompose": true
+              },
+              {
+                "label": "我的",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 271.33,
+                "isCompose": false
+              },
+              {
+                "label": "个人",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 347.67,
+                "isCompose": false
+              }
+            ],
+            "plusBtnWidth": 45.75,
+            "plusBtnCenterX": 194.98
+          }
+        },
+        "mineSummary": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "wrappedBadges": {
+          "passed": true,
+          "items": []
+        },
+        "darkMode": {
+          "active": true,
+          "passed": true,
+          "bodyBg": "rgb(0, 0, 0)"
+        }
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": []
+      },
+      "failures": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-feed-index--dark.png"
+    },
+    {
+      "route": "pages/messages/index",
+      "state": "default",
+      "passed": true,
+      "checks": {
+        "overflow": {
+          "passed": true,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "media": {
+          "passed": true,
+          "brokenImages": [],
+          "zeroMedia": []
+        },
+        "masonry": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "cards": {
+          "detected": false,
+          "count": 0,
+          "passed": true,
+          "failures": []
+        },
+        "touchTargets": {
+          "passed": true,
+          "checkedCount": 5,
+          "smallTargets": []
+        },
+        "customTabBar": {
+          "detected": true,
+          "passed": true,
+          "failures": [],
+          "metrics": {
+            "slotCount": 5,
+            "labels": [
+              "发现",
+              "消息",
+              "+",
+              "我的",
+              "个人"
+            ],
+            "slotMetrics": [
+              {
+                "label": "发现",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 42.32,
+                "isCompose": false
+              },
+              {
+                "label": "消息",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 118.66,
+                "isCompose": false
+              },
+              {
+                "label": "+",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 194.99,
+                "isCompose": true
+              },
+              {
+                "label": "我的",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 271.33,
+                "isCompose": false
+              },
+              {
+                "label": "个人",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 347.67,
+                "isCompose": false
+              }
+            ],
+            "plusBtnWidth": 45.75,
+            "plusBtnCenterX": 194.98
+          }
+        },
+        "mineSummary": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "wrappedBadges": {
+          "passed": true,
+          "items": []
+        },
+        "darkMode": {
+          "active": false,
+          "passed": true,
+          "bodyBg": "rgb(245, 245, 247)"
+        }
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": []
+      },
+      "failures": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-messages-index.png"
+    },
+    {
+      "route": "pages/messages/index",
+      "state": "dark",
+      "passed": true,
+      "checks": {
+        "overflow": {
+          "passed": true,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "media": {
+          "passed": true,
+          "brokenImages": [],
+          "zeroMedia": []
+        },
+        "masonry": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "cards": {
+          "detected": false,
+          "count": 0,
+          "passed": true,
+          "failures": []
+        },
+        "touchTargets": {
+          "passed": true,
+          "checkedCount": 5,
+          "smallTargets": []
+        },
+        "customTabBar": {
+          "detected": true,
+          "passed": true,
+          "failures": [],
+          "metrics": {
+            "slotCount": 5,
+            "labels": [
+              "发现",
+              "消息",
+              "+",
+              "我的",
+              "个人"
+            ],
+            "slotMetrics": [
+              {
+                "label": "发现",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 42.32,
+                "isCompose": false
+              },
+              {
+                "label": "消息",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 118.66,
+                "isCompose": false
+              },
+              {
+                "label": "+",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 194.99,
+                "isCompose": true
+              },
+              {
+                "label": "我的",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 271.33,
+                "isCompose": false
+              },
+              {
+                "label": "个人",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 347.67,
+                "isCompose": false
+              }
+            ],
+            "plusBtnWidth": 45.75,
+            "plusBtnCenterX": 194.98
+          }
+        },
+        "mineSummary": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "wrappedBadges": {
+          "passed": true,
+          "items": []
+        },
+        "darkMode": {
+          "active": true,
+          "passed": true,
+          "bodyBg": "rgb(0, 0, 0)"
+        }
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": []
+      },
+      "failures": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-messages-index--dark.png"
     },
     {
       "route": "pages/my-content/index",
@@ -271,8 +850,82 @@
         },
         "touchTargets": {
           "passed": true,
-          "checkedCount": 4,
+          "checkedCount": 5,
           "smallTargets": []
+        },
+        "customTabBar": {
+          "detected": true,
+          "passed": true,
+          "failures": [],
+          "metrics": {
+            "slotCount": 5,
+            "labels": [
+              "发现",
+              "消息",
+              "+",
+              "我的",
+              "个人"
+            ],
+            "slotMetrics": [
+              {
+                "label": "发现",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 42.32,
+                "isCompose": false
+              },
+              {
+                "label": "消息",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 118.66,
+                "isCompose": false
+              },
+              {
+                "label": "+",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 194.99,
+                "isCompose": true
+              },
+              {
+                "label": "我的",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 271.33,
+                "isCompose": false
+              },
+              {
+                "label": "个人",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 347.67,
+                "isCompose": false
+              }
+            ],
+            "plusBtnWidth": 45.75,
+            "plusBtnCenterX": 194.98
+          }
+        },
+        "mineSummary": {
+          "detected": true,
+          "passed": true,
+          "failures": [],
+          "metrics": {
+            "text": "共 11 条 · 管理动态状态与申诉记录",
+            "width": 369.22,
+            "height": 32.56,
+            "right": 379.61
+          }
+        },
+        "wrappedBadges": {
+          "passed": true,
+          "items": []
+        },
+        "darkMode": {
+          "active": false,
+          "passed": true,
+          "bodyBg": "rgb(245, 245, 247)"
         }
       },
       "logs": {
@@ -313,8 +966,82 @@
         },
         "touchTargets": {
           "passed": true,
-          "checkedCount": 6,
+          "checkedCount": 7,
           "smallTargets": []
+        },
+        "customTabBar": {
+          "detected": true,
+          "passed": true,
+          "failures": [],
+          "metrics": {
+            "slotCount": 5,
+            "labels": [
+              "发现",
+              "消息",
+              "+",
+              "我的",
+              "个人"
+            ],
+            "slotMetrics": [
+              {
+                "label": "发现",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 42.32,
+                "isCompose": false
+              },
+              {
+                "label": "消息",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 118.66,
+                "isCompose": false
+              },
+              {
+                "label": "+",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 194.99,
+                "isCompose": true
+              },
+              {
+                "label": "我的",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 271.33,
+                "isCompose": false
+              },
+              {
+                "label": "个人",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 347.67,
+                "isCompose": false
+              }
+            ],
+            "plusBtnWidth": 45.75,
+            "plusBtnCenterX": 194.98
+          }
+        },
+        "mineSummary": {
+          "detected": true,
+          "passed": true,
+          "failures": [],
+          "metrics": {
+            "text": "共 11 条 · 管理动态状态与申诉记录",
+            "width": 369.22,
+            "height": 32.56,
+            "right": 379.61
+          }
+        },
+        "wrappedBadges": {
+          "passed": true,
+          "items": []
+        },
+        "darkMode": {
+          "active": false,
+          "passed": true,
+          "bodyBg": "rgb(245, 245, 247)"
         }
       },
       "logs": {
@@ -326,6 +1053,238 @@
       },
       "failures": [],
       "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-my-content-index--showAppealSheet.png"
+    },
+    {
+      "route": "pages/my-content/index",
+      "state": "showDeleteModal",
+      "passed": true,
+      "checks": {
+        "overflow": {
+          "passed": true,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "media": {
+          "passed": true,
+          "brokenImages": [],
+          "zeroMedia": []
+        },
+        "masonry": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "cards": {
+          "detected": false,
+          "count": 0,
+          "passed": true,
+          "failures": []
+        },
+        "touchTargets": {
+          "passed": true,
+          "checkedCount": 7,
+          "smallTargets": []
+        },
+        "customTabBar": {
+          "detected": true,
+          "passed": true,
+          "failures": [],
+          "metrics": {
+            "slotCount": 5,
+            "labels": [
+              "发现",
+              "消息",
+              "+",
+              "我的",
+              "个人"
+            ],
+            "slotMetrics": [
+              {
+                "label": "发现",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 42.32,
+                "isCompose": false
+              },
+              {
+                "label": "消息",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 118.66,
+                "isCompose": false
+              },
+              {
+                "label": "+",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 194.99,
+                "isCompose": true
+              },
+              {
+                "label": "我的",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 271.33,
+                "isCompose": false
+              },
+              {
+                "label": "个人",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 347.67,
+                "isCompose": false
+              }
+            ],
+            "plusBtnWidth": 45.75,
+            "plusBtnCenterX": 194.98
+          }
+        },
+        "mineSummary": {
+          "detected": true,
+          "passed": true,
+          "failures": [],
+          "metrics": {
+            "text": "共 11 条 · 管理动态状态与申诉记录",
+            "width": 369.22,
+            "height": 32.56,
+            "right": 379.61
+          }
+        },
+        "wrappedBadges": {
+          "passed": true,
+          "items": []
+        },
+        "darkMode": {
+          "active": false,
+          "passed": true,
+          "bodyBg": "rgb(245, 245, 247)"
+        }
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": []
+      },
+      "failures": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-my-content-index--showDeleteModal.png"
+    },
+    {
+      "route": "pages/my-content/index",
+      "state": "dark",
+      "passed": true,
+      "checks": {
+        "overflow": {
+          "passed": true,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "media": {
+          "passed": true,
+          "brokenImages": [],
+          "zeroMedia": []
+        },
+        "masonry": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "cards": {
+          "detected": false,
+          "count": 0,
+          "passed": true,
+          "failures": []
+        },
+        "touchTargets": {
+          "passed": true,
+          "checkedCount": 5,
+          "smallTargets": []
+        },
+        "customTabBar": {
+          "detected": true,
+          "passed": true,
+          "failures": [],
+          "metrics": {
+            "slotCount": 5,
+            "labels": [
+              "发现",
+              "消息",
+              "+",
+              "我的",
+              "个人"
+            ],
+            "slotMetrics": [
+              {
+                "label": "发现",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 42.32,
+                "isCompose": false
+              },
+              {
+                "label": "消息",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 118.66,
+                "isCompose": false
+              },
+              {
+                "label": "+",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 194.99,
+                "isCompose": true
+              },
+              {
+                "label": "我的",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 271.33,
+                "isCompose": false
+              },
+              {
+                "label": "个人",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 347.67,
+                "isCompose": false
+              }
+            ],
+            "plusBtnWidth": 45.75,
+            "plusBtnCenterX": 194.98
+          }
+        },
+        "mineSummary": {
+          "detected": true,
+          "passed": true,
+          "failures": [],
+          "metrics": {
+            "text": "共 11 条 · 管理动态状态与申诉记录",
+            "width": 369.22,
+            "height": 32.56,
+            "right": 379.61
+          }
+        },
+        "wrappedBadges": {
+          "passed": true,
+          "items": []
+        },
+        "darkMode": {
+          "active": true,
+          "passed": true,
+          "bodyBg": "rgb(0, 0, 0)"
+        }
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": []
+      },
+      "failures": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-my-content-index--dark.png"
     },
     {
       "route": "pages/profile/index",
@@ -355,8 +1314,76 @@
         },
         "touchTargets": {
           "passed": true,
-          "checkedCount": 8,
+          "checkedCount": 9,
           "smallTargets": []
+        },
+        "customTabBar": {
+          "detected": true,
+          "passed": true,
+          "failures": [],
+          "metrics": {
+            "slotCount": 5,
+            "labels": [
+              "发现",
+              "消息",
+              "+",
+              "我的",
+              "个人"
+            ],
+            "slotMetrics": [
+              {
+                "label": "发现",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 42.32,
+                "isCompose": false
+              },
+              {
+                "label": "消息",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 118.66,
+                "isCompose": false
+              },
+              {
+                "label": "+",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 194.99,
+                "isCompose": true
+              },
+              {
+                "label": "我的",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 271.33,
+                "isCompose": false
+              },
+              {
+                "label": "个人",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 347.67,
+                "isCompose": false
+              }
+            ],
+            "plusBtnWidth": 45.75,
+            "plusBtnCenterX": 194.98
+          }
+        },
+        "mineSummary": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "wrappedBadges": {
+          "passed": true,
+          "items": []
+        },
+        "darkMode": {
+          "active": false,
+          "passed": true,
+          "bodyBg": "rgb(245, 245, 247)"
         }
       },
       "logs": {
@@ -397,8 +1424,76 @@
         },
         "touchTargets": {
           "passed": true,
-          "checkedCount": 10,
+          "checkedCount": 11,
           "smallTargets": []
+        },
+        "customTabBar": {
+          "detected": true,
+          "passed": true,
+          "failures": [],
+          "metrics": {
+            "slotCount": 5,
+            "labels": [
+              "发现",
+              "消息",
+              "+",
+              "我的",
+              "个人"
+            ],
+            "slotMetrics": [
+              {
+                "label": "发现",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 42.32,
+                "isCompose": false
+              },
+              {
+                "label": "消息",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 118.66,
+                "isCompose": false
+              },
+              {
+                "label": "+",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 194.99,
+                "isCompose": true
+              },
+              {
+                "label": "我的",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 271.33,
+                "isCompose": false
+              },
+              {
+                "label": "个人",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 347.67,
+                "isCompose": false
+              }
+            ],
+            "plusBtnWidth": 45.75,
+            "plusBtnCenterX": 194.98
+          }
+        },
+        "mineSummary": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "wrappedBadges": {
+          "passed": true,
+          "items": []
+        },
+        "darkMode": {
+          "active": false,
+          "passed": true,
+          "bodyBg": "rgb(245, 245, 247)"
         }
       },
       "logs": {
@@ -410,6 +1505,116 @@
       },
       "failures": [],
       "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-profile-index--showPwdSheet.png"
+    },
+    {
+      "route": "pages/profile/index",
+      "state": "dark",
+      "passed": true,
+      "checks": {
+        "overflow": {
+          "passed": true,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "media": {
+          "passed": true,
+          "brokenImages": [],
+          "zeroMedia": []
+        },
+        "masonry": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "cards": {
+          "detected": false,
+          "count": 0,
+          "passed": true,
+          "failures": []
+        },
+        "touchTargets": {
+          "passed": true,
+          "checkedCount": 9,
+          "smallTargets": []
+        },
+        "customTabBar": {
+          "detected": true,
+          "passed": true,
+          "failures": [],
+          "metrics": {
+            "slotCount": 5,
+            "labels": [
+              "发现",
+              "消息",
+              "+",
+              "我的",
+              "个人"
+            ],
+            "slotMetrics": [
+              {
+                "label": "发现",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 42.32,
+                "isCompose": false
+              },
+              {
+                "label": "消息",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 118.66,
+                "isCompose": false
+              },
+              {
+                "label": "+",
+                "width": 76.33,
+                "height": 49.91,
+                "centerX": 194.99,
+                "isCompose": true
+              },
+              {
+                "label": "我的",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 271.33,
+                "isCompose": false
+              },
+              {
+                "label": "个人",
+                "width": 76.34,
+                "height": 49.91,
+                "centerX": 347.67,
+                "isCompose": false
+              }
+            ],
+            "plusBtnWidth": 45.75,
+            "plusBtnCenterX": 194.98
+          }
+        },
+        "mineSummary": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "wrappedBadges": {
+          "passed": true,
+          "items": []
+        },
+        "darkMode": {
+          "active": true,
+          "passed": true,
+          "bodyBg": "rgb(0, 0, 0)"
+        }
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": []
+      },
+      "failures": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-profile-index--dark.png"
     },
     {
       "route": "pages/detail/index",
@@ -441,6 +1646,25 @@
           "passed": true,
           "checkedCount": 3,
           "smallTargets": []
+        },
+        "customTabBar": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "mineSummary": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "wrappedBadges": {
+          "passed": true,
+          "items": []
+        },
+        "darkMode": {
+          "active": false,
+          "passed": true,
+          "bodyBg": "rgb(245, 245, 247)"
         }
       },
       "logs": {
@@ -483,6 +1707,25 @@
           "passed": true,
           "checkedCount": 12,
           "smallTargets": []
+        },
+        "customTabBar": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "mineSummary": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "wrappedBadges": {
+          "passed": true,
+          "items": []
+        },
+        "darkMode": {
+          "active": false,
+          "passed": true,
+          "bodyBg": "rgb(245, 245, 247)"
         }
       },
       "logs": {
@@ -494,6 +1737,67 @@
       },
       "failures": [],
       "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-detail-index--showRateSheet.png"
+    },
+    {
+      "route": "pages/detail/index",
+      "state": "dark",
+      "passed": true,
+      "checks": {
+        "overflow": {
+          "passed": true,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "media": {
+          "passed": true,
+          "brokenImages": [],
+          "zeroMedia": []
+        },
+        "masonry": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "cards": {
+          "detected": false,
+          "count": 0,
+          "passed": true,
+          "failures": []
+        },
+        "touchTargets": {
+          "passed": true,
+          "checkedCount": 3,
+          "smallTargets": []
+        },
+        "customTabBar": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "mineSummary": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "wrappedBadges": {
+          "passed": true,
+          "items": []
+        },
+        "darkMode": {
+          "active": true,
+          "passed": true,
+          "bodyBg": "rgb(0, 0, 0)"
+        }
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": []
+      },
+      "failures": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-detail-index--dark.png"
     },
     {
       "route": "pages/publish/index",
@@ -523,8 +1827,27 @@
         },
         "touchTargets": {
           "passed": true,
-          "checkedCount": 2,
+          "checkedCount": 3,
           "smallTargets": []
+        },
+        "customTabBar": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "mineSummary": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "wrappedBadges": {
+          "passed": true,
+          "items": []
+        },
+        "darkMode": {
+          "active": false,
+          "passed": true,
+          "bodyBg": "rgb(245, 245, 247)"
         }
       },
       "logs": {
@@ -565,8 +1888,27 @@
         },
         "touchTargets": {
           "passed": true,
-          "checkedCount": 10,
+          "checkedCount": 11,
           "smallTargets": []
+        },
+        "customTabBar": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "mineSummary": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "wrappedBadges": {
+          "passed": true,
+          "items": []
+        },
+        "darkMode": {
+          "active": false,
+          "passed": true,
+          "bodyBg": "rgb(245, 245, 247)"
         }
       },
       "logs": {
@@ -608,7 +1950,7 @@
         },
         "cards": {
           "detected": true,
-          "count": 4,
+          "count": 6,
           "passed": true,
           "failures": []
         },
@@ -616,6 +1958,25 @@
           "passed": true,
           "checkedCount": 0,
           "smallTargets": []
+        },
+        "customTabBar": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "mineSummary": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "wrappedBadges": {
+          "passed": true,
+          "items": []
+        },
+        "darkMode": {
+          "active": false,
+          "passed": true,
+          "bodyBg": "rgb(245, 245, 247)"
         }
       },
       "logs": {
@@ -657,7 +2018,7 @@
         },
         "cards": {
           "detected": true,
-          "count": 4,
+          "count": 6,
           "passed": true,
           "failures": []
         },
@@ -665,6 +2026,25 @@
           "passed": true,
           "checkedCount": 9,
           "smallTargets": []
+        },
+        "customTabBar": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "mineSummary": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "wrappedBadges": {
+          "passed": true,
+          "items": []
+        },
+        "darkMode": {
+          "active": false,
+          "passed": true,
+          "bodyBg": "rgb(245, 245, 247)"
         }
       },
       "logs": {
@@ -676,6 +2056,128 @@
       },
       "failures": [],
       "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-classmate-index--rateSheet.png"
+    },
+    {
+      "route": "pages/chat/index",
+      "state": "default",
+      "passed": true,
+      "checks": {
+        "overflow": {
+          "passed": true,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "media": {
+          "passed": true,
+          "brokenImages": [],
+          "zeroMedia": []
+        },
+        "masonry": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "cards": {
+          "detected": false,
+          "count": 0,
+          "passed": true,
+          "failures": []
+        },
+        "touchTargets": {
+          "passed": true,
+          "checkedCount": 1,
+          "smallTargets": []
+        },
+        "customTabBar": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "mineSummary": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "wrappedBadges": {
+          "passed": true,
+          "items": []
+        },
+        "darkMode": {
+          "active": false,
+          "passed": true,
+          "bodyBg": "rgb(245, 245, 247)"
+        }
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": []
+      },
+      "failures": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-chat-index.png"
+    },
+    {
+      "route": "pages/chat/index",
+      "state": "dark",
+      "passed": true,
+      "checks": {
+        "overflow": {
+          "passed": true,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "media": {
+          "passed": true,
+          "brokenImages": [],
+          "zeroMedia": []
+        },
+        "masonry": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "cards": {
+          "detected": false,
+          "count": 0,
+          "passed": true,
+          "failures": []
+        },
+        "touchTargets": {
+          "passed": true,
+          "checkedCount": 1,
+          "smallTargets": []
+        },
+        "customTabBar": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "mineSummary": {
+          "detected": false,
+          "passed": true,
+          "failures": []
+        },
+        "wrappedBadges": {
+          "passed": true,
+          "items": []
+        },
+        "darkMode": {
+          "active": true,
+          "passed": true,
+          "bodyBg": "rgb(0, 0, 0)"
+        }
+      },
+      "logs": {
+        "consoleErrors": [],
+        "consoleWarnings": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "badResponses": []
+      },
+      "failures": [],
+      "screenshotPath": "d:\\emm\\学习资料\\大三上\\软件工程\\大作业\\tests\\miniprogram\\screenshots\\pages-chat-index--dark.png"
     }
   ]
 }

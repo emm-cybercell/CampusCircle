@@ -1,19 +1,17 @@
-<view class="cc-page cc-login-page cc-safe-bottom">
+<view class="cc-page cc-login-page cc-safe-bottom {{isDark ? 'cc-theme-dark' : ''}}">
   <!-- Normal Closed-Circle Login View -->
   <view wx:if="{{mode === 'login'}}" class="cc-login-wrap">
     <view class="cc-card cc-login-hero">
       <view class="cc-login-brand-row">
         <view class="cc-login-logo">
-          <text class="cc-login-logo-txt">CC</text>
+          <text class="cc-login-logo-txt">圈</text>
         </view>
         <view class="cc-login-brand-meta">
-          <text class="cc-h1 cc-login-title">校园圈 CampusCircle</text>
-          <view class="cc-login-class-pill">
-            <text class="cc-login-class-txt">软工2401 · 封闭班级圈</text>
-          </view>
+          <text class="cc-h1 cc-login-title">校园圈</text>
+          <text class="cc-muted">记录与分享真实校园日常</text>
         </view>
       </view>
-      <text class="cc-muted cc-login-subtitle">仅限班级实名同学凭学号登录使用，记录与分享真实校园日常。</text>
+      <text class="cc-muted cc-login-subtitle">请使用校园实名学号与密码登录。</text>
     </view>
 
     <view class="cc-card cc-login-card">
@@ -59,41 +57,16 @@
       </view>
 
       <view class="cc-alert cc-alert-info cc-reset-tip" wx:if="{{showResetTip}}">
-        <text>封闭圈层不支持自助找回密码。请联系班级管理员在管理后台重置临时密码，重置后需使用临时密码登录并强制修改个人密码。</text>
-      </view>
-    </view>
-
-    <view class="cc-card cc-demo-card">
-      <view class="cc-demo-head">
-        <text class="cc-demo-title">软工2401 示范同学快捷填入</text>
-        <text class="cc-muted">默认演示密码：123456</text>
-      </view>
-      <view class="cc-demo-grid">
-        <view
-          wx:for="{{demoAccounts}}"
-          wx:key="id"
-          class="cc-demo-pill cc-pressable {{studentNo === item.studentNo ? 'is-selected' : ''}}"
-          hover-class="cc-press-active"
-          hover-stay-time="120"
-          data-student-no="{{item.studentNo}}"
-          data-pwd="{{item.pwd}}"
-          bindtap="onSelectDemoAccount"
-        >
-          <view class="cc-demo-pill-top">
-            <text class="cc-demo-name">{{item.name}}</text>
-            <text class="cc-demo-tag">{{item.tag}}</text>
-          </view>
-          <text class="cc-demo-sno">{{item.studentNo}}</text>
-        </view>
+        <text>请联系管理员在后台重置临时密码，重置后使用临时密码登录并修改个人密码即可。</text>
       </view>
     </view>
   </view>
 
-  <!-- Forced 40302 Password Change Lock Screen -->
+  <!-- Forced Password Change Lock Screen -->
   <view wx:else class="cc-login-wrap">
     <view class="cc-card cc-login-card">
       <view class="cc-alert cc-alert-warn cc-login-notice cc-force-alert">
-        <text>40302 PWD_CHANGE_REQUIRED：检测到首次登录（或密码已被管理员重置），请先设置个人新密码以继续使用校园圈。</text>
+        <text>为了您的账号安全，首次登录或密码被重置后，请先设置个人新密码以继续使用。</text>
       </view>
 
       <text class="cc-h2 cc-force-title">强制修改初始密码</text>

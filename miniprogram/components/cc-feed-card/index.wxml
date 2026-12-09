@@ -1,13 +1,13 @@
-<view class="cc-feed-card cc-pressable" hover-class="cc-press-active" hover-stay-time="120" bindtap="onCardTap">
-  <!-- Layer 1: Cover Media OR Editorial Text Card -->
-  <view wx:if="{{normalizedType === 'text'}}" class="cc-editorial-cover cc-editorial-tone-{{editorialThemeIndex}}">
-    <text class="cc-editorial-tag">{{firstTag || '#校园随笔'}}</text>
+<view class="cc-feed-card cc-pressable {{isDark ? 'is-dark' : ''}}" hover-class="cc-press-active" hover-stay-time="120" bindtap="onCardTap">
+  <!-- Layer 1: Cover Media OR Clean Editorial Text Card -->
+  <view wx:if="{{normalizedType === 'text'}}" class="cc-editorial-cover">
+    <text class="cc-editorial-title cc-text-clamp-2">{{displayTitle}}</text>
     <text class="cc-editorial-quote">{{excerptText}}</text>
   </view>
 
   <view wx:else class="cc-card-cover {{ratioClass}}">
     <view class="cc-card-skel {{imageLoaded ? 'is-loaded' : ''}}" wx:if="{{displayCover}}">
-      <cc-skeleton ratio="{{post.aspectRatio || '3:4'}}" count="{{1}}" compact="{{true}}" />
+      <cc-skeleton ratio="{{post.aspectRatio || '3:4'}}" count="{{1}}" compact="{{true}}" isDark="{{isDark}}" />
     </view>
     <image
       wx:if="{{displayCover}}"
@@ -22,23 +22,17 @@
       <text class="cc-card-placeholder-txt">{{normalizedType === 'video' ? '视频处理中' : '校园动态'}}</text>
     </view>
 
-    <!-- Max 1-2 subtle cover pills -->
-    <view wx:if="{{mediaBadgeText}}" class="cc-cover-pill-tr">
-      <text class="cc-cover-pill-tr-txt">{{mediaBadgeText}}</text>
-    </view>
-
-    <view wx:if="{{transcodeLabel}}" class="cc-cover-pill-bl cc-cover-pill-bl--{{transcodeTone}}">
-      <text class="cc-cover-pill-bl-txt">{{transcodeLabel}}</text>
+    <!-- Single subtle pure play icon only for video posts (zero text/black bars) -->
+    <view wx:if="{{normalizedType === 'video'}}" class="cc-video-dot">
+      <image class="cc-video-dot-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'%23FFFFFF'%3E%3Cpolygon%20points%3D'7%204%2020%2012%207%2020%207%204'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
     </view>
   </view>
 
-  <!-- Layer 2: Scannable Title/Excerpt & Quiet Single Tag (Omitted on Editorial Text Card) -->
+  <!-- Layer 2: Scannable 2-Line Post Title Only -->
   <view wx:if="{{normalizedType !== 'text'}}" class="cc-card-body">
     <view class="cc-card-title cc-text-clamp-2">
-      <text wx:if="{{post.aiSummary}}" class="cc-a4-badge">AI 摘要</text>
-      <text class="cc-card-title-txt">{{post.content}}</text>
+      <text class="cc-card-title-txt">{{displayTitle}}</text>
     </view>
-    <text wx:if="{{firstTag}}" class="cc-card-tag">{{firstTag}}</text>
   </view>
 
   <!-- Layer 3: Quiet Single-Row Footer -->
@@ -49,9 +43,6 @@
     </view>
 
     <view class="cc-card-actions">
-      <view wx:if="{{showRateTrigger}}" class="cc-card-rate-btn cc-pressable" hover-class="cc-press-active" hover-stay-time="120" catchtap="onRateTap">
-        <text class="cc-card-star {{hasRating ? 'is-rated' : ''}}">★ {{ratingLabel}}</text>
-      </view>
       <view class="cc-card-like-btn cc-pressable" hover-class="cc-press-active" hover-stay-time="120" catchtap="onLikeTap">
         <view class="cc-heart-wrap">
           <text class="cc-heart-icon {{post.isLiked ? 'is-liked' : ''}} {{isLikePopping ? 'is-popping' : ''}}">{{post.isLiked ? '♥' : '♡'}}</text>

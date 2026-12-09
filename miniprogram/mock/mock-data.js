@@ -2,17 +2,16 @@
 
 var format = require('../utils/format');
 
-var CLASS_NAME = '软工2401';
+var CLASS_NAME = '计算机 2024 级';
 
 var HOT_TAGS = [
   '#学习打卡',
-  '#班级活动',
   '#校园生活',
   '#校园美食',
   '#社团日常',
   '#操场夜跑',
   '#摄影打卡',
-  '#软件工程'
+  '#班级活动'
 ];
 
 var DFA_BLOCK_WORDS = [
@@ -84,12 +83,12 @@ function makeAvatarUri(label, initials, c1, c2) {
 }
 
 var PRESET_AVATARS = [
-  { id: 'av1', label: '绯红朝霞', dataUri: makeAvatarUri('绯红朝霞', '夏', '#E11D48', '#FB7185') },
-  { id: 'av2', label: '靛蓝星夜', dataUri: makeAvatarUri('靛蓝星夜', '安', '#4F46E5', '#818CF8') },
-  { id: 'av3', label: '琥珀暖阳', dataUri: makeAvatarUri('琥珀暖阳', '辰', '#D97706', '#FBBF24') },
-  { id: 'av4', label: '翡翠书院', dataUri: makeAvatarUri('翡翠书院', '行', '#059669', '#34D399') },
-  { id: 'av5', label: '晴空海洋', dataUri: makeAvatarUri('晴空海洋', '悦', '#0284C7', '#38BDF8') },
-  { id: 'av6', label: '暮紫星云', dataUri: makeAvatarUri('暮紫星云', '亮', '#7C3AED', '#C084FC') }
+  { id: 'av1', label: '晴空蓝', dataUri: makeAvatarUri('晴空蓝', '夏', '#0071E3', '#38BDF8') },
+  { id: 'av2', label: '深海蓝', dataUri: makeAvatarUri('深海蓝', '安', '#2563EB', '#60A5FA') },
+  { id: 'av3', label: '琥珀暖', dataUri: makeAvatarUri('琥珀暖', '辰', '#D97706', '#FBBF24') },
+  { id: 'av4', label: '松柏绿', dataUri: makeAvatarUri('松柏绿', '行', '#059669', '#34D399') },
+  { id: 'av5', label: '曜石黑', dataUri: makeAvatarUri('曜石黑', '悦', '#1D1D1F', '#52525B') },
+  { id: 'av6', label: '暮云紫', dataUri: makeAvatarUri('暮云紫', '曦', '#5E5CE6', '#818CF8') }
 ];
 
 function getDimensionsForRatio(ratio) {
@@ -202,10 +201,6 @@ function makeCampusPhotoUri(sceneKey, aspectRatio, titleHint) {
   var svg =
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '">' +
     body +
-    '<rect x="18" y="' + (h - 52) + '" width="' + (w - 36) + '" height="34" rx="10" fill="rgba(24,24,27,0.52)"/>' +
-    '<text x="30" y="' + (h - 30) + '" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">' +
-    hint.slice(0, 22) +
-    '</text>' +
     '</svg>';
   return toSvgUri(svg);
 }
@@ -224,7 +219,7 @@ function makeQuotePosterUri(title, excerpt, tags, themeIdx, aspectRatio) {
   var raw = String(excerpt || '').trim();
   var line1 = escapeXml(raw.slice(0, 16));
   var line2 = escapeXml(raw.slice(16, 32));
-  var tagStr = escapeXml((tags && tags.length ? tags.slice(0, 2).join(' · ') : '#软工2401'));
+  var tagStr = escapeXml((tags && tags.length ? tags.slice(0, 2).join(' · ') : '#学习打卡'));
 
   var svg =
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '">' +
@@ -244,7 +239,7 @@ function makeQuotePosterUri(title, excerpt, tags, themeIdx, aspectRatio) {
 }
 
 function makeVideoPosterUri(title) {
-  return makeCampusPhotoUri('stage', '16:9', title || '校园短视频');
+  return '/assets/covers/stage-concert.jpg';
 }
 
 function makeEmptySvgMarkup() {
@@ -259,33 +254,33 @@ function makeEmptySvgMarkup() {
 }
 
 var PRESET_PHOTOS = [
-  { id: 'ph1', label: '图书馆自习', aspectRatio: '3:4', width: 360, height: 480, dataUri: makeCampusPhotoUri('library', '3:4', '图书馆三楼自习') },
-  { id: 'ph2', label: '银杏大道', aspectRatio: '1:1', width: 400, height: 400, dataUri: makeCampusPhotoUri('ginkgo', '1:1', '校园银杏大道') },
-  { id: 'ph3', label: '教学楼晚霞', aspectRatio: '3:4', width: 360, height: 480, dataUri: makeCampusPhotoUri('sunset', '3:4', '教学楼晚霞') },
-  { id: 'ph4', label: '食堂美食', aspectRatio: '3:4', width: 360, height: 480, dataUri: makeCampusPhotoUri('bento', '3:4', '二食堂番茄肥牛面') },
-  { id: 'ph5', label: '班级团建', aspectRatio: '4:5', width: 360, height: 450, dataUri: makeCampusPhotoUri('dinner', '4:5', '软工2401 聚餐团建') },
-  { id: 'ph6', label: '夜跑田径场', aspectRatio: '3:4', width: 360, height: 480, dataUri: makeCampusPhotoUri('nightrun', '3:4', '田径场夜跑打卡') }
+  { id: 'ph1', label: '图书馆自习', aspectRatio: '3:4', width: 360, height: 480, dataUri: '/assets/covers/library-study.jpg' },
+  { id: 'ph2', label: '银杏大道', aspectRatio: '1:1', width: 400, height: 400, dataUri: '/assets/covers/ginkgo-campus.jpg' },
+  { id: 'ph3', label: '湖畔晚霞', aspectRatio: '3:4', width: 360, height: 480, dataUri: '/assets/covers/lake-sunset.jpg' },
+  { id: 'ph4', label: '食堂美食', aspectRatio: '3:4', width: 360, height: 480, dataUri: '/assets/covers/tomato-noodles.jpg' },
+  { id: 'ph5', label: '露台聚餐', aspectRatio: '4:5', width: 360, height: 450, dataUri: '/assets/covers/campus-dinner.jpg' },
+  { id: 'ph6', label: '夜跑田径场', aspectRatio: '3:4', width: 360, height: 480, dataUri: '/assets/covers/night-track.jpg' }
 ];
 
 var PRESET_VIDEOS = [
   {
     id: 'vid1',
-    label: '十佳歌手后台排练 vlog',
+    label: '十佳歌手后台排练',
     duration: 42,
     durationSec: 42,
     aspectRatio: '16:9',
     sceneKey: 'stage',
-    posterUri: makeVideoPosterUri('十佳歌手后台排练 vlog'),
+    posterUri: '/assets/covers/stage-concert.jpg',
     url: 'https://media.campuscircle.example.edu/demo/singer-vlog.mp4'
   },
   {
     id: 'vid2',
-    label: '软件工程小组答辩现场',
+    label: '图书馆傍晚时光',
     duration: 28,
     durationSec: 28,
     aspectRatio: '16:9',
     sceneKey: 'library',
-    posterUri: makeCampusPhotoUri('library', '16:9', '软件工程小组答辩现场'),
+    posterUri: '/assets/covers/library-study.jpg',
     url: 'https://media.campuscircle.example.edu/demo/defense-vlog.mp4'
   }
 ];
@@ -336,7 +331,7 @@ function createInitialDatabase() {
       studentNo: '20240803',
       password: '123456',
       className: CLASS_NAME,
-      bio: '刚加入校园圈的新同学，擅长前端动效与交互体验（零发帖演示账号）。',
+      bio: '刚加入校园圈的新同学，喜欢阅读与校园摄影。',
       avatarUrl: PRESET_AVATARS[2].dataUri,
       avatar: PRESET_AVATARS[2].dataUri,
       role: 'STUDENT',
@@ -362,22 +357,22 @@ function createInitialDatabase() {
   ];
 
   var p1Images = [
-    makeCampusPhotoUri('library', '1:1', '图书馆三楼自习笔记'),
-    makeCampusPhotoUri('whiteboard', '1:1', '软件工程 UML 用例图'),
-    makeCampusPhotoUri('ginkgo', '1:1', '窗外金色银杏')
+    '/assets/covers/library-study.jpg',
+    '/assets/covers/notebook-desk.jpg',
+    '/assets/covers/ginkgo-campus.jpg'
   ];
   var p3Images = [
-    makeCampusPhotoUri('dinner', '4:5', '软工2401 班级聚餐'),
-    makeCampusPhotoUri('sunset', '4:5', '傍晚校园湖畔晚霞'),
-    makeCampusPhotoUri('ginkgo', '4:5', '秋日银杏合影'),
-    makeCampusPhotoUri('bento', '4:5', '聚餐招牌美味')
+    '/assets/covers/campus-dinner.jpg',
+    '/assets/covers/lake-sunset.jpg',
+    '/assets/covers/ginkgo-campus.jpg',
+    '/assets/covers/tomato-noodles.jpg'
   ];
-  var p4Images = [makeCampusPhotoUri('bento', '3:4', '二食堂番茄肥牛面')];
-  var p6Images = [makeCampusPhotoUri('nightrun', '3:4', '田径场夜跑 5 公里')];
-  var p7Images = [makeCampusPhotoUri('whiteboard', '1:1', '闲置教材与辅导资料')];
+  var p4Images = ['/assets/covers/tomato-noodles.jpg'];
+  var p6Images = ['/assets/covers/night-track.jpg'];
+  var p7Images = ['/assets/covers/notebook-desk.jpg'];
 
-  var p2Poster = makeVideoPosterUri('校园十佳歌手后台排练 vlog');
-  var p9Poster = makeCampusPhotoUri('library', '16:9', '图书馆傍晚延时摄影 vlog');
+  var p2Poster = '/assets/covers/stage-concert.jpg';
+  var p9Poster = '/assets/covers/library-study.jpg';
 
   var posts = [
     {
@@ -387,18 +382,21 @@ function createInitialDatabase() {
       createdTime: '09:30',
       editedAt: null,
       mediaType: 'IMAGE',
-      aspectRatio: '1:1',
+      aspectRatio: '3:4',
       editorialTheme: 0,
       images: p1Images,
       video: null,
       media: p1Images.map(function (u, idx) {
-        return { mediaId: 'm_p1_' + idx, kind: 'IMAGE', url: u, thumbUrl: u, transcodeStatus: 'READY', durationSec: 0, aspectRatio: '1:1' };
+        return { mediaId: 'm_p1_' + idx, kind: 'IMAGE', url: u, thumbUrl: u, transcodeStatus: 'READY', durationSec: 0, aspectRatio: '3:4' };
       }),
       transcodeStatus: 'READY',
-      content: '期末图书馆三楼自习打卡！把《软件工程导论》的用例图、时序图和高数重难点笔记全部整理了一遍，顺手拍了窗外银杏和白板草图，欢迎同学们自取对照复习，一起冲刺期末周！',
-      aiSummary: 'AI 摘要：林知夏分享期末图书馆三楼复习打卡与软工高数重点笔记。',
+      title: '图书馆三楼靠窗位，整理完期末复习笔记',
+      content: '期末图书馆三楼自习打卡！把《软件工程导论》的用例图、时序图和高数重难点笔记全部整理了一遍，顺手拍了窗外银杏和桌面笔记本，欢迎同学们自取对照复习，一起冲刺期末周！',
+      aiSummary: '整理了核心课程结构图与复习错题笔记，分享图书馆三楼靠窗自习体验。',
       tags: ['#学习打卡', '#校园生活'],
+      visibility: 'PUBLIC',
       likes: ['u2', 'u3', 'u4', 's5', 's6', 's7', 's8', 's9', 's10', 's11', 's12', 's13'],
+      favorites: ['u2', 'u3'],
       ratings: { u2: 5, u3: 5, u4: 4, s5: 5, s6: 5 },
       comments: [
         {
@@ -482,10 +480,13 @@ function createInitialDatabase() {
         }
       ],
       transcodeStatus: 'READY',
+      title: '礼堂十佳歌手彩排现场，灯光氛围绝了',
       content: '校园十佳歌手后台排练 vlog！现场大合唱氛围直接拉满，灯光和和声太绝了，点击播放看看高光片段！',
       aiSummary: '',
       tags: ['#班级活动', '#社团日常'],
+      visibility: 'PUBLIC',
       likes: ['u1', 'u3', 's5', 's6', 's7', 's8', 's9'],
+      favorites: ['u1', 'u3'],
       ratings: { u1: 5, u3: 4, s5: 5, s6: 4 },
       comments: [
         {
@@ -528,10 +529,13 @@ function createInitialDatabase() {
         return { mediaId: 'm_p3_' + idx, kind: 'IMAGE', url: u, thumbUrl: u, transcodeStatus: 'READY', durationSec: 0, aspectRatio: '4:5' };
       }),
       transcodeStatus: 'READY',
-      content: '软工2401 班级聚餐团建合照来啦！期中答辩顺利结束大家一起吃烤肉火锅快乐加倍，饭后还在校园湖畔散步吹晚风拍了好多美食和夕阳照片，留住这学期最开心的一晚～',
-      aiSummary: 'AI 摘要：软工2401 班级聚餐团建合照，记录期中答辩后欢聚美食的温馨时刻。',
+      title: '答辩完的露台烧烤聚餐，晚风与落日太温柔',
+      content: '期中答辩顺利结束大家一起吃烤肉火锅快乐加倍，饭后还在校园湖畔散步吹晚风拍了好多美食和夕阳照片，留住这学期最开心的一晚～',
+      aiSummary: '期中答辩结束后与同学在露台聚餐，散步偶遇校园湖畔日落晚霞。',
       tags: ['#班级活动', '#校园美食'],
+      visibility: 'PUBLIC',
       likes: ['u2', 'u4', 's5', 's6', 's7', 's8'],
+      favorites: ['u2'],
       ratings: { u2: 5, u3: 5, s5: 5 },
       comments: [],
       moderationStatus: 'AUTO_PASS',
@@ -561,10 +565,13 @@ function createInitialDatabase() {
         return { mediaId: 'm_p4_' + idx, kind: 'IMAGE', url: u, thumbUrl: u, transcodeStatus: 'READY', durationSec: 0, aspectRatio: '3:4' };
       }),
       transcodeStatus: 'READY',
+      title: '二食堂新窗番茄肥牛面，加蛋超满足',
       content: '二食堂新开的番茄肥牛面真不错，加颗溏心蛋超满足，下课冲就对了！',
       aiSummary: '',
       tags: ['#校园美食'],
+      visibility: 'PUBLIC',
       likes: ['u1', 's5', 's6'],
+      favorites: [],
       ratings: { u1: 4, u3: 5, s5: 4 },
       comments: [],
       moderationStatus: 'AUTO_PASS',
@@ -592,10 +599,13 @@ function createInitialDatabase() {
       video: null,
       media: [],
       transcodeStatus: 'READY',
+      title: '把复杂任务拆成三件小事，专注度高了很多',
       content: '今天把需求规格说明书的用例图和状态图梳理了一遍，结构清晰多了！',
       aiSummary: '',
       tags: ['#学习打卡'],
+      visibility: 'PUBLIC',
       likes: ['u2', 'u3'],
+      favorites: [],
       ratings: { u2: 5, u4: 4 },
       comments: [],
       moderationStatus: 'AUTO_PASS',
@@ -625,10 +635,13 @@ function createInitialDatabase() {
         return { mediaId: 'm_p6_' + idx, kind: 'IMAGE', url: u, thumbUrl: u, transcodeStatus: 'READY', durationSec: 0, aspectRatio: '3:4' };
       }),
       transcodeStatus: 'READY',
+      title: '蓝调时刻的田径场夜跑，五公里配速突破',
       content: '昨晚田径场夜跑 5 公里打卡，晚风很舒服，配速稳步提升中！',
       aiSummary: '',
       tags: ['#摄影打卡', '#校园生活'],
+      visibility: 'PUBLIC',
       likes: ['u1', 'u4', 's5', 's6'],
+      favorites: ['u1'],
       ratings: { u1: 5, s5: 5 },
       comments: [],
       moderationStatus: 'AUTO_PASS',
@@ -658,16 +671,19 @@ function createInitialDatabase() {
         return { mediaId: 'm_p7_' + idx, kind: 'IMAGE', url: u, thumbUrl: u, transcodeStatus: 'READY', durationSec: 0, aspectRatio: '1:1' };
       }),
       transcodeStatus: 'READY',
-      content: '出闲置高数教材和软工辅导资料一套，九成新无涂画，需要的同学可以私聊加微信看细节',
+      title: '整理出一套九成新高数辅导书，校内自取',
+      content: '出闲置高数教材和辅导资料一套，九成新无涂画，需要的同学可以私聊加微信看细节',
       aiSummary: '',
       tags: ['#学习打卡'],
+      visibility: 'PUBLIC',
       likes: [],
+      favorites: [],
       ratings: {},
       comments: [],
       moderationStatus: 'PENDING_REVIEW',
       dfaLevel: 'DOWNGRADE',
       riskScore: 0.58,
-      riskReason: 'Gate 2 语义预审风险分 0.58（0.40–0.80 区间），疑似含闲置交易/私聊引流词汇，已转入待人工审核',
+      riskReason: '内容包含校外联系方式或物品转让提示，正在等待管理员复核。',
       appealStatus: 'NONE',
       appealReason: '',
       appealedAt: null,
@@ -689,16 +705,19 @@ function createInitialDatabase() {
       video: null,
       media: [],
       transcodeStatus: 'READY',
-      content: '低价代抢选修课名额与测试推广样本展示（仅用于演示违规拦截与申诉闭环）',
+      title: '代抢热门选修课名额快速渠道说明',
+      content: '低价代抢选修课名额与有偿预约渠道，有需要请联系。',
       aiSummary: '',
       tags: ['#校园生活'],
+      visibility: 'PUBLIC',
       likes: [],
+      favorites: [],
       ratings: {},
       comments: [],
       moderationStatus: 'REJECTED',
       dfaLevel: 'BLOCK',
       riskScore: 0.88,
-      riskReason: '命中违规推广高风险语义（风险分 0.88 >= 0.80），系统自动拦截未通过',
+      riskReason: '内容涉及违规代抢或有偿推广，未能通过内容规范审核。',
       appealStatus: 'NONE',
       appealReason: '',
       appealedAt: null,
@@ -739,10 +758,13 @@ function createInitialDatabase() {
         }
       ],
       transcodeStatus: 'PROCESSING',
-      content: '刚拍好的图书馆傍晚延时摄影，正在后台转码中，稍等几秒就可以直接播放啦～',
+      title: '图书馆傍晚延时摄影，光线缓慢落进窗户',
+      content: '刚拍好的图书馆傍晚延时摄影，视频正在处理中，稍等几秒就可以直接播放啦～',
       aiSummary: '',
       tags: ['#摄影打卡', '#校园生活'],
+      visibility: 'PUBLIC',
       likes: ['u2'],
+      favorites: [],
       ratings: {},
       comments: [],
       moderationStatus: 'AUTO_PASS',
@@ -770,16 +792,19 @@ function createInitialDatabase() {
       video: null,
       media: [],
       transcodeStatus: 'READY',
-      content: '正在整理软件工程第 4 章面向对象分析笔记，今晚发到班级圈分享。',
+      title: '梳理面向对象的核心概念与笔记',
+      content: '正在整理第 4 章面向对象分析笔记，今晚发到校园圈分享。',
       aiSummary: '',
-      tags: ['#学习打卡', '#软件工程'],
+      tags: ['#学习打卡'],
+      visibility: 'PUBLIC',
       likes: [],
+      favorites: [],
       ratings: {},
       comments: [],
       moderationStatus: 'PENDING_MOD',
       dfaLevel: 'NONE',
       riskScore: 0,
-      riskReason: 'AI 闸门二异步预审中，请稍候查看结果',
+      riskReason: '正在审核中，请稍候查看结果',
       appealStatus: 'NONE',
       appealReason: '',
       appealedAt: null,
@@ -787,6 +812,592 @@ function createInitialDatabase() {
       appealCount: 0,
       isDeleted: false,
       deletedAt: null
+    },
+    {
+      id: 'p11',
+      authorId: 'u3',
+      createdDate: today,
+      createdTime: '11:20',
+      editedAt: null,
+      mediaType: 'IMAGE',
+      aspectRatio: '1:1',
+      editorialTheme: 0,
+      images: ['/assets/covers/ginkgo-campus.jpg'],
+      video: null,
+      media: [
+        { mediaId: 'm_p11_0', kind: 'IMAGE', url: '/assets/covers/ginkgo-campus.jpg', thumbUrl: '/assets/covers/ginkgo-campus.jpg', transcodeStatus: 'READY', durationSec: 0, aspectRatio: '1:1' }
+      ],
+      transcodeStatus: 'READY',
+      title: '北门银杏大道铺满金黄，晨光里的秋意太浓',
+      content: '早上八点穿过北门银杏大道去上课，阳光刚好斜斜照在落叶上，踩上去沙沙作响，顺手记录这一帧秋日校园。',
+      aiSummary: '记录北门银杏大道晨光落叶景象，展现秋季校园氛围。',
+      tags: ['#摄影打卡', '#校园生活'],
+      visibility: 'PUBLIC',
+      likes: ['u1', 'u2'],
+      favorites: ['u1'],
+      ratings: { u1: 5, u2: 5 },
+      comments: [],
+      moderationStatus: 'AUTO_PASS',
+      dfaLevel: 'NONE',
+      riskScore: 0.05,
+      riskReason: '内容符合社区规范，自动放行',
+      appealStatus: 'NONE',
+      appealReason: '',
+      appealedAt: null,
+      appealReply: '',
+      appealCount: 0,
+      isDeleted: false,
+      deletedAt: null
+    },
+    {
+      id: 'p12',
+      authorId: 'u3',
+      createdDate: d1,
+      createdTime: '17:50',
+      editedAt: null,
+      mediaType: 'IMAGE',
+      aspectRatio: '3:4',
+      editorialTheme: 1,
+      images: ['/assets/covers/lake-sunset.jpg'],
+      video: null,
+      media: [
+        { mediaId: 'm_p12_0', kind: 'IMAGE', url: '/assets/covers/lake-sunset.jpg', thumbUrl: '/assets/covers/lake-sunset.jpg', transcodeStatus: 'READY', durationSec: 0, aspectRatio: '3:4' }
+      ],
+      transcodeStatus: 'READY',
+      title: '南湖晚霞把水面染成橘子海，下课散步真治愈',
+      content: '实验课结束沿着南湖慢慢走回宿舍，正好赶上漫天粉橘色晚霞倒映在湖面，所有的疲惫一下都被吹散了。',
+      aiSummary: '',
+      tags: ['#摄影打卡', '#校园生活'],
+      visibility: 'PUBLIC',
+      likes: ['u1', 'u2', 'u4'],
+      favorites: ['u2'],
+      ratings: { u1: 5 },
+      comments: [],
+      moderationStatus: 'AUTO_PASS',
+      dfaLevel: 'NONE',
+      riskScore: 0.04,
+      riskReason: '内容符合社区规范，自动放行',
+      appealStatus: 'NONE',
+      appealReason: '',
+      appealedAt: null,
+      appealReply: '',
+      appealCount: 0,
+      isDeleted: false,
+      deletedAt: null
+    },
+    {
+      id: 'p13',
+      authorId: 'u2',
+      createdDate: d1,
+      createdTime: '19:15',
+      editedAt: null,
+      mediaType: 'IMAGE',
+      aspectRatio: '4:5',
+      editorialTheme: 2,
+      images: ['/assets/covers/night-track.jpg'],
+      video: null,
+      media: [
+        { mediaId: 'm_p13_0', kind: 'IMAGE', url: '/assets/covers/night-track.jpg', thumbUrl: '/assets/covers/night-track.jpg', transcodeStatus: 'READY', durationSec: 0, aspectRatio: '4:5' }
+      ],
+      transcodeStatus: 'READY',
+      title: '操场夜跑三公里打卡，和跑团伙伴一起冲线',
+      content: '今晚操场风特别凉爽，跟着校园长跑社一起完成 3 公里间歇跑，拉伸完回宿舍冲个热水澡太舒服了。',
+      aiSummary: '',
+      tags: ['#操场夜跑', '#社团日常'],
+      visibility: 'PUBLIC',
+      likes: ['u1', 'u3'],
+      favorites: [],
+      ratings: { u3: 5 },
+      comments: [],
+      moderationStatus: 'AUTO_PASS',
+      dfaLevel: 'NONE',
+      riskScore: 0.06,
+      riskReason: '内容符合社区规范，自动放行',
+      appealStatus: 'NONE',
+      appealReason: '',
+      appealedAt: null,
+      appealReply: '',
+      appealCount: 0,
+      isDeleted: false,
+      deletedAt: null
+    },
+    {
+      id: 'p14',
+      authorId: 'u1',
+      createdDate: d2,
+      createdTime: '12:40',
+      editedAt: null,
+      mediaType: 'IMAGE',
+      aspectRatio: '3:4',
+      editorialTheme: 0,
+      images: ['/assets/covers/tomato-noodles.jpg'],
+      video: null,
+      media: [
+        { mediaId: 'm_p14_0', kind: 'IMAGE', url: '/assets/covers/tomato-noodles.jpg', thumbUrl: '/assets/covers/tomato-noodles.jpg', transcodeStatus: 'READY', durationSec: 0, aspectRatio: '3:4' }
+      ],
+      transcodeStatus: 'READY',
+      title: '一食堂滑蛋牛肉饭配冰豆浆，午间能量满分',
+      content: '早八连上四节课后直奔一食堂，现炒滑蛋嫩到发光，汤汁拌饭一口接一口根本停不下来！',
+      aiSummary: '',
+      tags: ['#校园美食', '#校园生活'],
+      visibility: 'PUBLIC',
+      likes: ['u2', 'u3'],
+      favorites: ['u2'],
+      ratings: { u2: 4 },
+      comments: [],
+      moderationStatus: 'AUTO_PASS',
+      dfaLevel: 'NONE',
+      riskScore: 0.05,
+      riskReason: '内容符合社区规范，自动放行',
+      appealStatus: 'NONE',
+      appealReason: '',
+      appealedAt: null,
+      appealReply: '',
+      appealCount: 0,
+      isDeleted: false,
+      deletedAt: null
+    },
+    {
+      id: 'p15',
+      authorId: 'u4',
+      createdDate: d2,
+      createdTime: '20:30',
+      editedAt: null,
+      mediaType: 'TEXT',
+      aspectRatio: '4:5',
+      editorialTheme: 1,
+      images: [],
+      video: null,
+      media: [],
+      transcodeStatus: 'READY',
+      title: '算法训练营动态规划专题复盘清单',
+      content: '把背包模型、区间 DP 和状态压缩的常见转移方程重新手推了一遍，抓紧把边界条件写进模板库，备战周末校赛。',
+      aiSummary: '',
+      tags: ['#学习打卡'],
+      visibility: 'PUBLIC',
+      likes: ['u1', 'u2'],
+      favorites: ['u1'],
+      ratings: { u1: 5 },
+      comments: [],
+      moderationStatus: 'AUTO_PASS',
+      dfaLevel: 'NONE',
+      riskScore: 0.04,
+      riskReason: '内容符合社区规范，自动放行',
+      appealStatus: 'NONE',
+      appealReason: '',
+      appealedAt: null,
+      appealReply: '',
+      appealCount: 0,
+      isDeleted: false,
+      deletedAt: null
+    },
+    {
+      id: 'p16',
+      authorId: 'u2',
+      createdDate: d3,
+      createdTime: '16:10',
+      editedAt: null,
+      mediaType: 'VIDEO',
+      aspectRatio: '16:9',
+      editorialTheme: 0,
+      images: [],
+      video: {
+        title: '吉他社草坪音乐会排练片段',
+        duration: 36,
+        durationSec: 36,
+        status: 'ready',
+        transcodeStatus: 'READY',
+        sceneKey: 'stage',
+        posterUri: '/assets/covers/stage-concert.jpg',
+        url: PRESET_VIDEOS[0].url
+      },
+      media: [
+        { mediaId: 'm_p16_0', kind: 'VIDEO', url: PRESET_VIDEOS[0].url, thumbUrl: '/assets/covers/stage-concert.jpg', transcodeStatus: 'READY', durationSec: 36, aspectRatio: '16:9' }
+      ],
+      transcodeStatus: 'READY',
+      title: '吉他社草坪音乐会彩排合奏，周五晚不见不散',
+      content: '本周五晚七点南区草坪音乐会，木吉他与箱鼓合奏已经磨合完成，欢迎大家带着荧光棒来听歌！',
+      aiSummary: '',
+      tags: ['#社团日常', '#班级活动'],
+      visibility: 'PUBLIC',
+      likes: ['u1', 'u3', 'u4'],
+      favorites: ['u3'],
+      ratings: { u1: 5, u3: 5 },
+      comments: [],
+      moderationStatus: 'AUTO_PASS',
+      dfaLevel: 'NONE',
+      riskScore: 0.06,
+      riskReason: '内容符合社区规范，自动放行',
+      appealStatus: 'NONE',
+      appealReason: '',
+      appealedAt: null,
+      appealReply: '',
+      appealCount: 0,
+      isDeleted: false,
+      deletedAt: null
+    },
+    {
+      id: 'p17',
+      authorId: 'u3',
+      createdDate: d3,
+      createdTime: '21:00',
+      editedAt: null,
+      mediaType: 'IMAGE',
+      aspectRatio: '3:4',
+      editorialTheme: 2,
+      images: ['/assets/covers/notebook-desk.jpg'],
+      video: null,
+      media: [
+        { mediaId: 'm_p17_0', kind: 'IMAGE', url: '/assets/covers/notebook-desk.jpg', thumbUrl: '/assets/covers/notebook-desk.jpg', transcodeStatus: 'READY', durationSec: 0, aspectRatio: '3:4' }
+      ],
+      transcodeStatus: 'READY',
+      title: '手帐排版与课程时间轴整理，效率翻倍',
+      content: '用康奈尔笔记法重新规划了这周的实验报告与复习进度表，每完成一项打个勾真的超有成就感。',
+      aiSummary: '',
+      tags: ['#学习打卡', '#校园生活'],
+      visibility: 'PUBLIC',
+      likes: ['u1'],
+      favorites: [],
+      ratings: {},
+      comments: [],
+      moderationStatus: 'AUTO_PASS',
+      dfaLevel: 'NONE',
+      riskScore: 0.04,
+      riskReason: '内容符合社区规范，自动放行',
+      appealStatus: 'NONE',
+      appealReason: '',
+      appealedAt: null,
+      appealReply: '',
+      appealCount: 0,
+      isDeleted: false,
+      deletedAt: null
+    },
+    {
+      id: 'p18',
+      authorId: 'u1',
+      createdDate: d4,
+      createdTime: '20:45',
+      editedAt: null,
+      mediaType: 'IMAGE',
+      aspectRatio: '4:5',
+      editorialTheme: 0,
+      images: ['/assets/covers/campus-dinner.jpg'],
+      video: null,
+      media: [
+        { mediaId: 'm_p18_0', kind: 'IMAGE', url: '/assets/covers/campus-dinner.jpg', thumbUrl: '/assets/covers/campus-dinner.jpg', transcodeStatus: 'READY', durationSec: 0, aspectRatio: '4:5' }
+      ],
+      transcodeStatus: 'READY',
+      title: '班委策划的户外桌游联欢夜，笑声不断',
+      content: '周末班级活动全员到齐，从狼人杀到猜词接龙玩到停不下来，零食饮料管够，氛围太棒了。',
+      aiSummary: '',
+      tags: ['#班级活动', '#校园美食'],
+      visibility: 'PUBLIC',
+      likes: ['u2', 'u3', 'u4'],
+      favorites: ['u2'],
+      ratings: { u2: 5 },
+      comments: [],
+      moderationStatus: 'AUTO_PASS',
+      dfaLevel: 'NONE',
+      riskScore: 0.05,
+      riskReason: '内容符合社区规范，自动放行',
+      appealStatus: 'NONE',
+      appealReason: '',
+      appealedAt: null,
+      appealReply: '',
+      appealCount: 0,
+      isDeleted: false,
+      deletedAt: null
+    },
+    {
+      id: 'p19',
+      authorId: 'u2',
+      createdDate: d6,
+      createdTime: '08:30',
+      editedAt: null,
+      mediaType: 'TEXT',
+      aspectRatio: '3:4',
+      editorialTheme: 2,
+      images: [],
+      video: null,
+      media: [],
+      transcodeStatus: 'READY',
+      title: '清晨操场慢跑二十分钟，开启清醒的一天',
+      content: '早起半小时在田径场慢跑热身，顺便背了一组英语核心词汇，白天的专注力明显比熬夜更好。',
+      aiSummary: '',
+      tags: ['#操场夜跑', '#学习打卡'],
+      visibility: 'PUBLIC',
+      likes: ['u1'],
+      favorites: [],
+      ratings: {},
+      comments: [],
+      moderationStatus: 'AUTO_PASS',
+      dfaLevel: 'NONE',
+      riskScore: 0.04,
+      riskReason: '内容符合社区规范，自动放行',
+      appealStatus: 'NONE',
+      appealReason: '',
+      appealedAt: null,
+      appealReply: '',
+      appealCount: 0,
+      isDeleted: false,
+      deletedAt: null
+    },
+    {
+      id: 'p20',
+      authorId: 'u1',
+      createdDate: d3,
+      createdTime: '22:15',
+      editedAt: null,
+      mediaType: 'TEXT',
+      aspectRatio: '4:5',
+      editorialTheme: 0,
+      images: [],
+      video: null,
+      media: [],
+      transcodeStatus: 'READY',
+      title: '个人年度成长计划与备忘随笔',
+      content: '记录本学期想要完成的三个小目标：坚持每周夜跑三次、完成课程设计完整闭环、系统整理技术博客笔记。',
+      aiSummary: '',
+      tags: ['#学习打卡'],
+      visibility: 'PRIVATE',
+      likes: [],
+      favorites: [],
+      ratings: {},
+      comments: [],
+      moderationStatus: 'AUTO_PASS',
+      dfaLevel: 'NONE',
+      riskScore: 0.03,
+      riskReason: '内容符合社区规范，已设为仅自己可见',
+      appealStatus: 'NONE',
+      appealReason: '',
+      appealedAt: null,
+      appealReply: '',
+      appealCount: 0,
+      isDeleted: false,
+      deletedAt: null
+    },
+    {
+      id: 'p21',
+      authorId: 'u1',
+      createdDate: d4,
+      createdTime: '11:00',
+      editedAt: null,
+      mediaType: 'IMAGE',
+      aspectRatio: '3:4',
+      editorialTheme: 1,
+      images: ['/assets/covers/library-study.jpg'],
+      video: null,
+      media: [
+        { mediaId: 'm_p21_0', kind: 'IMAGE', url: '/assets/covers/library-study.jpg', thumbUrl: '/assets/covers/library-study.jpg', transcodeStatus: 'READY', durationSec: 0, aspectRatio: '3:4' }
+      ],
+      transcodeStatus: 'READY',
+      title: '旧版自习座位分享记录',
+      content: '上个月整理的图书馆四楼自习座位分布说明，因为部分区域改造已暂存回收站。',
+      aiSummary: '',
+      tags: ['#校园生活'],
+      visibility: 'PUBLIC',
+      likes: [],
+      favorites: [],
+      ratings: {},
+      comments: [],
+      moderationStatus: 'AUTO_PASS',
+      dfaLevel: 'NONE',
+      riskScore: 0.04,
+      riskReason: '内容符合社区规范，自动放行',
+      appealStatus: 'NONE',
+      appealReason: '',
+      appealedAt: null,
+      appealReply: '',
+      appealCount: 0,
+      isDeleted: true,
+      deletedAt: d3 + ' 16:40'
+    }
+  ];
+
+  var follows = [
+    { followerId: 'u2', followeeId: 'u1', createdAt: d1 + ' 10:20' },
+    { followerId: 'u3', followeeId: 'u1', createdAt: today + ' 08:45' },
+    { followerId: 'u1', followeeId: 'u2', createdAt: d2 + ' 14:10' },
+    { followerId: 'u1', followeeId: 'u3', createdAt: d1 + ' 19:00' }
+  ];
+
+  var notifications = [
+    {
+      id: 'n1',
+      type: 'FOLLOW',
+      actorId: 'u3',
+      targetUserId: 'u1',
+      postId: null,
+      postTitle: '',
+      snippet: '开始关注你',
+      isRead: false,
+      createdAt: today + ' 08:45'
+    },
+    {
+      id: 'n2',
+      type: 'LIKE',
+      actorId: 'u2',
+      targetUserId: 'u1',
+      postId: 'p1',
+      postTitle: '图书馆三楼靠窗位，整理完期末复习笔记',
+      snippet: '赞了你的动态',
+      isRead: false,
+      createdAt: today + ' 09:42'
+    },
+    {
+      id: 'n3',
+      type: 'FAVORITE',
+      actorId: 'u3',
+      targetUserId: 'u1',
+      postId: 'p1',
+      postTitle: '图书馆三楼靠窗位，整理完期末复习笔记',
+      snippet: '收藏了你的动态',
+      isRead: false,
+      createdAt: today + ' 10:18'
+    },
+    {
+      id: 'n4',
+      type: 'COMMENT',
+      actorId: 'u2',
+      targetUserId: 'u1',
+      postId: 'p1',
+      postTitle: '图书馆三楼靠窗位，整理完期末复习笔记',
+      snippet: '笔记结构太清晰了！下午我也去三楼自习区占座复习。',
+      isRead: false,
+      createdAt: today + ' 10:05'
+    },
+    {
+      id: 'n5',
+      type: 'REPLY',
+      actorId: 'u3',
+      targetUserId: 'u1',
+      postId: 'p1',
+      postTitle: '图书馆三楼靠窗位，整理完期末复习笔记',
+      snippet: '感谢整理，用例图边界条件部分刚好解答了我的疑惑！',
+      isRead: true,
+      createdAt: today + ' 10:40'
+    },
+    {
+      id: 'n6',
+      type: 'FOLLOW',
+      actorId: 'u2',
+      targetUserId: 'u1',
+      postId: null,
+      postTitle: '',
+      snippet: '开始关注你',
+      isRead: true,
+      createdAt: d1 + ' 10:20'
+    },
+    {
+      id: 'n7',
+      type: 'FAVORITE',
+      actorId: 'u2',
+      targetUserId: 'u1',
+      postId: 'p3',
+      postTitle: '答辩完的露台烧烤聚餐，晚风与落日太温柔',
+      snippet: '收藏了你的动态',
+      isRead: true,
+      createdAt: d2 + ' 20:10'
+    }
+  ];
+
+  var directMessages = [
+    {
+      id: 'dm1',
+      threadId: 'dm_u1_u2',
+      senderId: 'u2',
+      receiverId: 'u1',
+      content: '知夏，下午图书馆三楼自习一起吗？',
+      createdAt: d1 + ' 13:20',
+      isRead: true
+    },
+    {
+      id: 'dm2',
+      threadId: 'dm_u1_u2',
+      senderId: 'u1',
+      receiverId: 'u2',
+      content: '好呀，我带了软件工程的复习提纲。',
+      createdAt: d1 + ' 13:24',
+      isRead: true
+    },
+    {
+      id: 'dm3',
+      threadId: 'dm_u1_u2',
+      senderId: 'u2',
+      receiverId: 'u1',
+      content: '太棒了，我两点左右到三楼靠窗那排！',
+      createdAt: d1 + ' 13:28',
+      isRead: true
+    },
+    {
+      id: 'dm4',
+      threadId: 'dm_u1_u3',
+      senderId: 'u1',
+      receiverId: 'u3',
+      content: '欢迎加入校园圈，平时也喜欢去南湖拍照吗？',
+      createdAt: today + ' 09:05',
+      isRead: true
+    },
+    {
+      id: 'dm5',
+      threadId: 'dm_u1_u3',
+      senderId: 'u3',
+      receiverId: 'u1',
+      content: '对的！周末银杏大道光线特别好，可以一起约拍交流～',
+      createdAt: today + ' 10:30',
+      isRead: false
+    }
+  ];
+
+  var drafts = [
+    {
+      id: 'draft_1',
+      authorId: 'u1',
+      title: '计算机体系结构期中错题复盘',
+      content: '把流水线冒险和 Cache 映射例题整理成了清单，准备再补两张手写推导图一起发出来。',
+      mediaType: 'IMAGE',
+      images: ['/assets/covers/notebook-desk.jpg'],
+      video: null,
+      media: [
+        {
+          mediaId: 'm_draft_1',
+          kind: 'IMAGE',
+          url: '/assets/covers/notebook-desk.jpg',
+          thumbUrl: '/assets/covers/notebook-desk.jpg',
+          transcodeStatus: 'READY',
+          durationSec: 0,
+          aspectRatio: '3:4'
+        }
+      ],
+      aspectRatio: '3:4',
+      tags: ['#学习打卡', '#校园生活'],
+      updatedAt: today + ' 11:15'
+    },
+    {
+      id: 'draft_2',
+      authorId: 'u1',
+      title: '周末校园慢跑路线推荐',
+      content: '从北门银杏大道出发绕南湖一圈刚好三公里，傍晚路灯亮起来的时候很适合散步和慢跑。',
+      mediaType: 'TEXT',
+      images: [],
+      video: null,
+      media: [],
+      aspectRatio: '4:5',
+      tags: ['#操场夜跑'],
+      updatedAt: d1 + ' 21:40'
+    }
+  ];
+
+  var uploadedMedia = [
+    {
+      mediaId: 'm_draft_1',
+      kind: 'IMAGE',
+      url: '/assets/covers/notebook-desk.jpg',
+      thumbUrl: '/assets/covers/notebook-desk.jpg',
+      transcodeStatus: 'READY',
+      durationSec: 0,
+      sizeBytes: 320000,
+      aspectRatio: '3:4'
     }
   ];
 
@@ -832,7 +1443,11 @@ function createInitialDatabase() {
   return {
     users: users,
     posts: posts,
-    uploadedMedia: [],
+    follows: follows,
+    notifications: notifications,
+    directMessages: directMessages,
+    drafts: drafts,
+    uploadedMedia: uploadedMedia,
     auditLogs: auditLogs,
     aiTimeoutSimulated: false,
     simulateTranscodeFail: false
@@ -911,8 +1526,8 @@ function runA1Polish(draft, tone, simulateTimeout) {
     ok: true,
     fallbackUsed: false,
     tone: 'lively',
-    polished: '✨ 校园日常冒泡啦！' + clean + '～氛围感直接拉满，欢迎软工2401的小伙伴们一起来交流打卡！🎉',
-    message: '已按「活泼」语气完成扩写润色'
+    polished: clean + ' 整个氛围感特别在线，欢迎路过的同学一起来评论区聊聊感受～',
+    message: '已按「轻松」语气完成润色'
   };
 }
 
@@ -939,7 +1554,7 @@ function runA2Tags(content, mediaDesc, historyTags, simulateTimeout) {
       fallbackUsed: true,
       source: 'HISTORY_FALLBACK',
       tags: fallback,
-      message: 'AI 超时降级：已回退历史高频标签 (HISTORY_FALLBACK)'
+      message: '智能推荐暂时超时，已为您匹配常用热门标签'
     };
   }
 
@@ -971,7 +1586,6 @@ function runA2Tags(content, mediaDesc, historyTags, simulateTimeout) {
     pushTag('#校园Vlog');
   }
   pushTag('#校园生活');
-  pushTag('#软工2401');
   pushTag('#青春纪念');
 
   var picked = candidates.slice(0, 4);
@@ -981,7 +1595,7 @@ function runA2Tags(content, mediaDesc, historyTags, simulateTimeout) {
     fallbackUsed: false,
     source: 'LLM',
     tags: picked,
-    message: 'A2 已智能生成 ' + picked.length + ' 个候选标签'
+    message: '已智能推荐 ' + picked.length + ' 个话题标签'
   };
 }
 
@@ -993,7 +1607,7 @@ function runA3Moderation(text, tags, simulateTimeout) {
       dfaLevel: 'BLOCK',
       status: 'REJECTED',
       riskScore: 0.92,
-      riskReason: 'Gate 1 DFA 拦截拒绝 (42201)：命中违规敏感词「' + dfa.blockHits.join('、') + '」',
+      riskReason: '检测到不合规词汇「' + dfa.blockHits.join('、') + '」，请修改后再发布',
       fallbackUsed: false,
       hits: dfa.blockHits
     };
@@ -1003,7 +1617,7 @@ function runA3Moderation(text, tags, simulateTimeout) {
       dfaLevel: dfa.level,
       status: 'PENDING_REVIEW',
       riskScore: 0.50,
-      riskReason: 'AI 预审超时降级：已保留 DFA 结论，转入待人工审核队列',
+      riskReason: '智能核查暂时超时，发布后将进入人工复核队列',
       fallbackUsed: true,
       hits: dfa.hits
     };
@@ -1013,7 +1627,7 @@ function runA3Moderation(text, tags, simulateTimeout) {
       dfaLevel: 'DOWNGRADE',
       status: 'PENDING_REVIEW',
       riskScore: 0.58,
-      riskReason: 'Gate 2 语义风险分 0.58（0.40–0.80 区间），疑似包含「' + dfa.downgradeHits.join('、') + '」，转入待人工审核',
+      riskReason: '包含待核查提示词「' + dfa.downgradeHits.join('、') + '」，发布后将进入人工复核',
       fallbackUsed: false,
       hits: dfa.downgradeHits
     };
@@ -1023,7 +1637,7 @@ function runA3Moderation(text, tags, simulateTimeout) {
       dfaLevel: 'HINT',
       status: 'AUTO_PASS',
       riskScore: 0.24,
-      riskReason: 'Gate 1 轻度提示词「' + dfa.hintHits.join('、') + '」（风险分 0.24 < 0.40），自动放行',
+      riskReason: '内容基本合规，可直接发布',
       fallbackUsed: false,
       hits: dfa.hintHits
     };
@@ -1032,7 +1646,7 @@ function runA3Moderation(text, tags, simulateTimeout) {
     dfaLevel: 'NONE',
     status: 'AUTO_PASS',
     riskScore: 0.08,
-    riskReason: 'Gate 1 & Gate 2 双闸门通过（风险分 0.08 < 0.40），自动放行',
+    riskReason: '内容符合社区规范，可直接发布',
     fallbackUsed: false,
     hits: []
   };
@@ -1046,7 +1660,7 @@ function buildA4Summary(post) {
   }
   var snippet = text.replace(/\s+/g, ' ').slice(0, 34);
   var prefix = imgCount >= 2 ? ('多图(' + imgCount + '张)精选：') : '长文要点：';
-  return 'AI 摘要：' + prefix + snippet + (text.length > 34 ? '…' : '');
+  return prefix + snippet + (text.length > 34 ? '…' : '');
 }
 
 var SEMANTIC_SYNONYM_GROUPS = [
@@ -1063,6 +1677,7 @@ function scoreSemanticMatch(post, query, authorName, simulateTimeout) {
   }
 
   var corpus = (
+    String((post && post.title) || '') + ' ' +
     String((post && post.content) || '') + ' ' +
     String((post && post.aiSummary) || '') + ' ' +
     (((post && post.tags) || []).join(' ')) + ' ' +

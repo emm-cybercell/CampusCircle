@@ -1,18 +1,91 @@
-<view class="cc-page cc-profile-page cc-safe-bottom">
+<view class="cc-page cc-profile-page cc-safe-bottom {{isDark ? 'cc-theme-dark' : ''}}">
   <!-- 1. Identity Card -->
   <view class="cc-card cc-profile-hero" wx:if="{{user}}">
-    <image class="cc-profile-avatar" src="{{pendingAvatar || user.avatarUrl}}" mode="aspectFill" />
-    <view class="cc-profile-info">
-      <text class="cc-h2 cc-profile-name">{{user.nickname}}</text>
-      <view class="cc-profile-badges">
-        <text class="cc-readonly-badge">学号 {{user.studentNo}}</text>
-        <text class="cc-readonly-badge">{{user.className || '软工2401'}} · 只读</text>
+    <view class="cc-profile-hero-top">
+      <image class="cc-profile-avatar" src="{{pendingAvatar || user.avatarUrl}}" mode="aspectFill" />
+      <view class="cc-profile-info">
+        <text class="cc-h2 cc-profile-name">{{user.nickname}}</text>
+        <view class="cc-profile-badges">
+          <text class="cc-readonly-badge">学号 {{user.studentNo}}</text>
+          <text class="cc-readonly-badge" wx:if="{{user.className}}">{{user.className}}</text>
+        </view>
+        <text class="cc-muted cc-profile-bio">{{user.bio || '暂未填写个人简介'}}</text>
       </view>
-      <text class="cc-muted cc-profile-bio">{{user.bio || '暂未填写个人简介'}}</text>
+    </view>
+
+    <view class="cc-profile-social-row">
+      <view class="cc-social-stat cc-pressable" data-sub="following" bindtap="onOpenFollows">
+        <text class="cc-social-num">{{followingCount}}</text>
+        <text class="cc-social-label">关注</text>
+      </view>
+      <view class="cc-social-divider"></view>
+      <view class="cc-social-stat cc-pressable" data-sub="followers" bindtap="onOpenFollows">
+        <text class="cc-social-num">{{followerCount}}</text>
+        <text class="cc-social-label">粉丝</text>
+      </view>
     </view>
   </view>
 
-  <!-- 2. Edit Profile & Avatar Card -->
+  <!-- 2. Appearance Settings (Dark Mode) -->
+  <view class="cc-card cc-profile-section">
+    <text class="cc-section-title">外观设置</text>
+    <view class="cc-theme-row">
+      <view class="cc-theme-meta">
+        <text class="cc-theme-label">夜间模式</text>
+        <text class="cc-muted cc-theme-desc">{{isDark ? '已开启深色外观，护眼低眩光' : '浅色清透外观，随系统或手动切换'}}</text>
+      </view>
+      <switch checked="{{isDark}}" color="#0A84FF" bindchange="onToggleDarkMode" />
+    </view>
+  </view>
+
+  <!-- 3. My Interaction Records (Liked / Favorited / Commented) -->
+  <view class="cc-card cc-profile-section">
+    <text class="cc-section-title">我的互动记录</text>
+    <view class="cc-inter-tabs">
+      <view
+        wx:for="{{interactionTabs}}"
+        wx:key="key"
+        class="cc-inter-tab cc-pressable {{interactionTab === item.key ? 'is-active' : ''}}"
+        hover-class="cc-press-active"
+        hover-stay-time="120"
+        data-key="{{item.key}}"
+        bindtap="onSelectInteractionTab"
+      >
+        <text>{{item.label}}</text>
+        <text class="cc-inter-count">({{item.key === 'liked' ? interactionCounts.liked : (item.key === 'favorited' ? interactionCounts.favorited : interactionCounts.commented)}})</text>
+      </view>
+    </view>
+
+    <view wx:if="{{interactionsLoading}}" class="cc-inter-empty">
+      <text class="cc-muted">正在加载互动记录…</text>
+    </view>
+    <view wx:elif="{{interactions.length === 0}}" class="cc-inter-empty">
+      <text class="cc-muted">{{interactionTab === 'liked' ? '暂未点赞任何动态' : (interactionTab === 'favorited' ? '暂未收藏任何动态' : '暂未发表任何评论')}}</text>
+    </view>
+    <view wx:else class="cc-inter-list">
+      <view
+        wx:for="{{interactions}}"
+        wx:key="id"
+        class="cc-inter-item cc-pressable"
+        hover-class="cc-press-active"
+        hover-stay-time="120"
+        data-post-id="{{item.id}}"
+        bindtap="onOpenInteractionPost"
+      >
+        <image wx:if="{{item.coverUrl}}" class="cc-inter-thumb" src="{{item.coverUrl}}" mode="aspectFill" />
+        <view wx:else class="cc-inter-thumb cc-inter-thumb-text">
+          <text>文</text>
+        </view>
+        <view class="cc-inter-body">
+          <text class="cc-inter-title cc-text-clamp-2">{{item.title || item.content}}</text>
+          <text wx:if="{{interactionTab === 'commented' && item.myLatestComment}}" class="cc-inter-cmt">我的评论：{{item.myLatestComment}}</text>
+          <text class="cc-muted cc-inter-meta">{{item.authorNickname}} · ♥ {{item.likeCount || 0}} · ★ {{item.favoriteCount || 0}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. Edit Profile & Avatar Card -->
   <view class="cc-card cc-profile-section">
     <text class="cc-section-title">个人资料与头像</text>
 
@@ -21,7 +94,7 @@
     </view>
 
     <button class="cc-btn cc-btn-outline cc-avatar-upload-btn" loading="{{avatarLoading}}" bindtap="onChooseAvatar">
-      更换本地头像（<=5MB）
+      更换本地头像（≤5MB）
     </button>
 
     <text class="cc-sub-label">或选择校园预设头像</text>
@@ -52,7 +125,7 @@
     </view>
 
     <view class="cc-field">
-      <text class="cc-sub-label">个人简介（<=120 字）</text>
+      <text class="cc-sub-label">个人简介（≤120 字）</text>
       <textarea
         class="cc-textarea cc-bio-textarea"
         value="{{bioDraft}}"
@@ -67,7 +140,7 @@
     </button>
   </view>
 
-  <!-- 3. Security & Account Card -->
+  <!-- 5. Security & Account Card -->
   <view class="cc-card cc-profile-section">
     <text class="cc-section-title">账号安全</text>
     <button class="cc-btn cc-btn-outline cc-sec-btn" hover-class="cc-press-active" hover-stay-time="120" bindtap="onOpenPwdSheet">
@@ -75,27 +148,7 @@
     </button>
   </view>
 
-  <!-- 4. QA / Demo Tools Card -->
-  <view class="cc-card cc-profile-section">
-    <view class="cc-qa-head">
-      <text class="cc-section-title">演示与调试工具</text>
-      <text class="cc-mode-pill">{{useMock ? '当前：本地 Mock 离线引擎' : '当前：REST HTTP 联调模式'}}</text>
-    </view>
-
-    <view class="cc-qa-row">
-      <view class="cc-qa-text">
-        <text class="cc-qa-label">模拟 AI 超时降级</text>
-        <text class="cc-muted">开启后测试 A1/A2/A3/A4 超时回退策略</text>
-      </view>
-      <switch checked="{{aiTimeoutSimulated}}" color="#4F46E5" bindchange="onToggleAiTimeout" />
-    </view>
-
-    <button class="cc-btn cc-btn-ghost cc-reset-btn" bindtap="onResetDemoData">
-      重置演示数据
-    </button>
-  </view>
-
-  <!-- 5. Logout -->
+  <!-- 6. Logout -->
   <button class="cc-btn cc-btn-danger-soft cc-logout-btn" bindtap="onLogout">
     退出登录
   </button>

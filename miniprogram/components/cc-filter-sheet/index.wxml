@@ -1,4 +1,4 @@
-<view class="cc-sheet-mask" wx:if="{{visible}}" bindtap="onMaskTap" catchtouchmove="noop">
+<view class="cc-sheet-mask {{isDark ? 'is-dark' : ''}}" wx:if="{{visible}}" bindtap="onMaskTap" catchtouchmove="noop">
   <view class="cc-sheet-panel cc-filter-panel" catchtap="noop">
     <view class="cc-sheet-handle"></view>
     <view class="cc-filter-header">
@@ -10,7 +10,7 @@
 
     <scroll-view class="cc-filter-scroll" scroll-y="true">
       <view class="cc-alert cc-alert-info cc-filter-a4" wx:if="{{semanticQuery}}">
-        <text>A4 语义检索词：「{{semanticQuery}}」（与下方条件取 AND 交集）</text>
+        <text>当前搜索：「{{semanticQuery}}」</text>
       </view>
 
       <view class="cc-filter-section">

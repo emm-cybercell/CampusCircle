@@ -1,5 +1,5 @@
-<view class="cc-page cc-feed-page cc-safe-bottom">
-  <!-- Restrained Sticky Top Bar: Search + Filter + Publish + Tags -->
+<view class="cc-page cc-feed-page cc-safe-bottom {{isDark ? 'cc-theme-dark' : ''}}">
+  <!-- Restrained Sticky Top Bar: Search + Filter + Theme + Tags -->
   <view class="cc-feed-sticky">
     <view class="cc-feed-topbar">
       <view class="cc-search-wrap">
@@ -7,7 +7,7 @@
         <input
           class="cc-search-input"
           value="{{semanticInput}}"
-          placeholder="A4 语义检索：如 期末图书馆复习"
+          placeholder="搜索动态、话题或同学"
           confirm-type="search"
           bindinput="onSemanticInput"
           bindconfirm="onSemanticConfirm"
@@ -28,7 +28,16 @@
         <text wx:if="{{activeFilterCount > 0}}" class="cc-filter-dot">{{activeFilterCount}}</text>
       </view>
 
-      <button class="cc-btn cc-btn-primary cc-publish-cta" hover-class="cc-press-active" hover-stay-time="120" bindtap="onGoPublish">+ 发布</button>
+      <view
+        class="cc-topbar-theme cc-pressable"
+        role="button"
+        aria-label="{{isDark ? '切换浅色模式' : '切换夜间模式'}}"
+        hover-class="cc-press-active"
+        hover-stay-time="120"
+        bindtap="onToggleTheme"
+      >
+        <text class="cc-topbar-theme-txt">{{isDark ? '☀' : '☾'}}</text>
+      </view>
     </view>
 
     <!-- Single-Line Horizontal Hot Tags Bar -->
@@ -61,7 +70,7 @@
   <view class="cc-active-strip" wx:if="{{hasActiveFilter}}">
     <view class="cc-active-strip-left">
       <text class="cc-active-strip-txt">命中 {{total}} 条</text>
-      <text class="cc-active-mode {{searchMode === '关键词降级匹配' ? 'cc-active-mode--warn' : ''}}" wx:if="{{searchMode && searchMode !== 'none'}}">· A4 {{searchMode}}</text>
+      <text class="cc-active-mode {{searchMode === '关键词降级匹配' ? 'cc-active-mode--warn' : ''}}" wx:if="{{searchMode && searchMode !== 'none'}}">· {{searchMode}}</text>
     </view>
     <view class="cc-active-clear cc-pressable" hover-class="cc-press-active" hover-stay-time="120" bindtap="onResetAllFilters">
       <text>清空条件</text>
@@ -71,10 +80,10 @@
   <!-- Loading Skeleton -->
   <view wx:if="{{loading && posts.length === 0}}" class="cc-masonry-grid">
     <view class="cc-masonry-col">
-      <cc-skeleton ratio="3:4" count="{{2}}" />
+      <cc-skeleton ratio="3:4" count="{{2}}" isDark="{{isDark}}" />
     </view>
     <view class="cc-masonry-col">
-      <cc-skeleton ratio="1:1" count="{{2}}" />
+      <cc-skeleton ratio="1:1" count="{{2}}" isDark="{{isDark}}" />
     </view>
   </view>
 
@@ -119,6 +128,7 @@
           wx:for="{{leftList}}"
           wx:key="id"
           post="{{item}}"
+          isDark="{{isDark}}"
           bind:cardTap="onCardTap"
           bind:authorTap="onAuthorTap"
           bind:rateTap="onOpenRateSheet"
@@ -130,6 +140,7 @@
           wx:for="{{rightList}}"
           wx:key="id"
           post="{{item}}"
+          isDark="{{isDark}}"
           bind:cardTap="onCardTap"
           bind:authorTap="onAuthorTap"
           bind:rateTap="onOpenRateSheet"
@@ -149,7 +160,7 @@
       >
         {{loadingMore ? '加载中…' : '加载更多动态'}}
       </button>
-      <text wx:else class="cc-muted cc-feed-end">— 已展示软工2401 全部 {{total}} 条公开动态 —</text>
+      <text wx:else class="cc-muted cc-feed-end">— 已展示全部 {{total}} 条公开动态 —</text>
     </view>
   </view>
 
@@ -163,6 +174,7 @@
     endDate="{{endDate}}"
     semanticQuery="{{semanticQuery}}"
     resultCount="{{total}}"
+    isDark="{{isDark}}"
     bind:apply="onApplyFilter"
     bind:reset="onResetFilter"
     bind:close="onCloseFilterSheet"
@@ -175,6 +187,7 @@
     avgRating="{{rateSheet.avgRating}}"
     ratingCount="{{rateSheet.ratingCount}}"
     myScore="{{rateSheet.myScore}}"
+    isDark="{{isDark}}"
     bind:confirm="onConfirmRate"
     bind:close="onCloseRateSheet"
   />

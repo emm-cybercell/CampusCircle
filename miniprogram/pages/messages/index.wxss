@@ -1,0 +1,390 @@
+.cc-messages-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.cc-msg-head {
+  padding: 22rpx 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.cc-msg-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14rpx;
+}
+
+.cc-msg-head-left {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+  min-width: 0;
+  flex: 1;
+}
+
+.cc-msg-sub {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cc-msg-read-btn {
+  min-height: 60rpx;
+  padding: 0 22rpx;
+  border-radius: 999rpx;
+  background-color: rgba(0, 113, 227, 0.09);
+  color: #0071E3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cc-msg-read-txt {
+  font-size: 23rpx;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cc-msg-tabs {
+  display: flex;
+  gap: 8rpx;
+  padding: 6rpx;
+  border-radius: 16rpx;
+  background-color: #F1F3F6;
+}
+
+.cc-msg-tab {
+  flex: 1;
+  min-width: 0;
+  height: 70rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  font-size: 25rpx;
+  font-weight: 600;
+  color: #52525B;
+  white-space: nowrap;
+}
+
+.cc-msg-tab.is-active {
+  background-color: #FFFFFF;
+  color: #0071E3;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.cc-msg-badge {
+  min-width: 30rpx;
+  height: 30rpx;
+  padding: 0 8rpx;
+  border-radius: 999rpx;
+  background-color: #FF3B30;
+  color: #FFFFFF;
+  font-size: 19rpx;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.cc-msg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.cc-msg-retry-btn {
+  margin-top: 20rpx;
+  min-width: 240rpx;
+}
+
+.cc-msg-avatar {
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: 999rpx;
+  background-color: #F1F3F6;
+  flex-shrink: 0;
+}
+
+.cc-conv-card,
+.cc-notif-card,
+.cc-follow-card {
+  padding: 20rpx 22rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.cc-notif-card {
+  align-items: flex-start;
+}
+
+.cc-notif-card.is-unread {
+  border-left: 6rpx solid #0071E3;
+}
+
+.cc-conv-body,
+.cc-notif-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.cc-conv-top,
+.cc-notif-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10rpx;
+}
+
+.cc-conv-name {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1D1D1F;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cc-conv-time,
+.cc-notif-time {
+  font-size: 22rpx;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cc-conv-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10rpx;
+}
+
+.cc-conv-preview {
+  flex: 1;
+  min-width: 0;
+  font-size: 25rpx;
+  color: #52525B;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cc-conv-unread {
+  min-width: 34rpx;
+  height: 34rpx;
+  padding: 0 10rpx;
+  border-radius: 999rpx;
+  background-color: #FF3B30;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.cc-conv-unread-txt {
+  color: #FFFFFF;
+  font-size: 20rpx;
+  font-weight: 700;
+}
+
+.cc-notif-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  min-width: 0;
+  flex: 1;
+}
+
+.cc-notif-action {
+  font-size: 25rpx;
+  color: #424245;
+  white-space: nowrap;
+}
+
+.cc-notif-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 999rpx;
+  background-color: #0071E3;
+  flex-shrink: 0;
+}
+
+.cc-notif-post {
+  font-size: 25rpx;
+  font-weight: 600;
+  color: #0071E3;
+}
+
+.cc-notif-snippet {
+  font-size: 24rpx;
+  color: #52525B;
+  line-height: 1.45;
+}
+
+.cc-follow-subtabs {
+  display: flex;
+  gap: 10rpx;
+}
+
+.cc-follow-subtab {
+  flex: 1;
+  height: 68rpx;
+  border-radius: 999rpx;
+  background-color: #FFFFFF;
+  border: 2rpx solid #E4E4E7;
+  color: #52525B;
+  font-size: 24rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.cc-follow-subtab.is-active {
+  background-color: #1D1D1F;
+  border-color: #1D1D1F;
+  color: #FFFFFF;
+}
+
+.cc-follow-card {
+  justify-content: space-between;
+}
+
+.cc-follow-left {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  flex: 1;
+  min-width: 0;
+}
+
+.cc-follow-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.cc-follow-bio {
+  font-size: 23rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cc-follow-actions {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  flex-shrink: 0;
+}
+
+.cc-follow-btn,
+.cc-dm-btn {
+  height: 60rpx;
+  padding: 0 20rpx;
+  border-radius: 999rpx;
+  font-size: 23rpx;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.cc-follow-btn {
+  background-color: #0071E3;
+  color: #FFFFFF;
+}
+
+.cc-follow-btn.is-following {
+  background-color: #F1F3F6;
+  color: #52525B;
+}
+
+.cc-dm-btn {
+  background-color: rgba(0, 113, 227, 0.09);
+  color: #0071E3;
+}
+
+.cc-theme-dark .cc-msg-read-btn,
+.cc-theme-dark .cc-dm-btn {
+  background-color: rgba(10, 132, 255, 0.16);
+  color: #0A84FF;
+}
+
+.cc-theme-dark .cc-msg-tabs {
+  background-color: #2C2C2E;
+}
+
+.cc-theme-dark .cc-msg-tab {
+  color: #D1D1D6;
+}
+
+.cc-theme-dark .cc-msg-tab.is-active {
+  background-color: #1C1C1E;
+  color: #0A84FF;
+}
+
+.cc-theme-dark .cc-msg-badge,
+.cc-theme-dark .cc-conv-unread {
+  background-color: #FF453A;
+}
+
+.cc-theme-dark .cc-notif-card.is-unread {
+  border-left-color: #0A84FF;
+}
+
+.cc-theme-dark .cc-conv-name {
+  color: #F5F5F7;
+}
+
+.cc-theme-dark .cc-conv-preview,
+.cc-theme-dark .cc-notif-action,
+.cc-theme-dark .cc-notif-snippet {
+  color: #D1D1D6;
+}
+
+.cc-theme-dark .cc-notif-dot {
+  background-color: #0A84FF;
+}
+
+.cc-theme-dark .cc-notif-post {
+  color: #0A84FF;
+}
+
+.cc-theme-dark .cc-follow-subtab {
+  background-color: #1C1C1E;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #D1D1D6;
+}
+
+.cc-theme-dark .cc-follow-subtab.is-active {
+  background-color: #0A84FF;
+  border-color: #0A84FF;
+  color: #FFFFFF;
+}
+
+.cc-theme-dark .cc-follow-btn {
+  background-color: #0A84FF;
+  color: #FFFFFF;
+}
+
+.cc-theme-dark .cc-follow-btn.is-following {
+  background-color: #2C2C2E;
+  color: #D1D1D6;
+}

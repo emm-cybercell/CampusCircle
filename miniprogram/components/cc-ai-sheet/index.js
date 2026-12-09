@@ -3,9 +3,9 @@
 var format = require('../../utils/format');
 
 var MODE_TITLES = {
-  a1: 'A1 文案扩写与润色',
-  a2: 'A2 智能候选标签',
-  a3: 'A3 内容合规预检'
+  a1: 'AI 文案润色',
+  a2: '智能标签推荐',
+  a3: '发布前内容检查'
 };
 
 var componentConfig = {
@@ -61,6 +61,10 @@ var componentConfig = {
     errorMsg: {
       type: String,
       value: ''
+    },
+    isDark: {
+      type: Boolean,
+      value: false
     }
   },
 
@@ -105,14 +109,14 @@ var componentConfig = {
       var a3 = this.data.a3Result;
       var score = a3 ? Math.max(0, Math.min(1, Number(a3.riskScore) || 0)) : 0;
       var tone = 'pass';
-      var statusLabel = 'AUTO_PASS（自动放行）';
+      var statusLabel = '通过检查，可直接发布';
       if (a3) {
         if (a3.status === 'REJECTED' || a3.dfaLevel === 'BLOCK' || score >= 0.8) {
           tone = 'reject';
-          statusLabel = 'REJECTED（拦截拒绝 / 42201）';
+          statusLabel = '包含不合规词汇，请修改后再发布';
         } else if (a3.status === 'PENDING_REVIEW' || score >= 0.4) {
           tone = 'review';
-          statusLabel = 'PENDING_REVIEW（待人工复核）';
+          statusLabel = '发布后将进入人工复核';
         }
       }
 

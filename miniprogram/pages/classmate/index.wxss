@@ -55,6 +55,8 @@
   border-radius: 999rpx;
   background-color: #F1F3F6;
   color: #52525B;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .cc-classmate-bio {
@@ -101,10 +103,24 @@
   color: var(--ink-muted, #64748B);
 }
 
+.cc-classmate-actions {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 18rpx;
+}
+
+button.cc-btn.cc-classmate-act-btn:not([size='mini']),
+.cc-classmate-act-btn {
+  flex: 1;
+  width: auto;
+  height: 88rpx;
+}
+
 .cc-section-head {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6rpx;
   padding: 0 4rpx;
   margin-bottom: 14rpx;
 }
@@ -131,4 +147,31 @@
   margin-top: 24rpx;
   min-width: 220rpx;
   height: 88rpx;
+}
+
+.cc-theme-dark .cc-classmate-hero-skel {
+  background: linear-gradient(110deg, #2C2C2E 25%, #3A3A3C 45%, #2C2C2E 65%);
+}
+
+.cc-theme-dark .cc-classmate-badge {
+  background-color: #2C2C2E;
+  color: #D1D1D6;
+}
+
+.cc-theme-dark .cc-classmate-stats {
+  background-color: #2C2C2E;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.cc-theme-dark .cc-stat-divider {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.cc-theme-dark .cc-stat-num,
+.cc-theme-dark .cc-section-head-title {
+  color: #F5F5F7;
+}
+
+.cc-theme-dark .cc-stat-num--gold {
+  color: #FF9F0A;
 }

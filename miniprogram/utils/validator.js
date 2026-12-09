@@ -16,7 +16,8 @@ var LIMITS = {
   TAG_MAX_LEN: 16,
   APPEAL_MIN_LEN: 10,
   APPEAL_MAX_LEN: 300,
-  COMMENT_MAX_LEN: 500
+  COMMENT_MAX_LEN: 500,
+  DM_MAX_LEN: 500
 };
 
 function makeResult(valid, message, extras) {
@@ -286,6 +287,17 @@ function validateCommentContent(content) {
   return makeResult(true, '', { content: clean });
 }
 
+function validateDirectMessage(content) {
+  var clean = String(content || '').trim();
+  if (!clean.length) {
+    return makeResult(false, '私信内容不能为空');
+  }
+  if (clean.length > LIMITS.DM_MAX_LEN) {
+    return makeResult(false, '私信内容不能超过 500 个字');
+  }
+  return makeResult(true, '', { content: clean });
+}
+
 module.exports = {
   LIMITS: LIMITS,
   validateStudentNo: validateStudentNo,
@@ -299,5 +311,6 @@ module.exports = {
   validateTag: validateTag,
   validateAppealReason: validateAppealReason,
   validateRatingScore: validateRatingScore,
-  validateCommentContent: validateCommentContent
+  validateCommentContent: validateCommentContent,
+  validateDirectMessage: validateDirectMessage
 };

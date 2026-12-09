@@ -430,6 +430,8 @@ async function evaluateVisualRubric(page) {
       '.wx-comp--cc-filter-sheet [data-wx-tap]',
       '.wx-comp--cc-rate-sheet [data-wx-tap]',
       '.wx-comp--cc-ai-sheet [data-wx-tap]',
+      '.cc-tabbar-item',
+      '.cc-tabbar-compose',
     ].join(', ');
 
     const seenTargets = new Set();
@@ -456,6 +458,112 @@ async function evaluateVisualRubric(page) {
       }
     }
 
+    // 6. Custom 5-item symmetric bottom tabbar (when present)
+    let customTabBarInfo = { detected: false, passed: true, failures: [] };
+    const ccTabbar = document.querySelector('.wx-comp--custom-tab-bar .cc-tabbar');
+    if (ccTabbar && isVisible(ccTabbar)) {
+      customTabBarInfo.detected = true;
+      const slots = Array.from(ccTabbar.children).filter(isVisible);
+      const slotMetrics = slots.map((el) => {
+        const r = el.getBoundingClientRect();
+        const lbl = el.querySelector('.cc-tabbar-label');
+        const btn = el.querySelector('.cc-tabbar-plus-btn');
+        const label = btn ? (btn.textContent || '+').trim() : ((lbl ? lbl.textContent : el.textContent) || '').trim();
+        return {
+          label,
+          width: Math.round(r.width * 100) / 100,
+          height: Math.round(r.height * 100) / 100,
+          centerX: Math.round(((r.left + r.right) / 2) * 100) / 100,
+          isCompose: Boolean(btn || el.classList.contains('cc-tabbar-compose')),
+        };
+      });
+      const labels = slotMetrics.map((s) => s.label);
+      const plusBtn = ccTabbar.querySelector('.cc-tabbar-plus-btn');
+      const plusRect = plusBtn ? plusBtn.getBoundingClientRect() : null;
+
+      customTabBarInfo.metrics = {
+        slotCount: slots.length,
+        labels,
+        slotMetrics,
+        plusBtnWidth: plusRect ? Math.round(plusRect.width * 100) / 100 : null,
+        plusBtnCenterX: plusRect ? Math.round(((plusRect.left + plusRect.right) / 2) * 100) / 100 : null,
+      };
+
+      if (slots.length !== 5) {
+        customTabBarInfo.passed = false;
+        customTabBarInfo.failures.push(`Expected 5 custom-tab-bar slots, found ${slots.length}`);
+      }
+      if (JSON.stringify(labels) !== JSON.stringify(['发现', '消息', '+', '我的', '个人'])) {
+        customTabBarInfo.passed = false;
+        customTabBarInfo.failures.push(`Unexpected custom-tab-bar order: ${JSON.stringify(labels)}`);
+      }
+      if (slots.length === 5) {
+        const widths = slotMetrics.map((s) => s.width);
+        const maxDiff = Math.max(...widths) - Math.min(...widths);
+        if (maxDiff > 4) {
+          customTabBarInfo.passed = false;
+          customTabBarInfo.failures.push(`Tabbar slot widths uneven: ${JSON.stringify(widths)}`);
+        }
+        const centerSlot = slotMetrics[2];
+        if (Math.abs(centerSlot.centerX - 195) > 4) {
+          customTabBarInfo.passed = false;
+          customTabBarInfo.failures.push(`Center '+' slot off-center: centerX=${centerSlot.centerX}`);
+        }
+      }
+      if (plusRect) {
+        if (plusRect.width > 60) {
+          customTabBarInfo.passed = false;
+          customTabBarInfo.failures.push(`Center '+' button stretched: width=${Math.round(plusRect.width)}px (expected <= 60px)`);
+        }
+        const plusCenter = (plusRect.left + plusRect.right) / 2;
+        if (Math.abs(plusCenter - 195) > 4) {
+          customTabBarInfo.passed = false;
+          customTabBarInfo.failures.push(`Center '+' button off-center: centerX=${Math.round(plusCenter)}px`);
+        }
+      }
+    }
+
+    // 7. Standalone "共 X 条 · 管理动态状态与申诉记录" summary & small-text wrapping audit
+    let mineSummaryInfo = { detected: false, passed: true, failures: [] };
+    const mineSummaryEl = document.querySelector('.cc-mine-summary, .cc-mine-summary-txt');
+    if (mineSummaryEl && isVisible(mineSummaryEl)) {
+      mineSummaryInfo.detected = true;
+      const r = mineSummaryEl.getBoundingClientRect();
+      const txt = (mineSummaryEl.textContent || '').trim();
+      mineSummaryInfo.metrics = {
+        text: txt,
+        width: Math.round(r.width * 100) / 100,
+        height: Math.round(r.height * 100) / 100,
+        right: Math.round(r.right * 100) / 100,
+      };
+      if (r.height > 34) {
+        mineSummaryInfo.passed = false;
+        mineSummaryInfo.failures.push(`Mine summary bar wrapped/too tall: height=${Math.round(r.height)}px`);
+      }
+      if (r.right > 390) {
+        mineSummaryInfo.passed = false;
+        mineSummaryInfo.failures.push(`Mine summary bar overflows 390px: right=${Math.round(r.right)}px`);
+      }
+    }
+
+    const wrappedBadges = [];
+    for (const el of Array.from(document.querySelectorAll('.cc-pill, .cc-readonly-badge, .cc-classmate-badge, .cc-ai-chip'))) {
+      if (!isVisible(el)) continue;
+      const r = el.getBoundingClientRect();
+      if (r.height > 36) {
+        wrappedBadges.push({
+          className: el.className,
+          text: (el.textContent || '').trim().slice(0, 24),
+          height: Math.round(r.height * 100) / 100,
+        });
+      }
+    }
+
+    // 8. Dark mode root surface check (when .is-dark is active on body)
+    const isDarkActive = document.body.classList.contains('is-dark');
+    const bodyBg = window.getComputedStyle(document.body).backgroundColor;
+    const darkModePassed = !isDarkActive || bodyBg === 'rgb(0, 0, 0)';
+
     return {
       overflow: {
         passed: overflowPassed,
@@ -474,6 +582,17 @@ async function evaluateVisualRubric(page) {
         checkedCount: checkedTargets,
         smallTargets,
       },
+      customTabBar: customTabBarInfo,
+      mineSummary: mineSummaryInfo,
+      wrappedBadges: {
+        passed: wrappedBadges.length === 0,
+        items: wrappedBadges,
+      },
+      darkMode: {
+        active: isDarkActive,
+        passed: darkModePassed,
+        bodyBg,
+      },
     };
   });
 }
@@ -485,6 +604,9 @@ function buildDefaultQueryForRoute(route, discoveredPostId, discoveredUserId) {
   }
   if (lower.includes('classmate')) {
     return { id: discoveredUserId || 'u1', authorId: discoveredUserId || 'u1', userId: discoveredUserId || 'u1' };
+  }
+  if (lower.includes('chat')) {
+    return { peerId: 'u2' };
   }
   return {};
 }
@@ -883,6 +1005,30 @@ async function runVisualCheck({
               server,
               renderTargets,
             });
+            // Capture dark mode state on key app routes
+            const darkRoutes = ['feed', 'messages', 'my-content', 'profile', 'detail', 'chat'];
+            if (darkRoutes.some((k) => route.toLowerCase().includes(k))) {
+              const prevDark = ctrl.data && ctrl.data.isDark;
+              ctrl.setData({ isDark: true });
+              const darkRendered = await renderPageToHtml({
+                miniprogramDir: resolvedTarget,
+                runtime: authRuntime,
+                route,
+                query,
+                pageController: ctrl,
+                includeTabBar: true,
+                assetBaseUrl: `${server.origin}/__mp_assets__`,
+              });
+              const darkSlug = slugifyRoute(route, 'dark');
+              renderTargets.push({
+                route,
+                state: 'dark',
+                slug: darkSlug,
+                url: server.registerHtml(darkSlug, darkRendered.html),
+                warnings: darkRendered.warnings || [],
+              });
+              ctrl.setData({ isDark: Boolean(prevDark) });
+            }
             ctrl.unload();
           } catch (err) {
             pageReports.push({
@@ -951,6 +1097,18 @@ async function runVisualCheck({
               }
               if (!rubric.touchTargets.passed) {
                 failures.push(`smallTouchTargets (<43.5px): ${JSON.stringify(rubric.touchTargets.smallTargets)}`);
+              }
+              if (rubric.customTabBar && !rubric.customTabBar.passed) {
+                failures.push(...rubric.customTabBar.failures);
+              }
+              if (rubric.mineSummary && !rubric.mineSummary.passed) {
+                failures.push(...rubric.mineSummary.failures);
+              }
+              if (rubric.wrappedBadges && !rubric.wrappedBadges.passed) {
+                failures.push(`wrappedBadges: ${JSON.stringify(rubric.wrappedBadges.items)}`);
+              }
+              if (rubric.darkMode && !rubric.darkMode.passed) {
+                failures.push(`darkMode background mismatch: ${rubric.darkMode.bodyBg}`);
               }
 
               const screenshotPath = path.join(resolvedOut, `${item.slug}.png`);

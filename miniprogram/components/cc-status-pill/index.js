@@ -1,12 +1,14 @@
 'use strict';
 
 var STATUS_MAP = {
-  SOFT_DELETED: { label: '已软删除 · 审计留痕', tone: 'muted' },
+  SOFT_DELETED: { label: '已删除', tone: 'muted' },
+  PRIVATE: { label: '仅私密', tone: 'muted' },
+  DRAFT: { label: '草稿', tone: 'indigo' },
   APPEAL_PENDING: { label: '申诉复核中', tone: 'appeal' },
   APPEAL_APPROVED: { label: '申诉通过 · 已恢复', tone: 'pass' },
   APPEAL_REJECTED: { label: '申诉已驳回', tone: 'reject' },
   AUTO_PASS: { label: '已发布', tone: 'pass' },
-  PENDING_MOD: { label: 'AI 预审中', tone: 'indigo' },
+  PENDING_MOD: { label: '审核中', tone: 'indigo' },
   PENDING_REVIEW: { label: '待人工复核', tone: 'review' },
   REJECTED: { label: '未通过', tone: 'reject' }
 };
@@ -58,6 +60,10 @@ var componentConfig = {
     size: {
       type: String,
       value: 'md'
+    },
+    isDark: {
+      type: Boolean,
+      value: false
     }
   },
 

@@ -1,0 +1,65 @@
+<view class="cc-tabbar {{resolvedDark ? 'is-dark' : ''}}" role="tablist">
+  <view
+    class="cc-tabbar-item {{resolvedSelected === 0 ? 'is-active' : ''}}"
+    role="tab"
+    aria-selected="{{resolvedSelected === 0 ? 'true' : 'false'}}"
+    data-index="0"
+    data-path="/pages/feed/index"
+    bindtap="onTapTab"
+  >
+    <image class="cc-tabbar-icon" src="{{resolvedSelected === 0 ? '/assets/tabs/feed-active.png' : '/assets/tabs/feed.png'}}" mode="aspectFit" />
+    <text class="cc-tabbar-label">发现</text>
+  </view>
+
+  <view
+    class="cc-tabbar-item {{resolvedSelected === 1 ? 'is-active' : ''}}"
+    role="tab"
+    aria-selected="{{resolvedSelected === 1 ? 'true' : 'false'}}"
+    data-index="1"
+    data-path="/pages/messages/index"
+    bindtap="onTapTab"
+  >
+    <view class="cc-tabbar-icon-wrap">
+      <image class="cc-tabbar-icon" src="{{resolvedSelected === 1 ? '/assets/tabs/messages-active.png' : '/assets/tabs/messages.png'}}" mode="aspectFit" />
+      <view wx:if="{{badgeText}}" class="cc-tabbar-badge">
+        <text class="cc-tabbar-badge-txt">{{badgeText}}</text>
+      </view>
+    </view>
+    <text class="cc-tabbar-label">消息</text>
+  </view>
+
+  <view class="cc-tabbar-compose">
+    <button
+      class="cc-tabbar-plus-btn"
+      size="mini"
+      aria-label="发布动态"
+      hover-class="cc-tabbar-plus-active"
+      hover-stay-time="120"
+      bindtap="onTapPublish"
+    >+</button>
+  </view>
+
+  <view
+    class="cc-tabbar-item {{resolvedSelected === 2 ? 'is-active' : ''}}"
+    role="tab"
+    aria-selected="{{resolvedSelected === 2 ? 'true' : 'false'}}"
+    data-index="2"
+    data-path="/pages/my-content/index"
+    bindtap="onTapTab"
+  >
+    <image class="cc-tabbar-icon" src="{{resolvedSelected === 2 ? '/assets/tabs/mine-active.png' : '/assets/tabs/mine.png'}}" mode="aspectFit" />
+    <text class="cc-tabbar-label">我的</text>
+  </view>
+
+  <view
+    class="cc-tabbar-item {{resolvedSelected === 3 ? 'is-active' : ''}}"
+    role="tab"
+    aria-selected="{{resolvedSelected === 3 ? 'true' : 'false'}}"
+    data-index="3"
+    data-path="/pages/profile/index"
+    bindtap="onTapTab"
+  >
+    <image class="cc-tabbar-icon" src="{{resolvedSelected === 3 ? '/assets/tabs/profile-active.png' : '/assets/tabs/profile.png'}}" mode="aspectFit" />
+    <text class="cc-tabbar-label">个人</text>
+  </view>
+</view>

@@ -13,13 +13,13 @@
 .cc-ai-badge {
   padding: 8rpx 20rpx;
   border-radius: 999rpx;
-  background-color: #EEF2FF;
+  background-color: rgba(0, 113, 227, 0.09);
 }
 
 .cc-ai-badge-txt {
   font-size: 26rpx;
   font-weight: 700;
-  color: #4F46E5;
+  color: #0071E3;
 }
 
 .cc-ai-close {
@@ -89,12 +89,13 @@
 }
 
 .cc-ai-tone-pill.is-active {
-  background-color: #EEF2FF;
-  color: #4F46E5;
-  border-color: #818CF8;
-  box-shadow: 0 4rpx 12rpx rgba(79, 70, 229, 0.12);
+  background-color: rgba(0, 113, 227, 0.09);
+  color: #0071E3;
+  border-color: rgba(0, 113, 227, 0.35);
+  box-shadow: 0 4rpx 12rpx rgba(0, 113, 227, 0.12);
 }
 
+button.cc-btn.cc-ai-trigger:not([size='mini']),
 .cc-ai-trigger {
   width: 100%;
   height: 88rpx;
@@ -104,15 +105,15 @@
 .cc-ai-preview {
   padding: 20rpx;
   border-radius: 16rpx;
-  background-color: #F6F7F9;
-  border-left: 6rpx solid #4F46E5;
+  background-color: #F5F5F7;
+  border-left: 6rpx solid #0071E3;
 }
 
 .cc-ai-preview-label {
   display: block;
   font-size: 22rpx;
   font-weight: 600;
-  color: #4F46E5;
+  color: #0071E3;
   margin-bottom: 8rpx;
 }
 
@@ -149,9 +150,9 @@
 }
 
 .cc-ai-cand-chip.is-active {
-  background-color: #EEF2FF;
-  color: #4F46E5;
-  border-color: #818CF8;
+  background-color: rgba(0, 113, 227, 0.09);
+  color: #0071E3;
+  border-color: rgba(0, 113, 227, 0.35);
   font-weight: 600;
 }
 
@@ -189,7 +190,9 @@
   flex: 1;
 }
 
+button.cc-btn.cc-ai-rewrite-apply:not([size='mini']),
 .cc-ai-rewrite-apply {
+  width: auto;
   min-height: 88rpx;
   padding: 0 24rpx;
 }
@@ -277,12 +280,130 @@
   border-top: 2rpx solid #E4E4E7;
 }
 
+button.cc-btn.cc-ai-btn-half:not([size='mini']),
 .cc-ai-btn-half {
   flex: 1;
+  width: auto;
   height: 88rpx;
 }
 
+button.cc-btn.cc-ai-btn-full:not([size='mini']),
 .cc-ai-btn-full {
   width: 100%;
   height: 88rpx;
+}
+
+.cc-sheet-mask.is-dark {
+  background-color: rgba(0, 0, 0, 0.72);
+}
+
+.cc-sheet-mask.is-dark .cc-sheet-panel {
+  background-color: #1C1C1E;
+  box-shadow: 0 -8rpx 32rpx rgba(0, 0, 0, 0.45);
+}
+
+.cc-sheet-mask.is-dark .cc-sheet-handle {
+  background-color: #48484A;
+}
+
+.cc-sheet-mask.is-dark .cc-ai-badge {
+  background-color: rgba(10, 132, 255, 0.16);
+}
+
+.cc-sheet-mask.is-dark .cc-ai-badge-txt,
+.cc-sheet-mask.is-dark .cc-ai-preview-label {
+  color: #409CFF;
+}
+
+.cc-sheet-mask.is-dark .cc-ai-close,
+.cc-sheet-mask.is-dark .cc-ai-tone-pill,
+.cc-sheet-mask.is-dark .cc-ai-cand-chip,
+.cc-sheet-mask.is-dark .cc-ai-preview,
+.cc-sheet-mask.is-dark .cc-ai-a3-card {
+  background-color: #2C2C2E;
+}
+
+.cc-sheet-mask.is-dark .cc-ai-close-txt,
+.cc-sheet-mask.is-dark .cc-ai-tone-pill,
+.cc-sheet-mask.is-dark .cc-ai-cand-chip,
+.cc-sheet-mask.is-dark .cc-ai-a3-status {
+  color: #D1D1D6;
+}
+
+.cc-sheet-mask.is-dark .cc-ai-section-label,
+.cc-sheet-mask.is-dark .cc-ai-preview-text,
+.cc-sheet-mask.is-dark .cc-ai-a3-reason {
+  color: #F5F5F7;
+}
+
+.cc-sheet-mask.is-dark .cc-ai-a3-key {
+  color: #98989D;
+}
+
+.cc-sheet-mask.is-dark .cc-ai-tone-pill.is-active,
+.cc-sheet-mask.is-dark .cc-ai-cand-chip.is-active {
+  background-color: rgba(10, 132, 255, 0.20);
+  color: #409CFF;
+  border-color: rgba(10, 132, 255, 0.45);
+}
+
+.cc-sheet-mask.is-dark .cc-ai-preview {
+  border-left-color: #0A84FF;
+}
+
+.cc-sheet-mask.is-dark .cc-ai-rewrite-btn {
+  background-color: #2C2C2E;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #D1D1D6;
+}
+
+.cc-sheet-mask.is-dark .cc-input {
+  background-color: #2C2C2E;
+  color: #F5F5F7;
+}
+
+.cc-sheet-mask.is-dark .cc-ai-gauge-track {
+  background-color: #3A3A3C;
+}
+
+.cc-sheet-mask.is-dark .cc-ai-a3-val--pass {
+  color: #30D158;
+}
+
+.cc-sheet-mask.is-dark .cc-ai-a3-val--review {
+  color: #FFB340;
+}
+
+.cc-sheet-mask.is-dark .cc-ai-a3-val--reject {
+  color: #FF6961;
+}
+
+.cc-sheet-mask.is-dark .cc-ai-footer {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+.cc-sheet-mask.is-dark .cc-btn-ghost {
+  background-color: rgba(255, 255, 255, 0.10);
+  color: #D1D1D6;
+}
+
+.cc-sheet-mask.is-dark .cc-btn-primary,
+.cc-sheet-mask.is-dark .cc-btn-indigo {
+  background-color: #0A84FF;
+  color: #FFFFFF;
+}
+
+.cc-sheet-mask.is-dark .cc-alert-error {
+  background-color: rgba(255, 69, 58, 0.18);
+  color: #FF6961;
+}
+
+.cc-sheet-mask.is-dark .cc-alert-info {
+  background-color: rgba(10, 132, 255, 0.18);
+  color: #409CFF;
+}
+
+.cc-sheet-mask.is-dark .cc-alert-warn {
+  background-color: rgba(255, 159, 10, 0.18);
+  color: #FFB340;
 }

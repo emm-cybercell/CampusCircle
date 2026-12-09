@@ -1,4 +1,4 @@
-<view class="cc-skel-list">
+<view class="cc-skel-list {{isDark ? 'is-dark' : ''}}">
   <view class="cc-skel-card {{compact ? 'cc-skel-card--compact' : ''}}" wx:for="{{items}}" wx:key="*this">
     <view class="cc-skel-media {{ratioClass}}"></view>
     <view class="cc-skel-body" wx:if="{{!compact}}">

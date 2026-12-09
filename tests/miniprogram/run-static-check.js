@@ -567,8 +567,9 @@ function validateWxmlContent(wxmlText, relPath) {
         continue;
       }
 
-      // Literal '<=' or '< ' comparison operator inside text content (not a tag)
+      // WeChat DevTools WXML compiler rejects unescaped '<' / '<=' in text nodes
       if (wxmlText[i + 1] === '=' || /\s/.test(wxmlText[i + 1] || '')) {
+        errors.push(`${relPath}:${line} Unescaped "<" in WXML text node (use "&lt;" or "≤")`);
         advance(1);
         continue;
       }
@@ -720,6 +721,12 @@ function validateWxmlContent(wxmlText, relPath) {
       const hasIf = attrMap.has('wx:if');
       const hasElif = attrMap.has('wx:elif');
       const hasElse = attrMap.has('wx:else');
+      const hasFor = attrMap.has('wx:for');
+      if (hasFor && (hasElse || hasElif)) {
+        errors.push(
+          `${relPath}:${openLine} WeChat WXML forbids combining "wx:for" with "${hasElse ? 'wx:else' : 'wx:elif'}" on <${tagName}> (wrap in <block wx:else>)`
+        );
+      }
 
       if (hasIf) {
         const ifAttr = attrMap.get('wx:if');
@@ -923,7 +930,7 @@ async function runStaticCheck({ targetDir, reportPath = DEFAULT_REPORT_PATH, qui
   const registeredPages = [];
 
   runner.describe('Phase 1: project.config.json', () => {
-    runner.test('project.config.json exists, is valid JSON, compileType=miniprogram, appid=touristappid', () => {
+    runner.test('project.config.json exists, is valid JSON, compileType=miniprogram, valid appid', () => {
       const cfgPath = path.join(resolvedTarget, 'project.config.json');
       assertTrue(fs.existsSync(cfgPath), `Missing project.config.json at ${cfgPath}`);
       const cfg = JSON.parse(readTextUtf8(cfgPath));
@@ -932,9 +939,10 @@ async function runStaticCheck({ targetDir, reportPath = DEFAULT_REPORT_PATH, qui
         cfg.compileType === 'miniprogram',
         `Expected compileType === "miniprogram", got "${cfg.compileType}"`
       );
+      const validAppId = cfg.appid === 'touristappid' || /^wx[a-f0-9]{16}$/i.test(String(cfg.appid || ''));
       assertTrue(
-        cfg.appid === 'touristappid',
-        `Expected test account appid === "touristappid", got "${cfg.appid}"`
+        validAppId,
+        `Expected appid to be "touristappid" or valid wx AppID, got "${cfg.appid}"`
       );
       if (cfg.miniprogramRoot) {
         const mpRoot = path.resolve(resolvedTarget, cfg.miniprogramRoot);
@@ -1066,6 +1074,11 @@ async function runStaticCheck({ targetDir, reportPath = DEFAULT_REPORT_PATH, qui
         for (const [tag, ref] of Object.entries(parsedAppJson.usingComponents)) {
           verifyComponentRecursive(ref, resolvedTarget, `app.json[${tag}]`);
         }
+      }
+
+      // Check custom-tab-bar when tabBar.custom === true
+      if (parsedAppJson.tabBar && parsedAppJson.tabBar.custom === true) {
+        verifyComponentRecursive('/custom-tab-bar/index', resolvedTarget, 'app.json[tabBar.custom]');
       }
 
       const pageErrors = [];

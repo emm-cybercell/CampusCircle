@@ -1984,6 +1984,7 @@ function createWxRuntime({
     const setDataLog = [];
     const pendingAsync = [];
     const mountedChildren = new Map();
+    let mountedTabBar = null;
 
     const instance = {
       route: files.route,
@@ -2089,6 +2090,35 @@ function createWxRuntime({
 
     instance.selectComponent = (selector) => selectMatchingComponents(selector, false);
     instance.selectAllComponents = (selector) => selectMatchingComponents(selector, true);
+    instance.getTabBar = () => {
+      const appJson = getAppJson();
+      const tabBar = appJson && appJson.tabBar;
+      if (!tabBar || tabBar.custom !== true || !Array.isArray(tabBar.list)) {
+        return null;
+      }
+      const tabIdx = tabBar.list.findIndex(
+        (item) => item && String(item.pagePath || '').replace(/^\/+/, '') === files.route
+      );
+      if (tabIdx === -1) {
+        return null;
+      }
+      const customTabJs = path.join(rootDir, 'custom-tab-bar', 'index.js');
+      if (!fs.existsSync(customTabJs)) {
+        return null;
+      }
+      if (!mountedTabBar) {
+        mountedTabBar = mountComponent(
+          'custom-tab-bar/index',
+          {
+            selected: tabIdx,
+            isDark: Boolean(appInstance && appInstance.globalData && appInstance.globalData.isDark),
+            unreadCount: Number((appInstance && appInstance.globalData && appInstance.globalData.unreadCount) || 0),
+          },
+          { fromDir: rootDir, id: 'custom-tab-bar' }
+        );
+      }
+      return mountedTabBar.instance;
+    };
 
     const controller = {
       route: files.route,
@@ -2163,6 +2193,10 @@ function createWxRuntime({
           child.detach();
         }
         mountedChildren.clear();
+        if (mountedTabBar) {
+          mountedTabBar.detach();
+          mountedTabBar = null;
+        }
         if (typeof instance.onUnload === 'function') {
           return instance.onUnload();
         }

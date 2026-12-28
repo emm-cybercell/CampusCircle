@@ -21,7 +21,6 @@ ENV PORT=8080 \
     JAVA_OPTS="-XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0"
 
 EXPOSE 8080
-VOLUME ["/app/uploads"]
 USER appuser
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=45s --retries=3 \

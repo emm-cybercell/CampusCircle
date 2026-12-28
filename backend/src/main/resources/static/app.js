@@ -301,28 +301,32 @@
     var isOwner = me && Number(me.id) === Number(p.authorId);
 
     var mediaPane = '';
+    var isTextOnly = !(p.mediaType === 'VIDEO' && p.video && p.video.url) && !(p.images && p.images.length > 0);
     if (p.mediaType === 'VIDEO' && p.video && p.video.url) {
-      mediaPane = '<div class="detail-media-pane">' +
+      mediaPane = '<div class="detail-hero-stage detail-hero-video">' +
         '<video class="video-player-real" src="' + esc(p.video.url) + '" controls playsinline preload="metadata"></video>' +
         '</div>';
     } else if (p.images && p.images.length > 0) {
       var idx = Math.min(state.detail.imgIdx, p.images.length - 1);
+      var prevIdx = (idx - 1 + p.images.length) % p.images.length;
+      var nextIdx = (idx + 1) % p.images.length;
+      var navBtns = p.images.length > 1
+        ? '<button type="button" class="hero-nav-btn hero-prev" data-detail-img="' + prevIdx + '" aria-label="上一张">‹</button>' +
+          '<button type="button" class="hero-nav-btn hero-next" data-detail-img="' + nextIdx + '" aria-label="下一张">›</button>' +
+          '<span class="hero-counter-pill tabular-nums">' + (idx + 1) + ' / ' + p.images.length + '</span>'
+        : '';
       var thumbs = p.images.length > 1 ? '<div class="detail-thumbs">' + p.images.map(function (u, i) {
         return '<button type="button" class="detail-thumb-btn' + (i === idx ? ' is-active' : '') + '" data-detail-img="' + i + '">' +
           '<img src="' + esc(u) + '" alt="图' + (i + 1) + '">' +
         '</button>';
       }).join('') + '</div>' : '';
-      mediaPane = '<div class="detail-media-pane">' +
-        '<img class="detail-hero-img" src="' + esc(p.images[idx]) + '" alt="' + esc(p.title) + '">' +
+      mediaPane = '<div class="detail-hero-stage">' +
+        '<div class="detail-hero-frame">' +
+          '<img class="detail-hero-img" src="' + esc(p.images[idx]) + '" alt="' + esc(p.title) + '">' +
+          navBtns +
+        '</div>' +
         thumbs +
         '</div>';
-    } else {
-      mediaPane = '<div class="detail-media-pane detail-text-hero">' +
-        '<div class="detail-text-hero-inner">' +
-          '<div class="editorial-kicker">' + esc((p.tags && p.tags[0]) || '#校园生活') + '</div>' +
-          '<h2>' + esc(p.title) + '</h2>' +
-        '</div>' +
-      '</div>';
     }
 
     var stars = [1, 2, 3, 4, 5].map(function (s) {
@@ -362,24 +366,24 @@
       }).join('');
 
     $('detailDialog').innerHTML =
-      '<div class="detail-split">' +
-        mediaPane +
-        '<div class="detail-info-pane">' +
-          '<div class="detail-top-bar">' +
-            '<button type="button" class="card-author" data-open-user="' + p.authorId + '">' +
-              API.renderAvatar(p.authorAvatarUrl, p.authorNickname, 'avatar-sm') +
-              '<div><div class="detail-author-name">' + esc(p.authorNickname) + '</div>' +
-              '<div class="detail-time">' + esc(p.createdDate + ' ' + p.createdTime) + (p.editedAt ? ' · 已编辑' : '') + '</div></div>' +
-            '</button>' +
-            '<div style="display:flex;gap:8px;align-items:center;">' +
-              (!isOwner ? '<button type="button" class="btn-secondary btn-compact" data-detail-dm="' + p.authorId + '">私信</button>' : '') +
-              '<button type="button" class="icon-close-btn" data-close-modal="detailModal" aria-label="关闭">✕</button>' +
-            '</div>' +
+      '<div class="detail-vertical">' +
+        '<div class="detail-top-bar">' +
+          '<button type="button" class="detail-author-btn" data-open-user="' + p.authorId + '">' +
+            API.renderAvatar(p.authorAvatarUrl, p.authorNickname, 'avatar-sm') +
+            '<div class="detail-author-meta"><div class="detail-author-name">' + esc(p.authorNickname) + '</div>' +
+            '<div class="detail-time">' + esc(p.createdDate + ' ' + p.createdTime) + (p.editedAt ? ' · 已编辑' : '') + '</div></div>' +
+          '</button>' +
+          '<div class="detail-top-actions">' +
+            (!isOwner ? '<button type="button" class="btn-secondary btn-compact" data-detail-dm="' + p.authorId + '">私信</button>' : '') +
+            '<button type="button" class="icon-close-btn" data-close-modal="detailModal" aria-label="关闭">✕</button>' +
           '</div>' +
-          '<div class="detail-scroll">' +
+        '</div>' +
+        '<div class="detail-scroll">' +
+          mediaPane +
+          '<div class="detail-article' + (isTextOnly ? ' is-text-only' : '') + '">' +
             '<h2 class="detail-title">' + esc(p.title) + '</h2>' +
             '<p class="detail-content">' + esc(p.content) + '</p>' +
-            '<div class="detail-tags">' + (p.tags || []).map(function (t) { return '<span class="card-tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
+            ((p.tags && p.tags.length) ? '<div class="detail-tags">' + p.tags.map(function (t) { return '<span class="card-tag">' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
             '<div class="detail-action-row">' +
               '<button type="button" class="btn-pill-action' + (p.isLiked ? ' is-active' : '') + '" id="detailLikeBtn">' + (p.isLiked ? '♥ 已赞' : '♡ 点赞') + ' (' + p.likeCount + ')</button>' +
               '<button type="button" class="btn-pill-action' + (p.isFavorited ? ' is-active' : '') + '" id="detailFavBtn">' + (p.isFavorited ? '★ 已收藏' : '☆ 收藏') + ' (' + p.favoriteCount + ')</button>' +
@@ -390,14 +394,14 @@
               commentsHtml +
             '</div>' +
           '</div>' +
-          '<form id="detailCommentForm" class="detail-comment-form">' +
-            (state.detail.replyParentId ? '<div class="reply-banner">正在回复 @' + esc(state.detail.replyToName) + ' <button type="button" id="cancelReplyBtn" class="link-btn">取消</button></div>' : '') +
-            '<div class="comment-input-row">' +
-              '<input type="text" id="detailCommentInput" class="input-field" maxlength="500" placeholder="' + (API.isLoggedIn() ? '写下友善的评论…' : '登录后参与评论互动') + '">' +
-              '<button type="submit" class="btn-primary btn-compact">发送</button>' +
-            '</div>' +
-          '</form>' +
         '</div>' +
+        '<form id="detailCommentForm" class="detail-comment-form">' +
+          (state.detail.replyParentId ? '<div class="reply-banner">正在回复 @' + esc(state.detail.replyToName) + ' <button type="button" id="cancelReplyBtn" class="link-btn">取消</button></div>' : '') +
+          '<div class="comment-input-row">' +
+            '<input type="text" id="detailCommentInput" class="input-field" maxlength="500" placeholder="' + (API.isLoggedIn() ? '写下友善的评论…' : '登录后参与评论互动') + '">' +
+            '<button type="submit" class="btn-primary btn-compact">发送</button>' +
+          '</div>' +
+        '</form>' +
       '</div>';
   }
 
@@ -983,7 +987,8 @@
       }
 
       var openPost = e.target.closest('[data-open-post]');
-      if (openPost && !e.target.closest('button:not(.card-click-area)')) {
+      var innerBtn = e.target.closest('button');
+      if (openPost && (!innerBtn || innerBtn === openPost)) {
         openPostDetail(Number(openPost.dataset.openPost));
         return;
       }

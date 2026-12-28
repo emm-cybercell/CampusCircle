@@ -15,6 +15,7 @@
   --radius: 14px;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -30,6 +31,7 @@ button, input, select, textarea { font: inherit; }
   position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
   background: #1d1d1f; color: #fff; padding: 10px 18px; border-radius: 999px;
   font-size: 13px; z-index: 2000; box-shadow: 0 8px 24px rgba(0,0,0,.22);
+  pointer-events: none;
 }
 
 .login-shell { min-height: 100vh; display: grid; place-items: center; padding: 24px; }

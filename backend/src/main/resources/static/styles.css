@@ -1443,7 +1443,7 @@ body.is-dark .theme-ic-moon {
 /* Toast Pill */
 .toast-pill {
   position: fixed;
-  top: 72px;
+  top: 18px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 200;
@@ -1456,6 +1456,7 @@ body.is-dark .theme-ic-moon {
   font-size: 13.5px;
   font-weight: 500;
   box-shadow: var(--sh-overlay);
+  pointer-events: none;
 }
 
 /* Modals & Detail Lightbox */

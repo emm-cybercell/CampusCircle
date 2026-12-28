@@ -1,6 +1,6 @@
 <view class="cc-page cc-login-page cc-safe-bottom {{isDark ? 'cc-theme-dark' : ''}}">
-  <!-- Normal Closed-Circle Login View -->
-  <view wx:if="{{mode === 'login'}}" class="cc-login-wrap">
+  <!-- Normal Login / Register View -->
+  <view wx:if="{{mode === 'login' || mode === 'register'}}" class="cc-login-wrap">
     <view class="cc-card cc-login-hero">
       <view class="cc-login-brand-row">
         <view class="cc-login-logo">
@@ -11,7 +11,14 @@
           <text class="cc-muted">记录与分享真实校园日常</text>
         </view>
       </view>
-      <text class="cc-muted cc-login-subtitle">请使用校园实名学号与密码登录。</text>
+      <view class="cc-login-mode-tabs">
+        <view class="cc-login-mode-tab {{mode === 'login' ? 'is-active' : ''}}" data-mode="login" bindtap="onSwitchAuthMode">
+          <text>账号登录</text>
+        </view>
+        <view class="cc-login-mode-tab {{mode === 'register' ? 'is-active' : ''}}" data-mode="register" bindtap="onSwitchAuthMode">
+          <text>新用户注册</text>
+        </view>
+      </view>
     </view>
 
     <view class="cc-card cc-login-card">
@@ -23,13 +30,36 @@
       </view>
 
       <view class="cc-form-field">
-        <text class="cc-field-label">学号</text>
+        <text class="cc-field-label">账号 / 学号</text>
         <input
           class="cc-input"
           value="{{studentNo}}"
-          placeholder="请输入学号（如 20240801）"
+          maxlength="32"
+          placeholder="请输入 4–32 位账号或学号"
           confirm-type="next"
           bindinput="onStudentNoInput"
+        />
+      </view>
+
+      <view class="cc-form-field" wx:if="{{mode === 'register'}}">
+        <text class="cc-field-label">昵称</text>
+        <input
+          class="cc-input"
+          value="{{nickname}}"
+          maxlength="20"
+          placeholder="请输入 1–20 字昵称"
+          bindinput="onNicknameInput"
+        />
+      </view>
+
+      <view class="cc-form-field" wx:if="{{mode === 'register'}}">
+        <text class="cc-field-label">院系 / 班级（选填）</text>
+        <input
+          class="cc-input"
+          value="{{className}}"
+          maxlength="40"
+          placeholder="例如：计算机 2024 级"
+          bindinput="onClassNameInput"
         />
       </view>
 
@@ -39,24 +69,38 @@
           class="cc-input"
           value="{{password}}"
           password="true"
-          placeholder="请输入登录密码"
+          maxlength="32"
+          placeholder="{{mode === 'register' ? '8–32 位，需同时包含字母和数字' : '请输入登录密码'}}"
           confirm-type="done"
           bindinput="onPasswordInput"
-          bindconfirm="onSubmitLogin"
+          bindconfirm="onSubmitAuth"
         />
       </view>
 
-      <button class="cc-btn cc-btn-primary cc-login-submit" hover-class="cc-press-active" hover-stay-time="120" loading="{{loading}}" disabled="{{loading}}" bindtap="onSubmitLogin">
-        {{loading ? '登录验证中…' : '登录校园圈'}}
+      <view class="cc-form-field" wx:if="{{mode === 'register'}}">
+        <text class="cc-field-label">确认密码</text>
+        <input
+          class="cc-input"
+          value="{{regConfirmPassword}}"
+          password="true"
+          maxlength="32"
+          placeholder="请再次输入密码"
+          bindinput="onRegConfirmInput"
+          bindconfirm="onSubmitAuth"
+        />
+      </view>
+
+      <button class="cc-btn cc-btn-primary cc-login-submit" hover-class="cc-press-active" hover-stay-time="120" loading="{{loading}}" disabled="{{loading}}" bindtap="onSubmitAuth">
+        {{loading ? '处理中…' : (mode === 'register' ? '注册并进入校园圈' : '登录校园圈')}}
       </button>
 
-      <view class="cc-login-help-row">
+      <view class="cc-login-help-row" wx:if="{{mode === 'login'}}">
         <view class="cc-forgot-btn cc-pressable" hover-class="cc-press-active" hover-stay-time="120" bindtap="onToggleResetTip">
           <text class="cc-forgot-txt">忘记密码？</text>
         </view>
       </view>
 
-      <view class="cc-alert cc-alert-info cc-reset-tip" wx:if="{{showResetTip}}">
+      <view class="cc-alert cc-alert-info cc-reset-tip" wx:if="{{showResetTip && mode === 'login'}}">
         <text>请联系管理员在后台重置临时密码，重置后使用临时密码登录并修改个人密码即可。</text>
       </view>
     </view>
@@ -82,7 +126,7 @@
           class="cc-input"
           value="{{oldPassword}}"
           password="true"
-          placeholder="请输入原密码（初始为 123456）"
+          placeholder="请输入原密码或临时密码"
           bindinput="onOldPwdInput"
         />
       </view>
@@ -93,7 +137,7 @@
           class="cc-input"
           value="{{newPassword}}"
           password="true"
-          placeholder="至少 6 位，且不能与原密码相同"
+          placeholder="8–32 位，需同时包含字母和数字"
           bindinput="onNewPwdInput"
         />
       </view>
@@ -111,7 +155,7 @@
       </view>
 
       <view class="cc-pwd-rules">
-        <text class="cc-muted">密码要求：至少 6 位 · 不能与原密码相同 · 两次输入一致</text>
+        <text class="cc-muted">密码要求：8–32 位且同时包含字母和数字 · 不能与原密码相同</text>
       </view>
 
       <button class="cc-btn cc-btn-primary cc-login-submit" hover-class="cc-press-active" hover-stay-time="120" loading="{{pwdLoading}}" disabled="{{pwdLoading}}" bindtap="onSubmitForcePwd">
@@ -119,7 +163,7 @@
       </button>
 
       <button class="cc-btn cc-btn-ghost cc-switch-btn" hover-class="cc-press-active" hover-stay-time="120" bindtap="onSwitchAccount">
-        退出并切换其他同学账号
+        退出并切换其他账号
       </button>
     </view>
   </view>

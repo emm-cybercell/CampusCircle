@@ -1,15 +1,20 @@
 'use strict';
 
+/**
+ * 生产环境配置：
+ * 请在微信公众平台「开发管理 → 开发设置 → 服务器域名」中配置 HTTPS 合法域名，
+ * 并将下方 BASE_URL 替换为您的实际线上后端 HTTPS 地址。
+ */
 var DEFAULTS = {
-  USE_MOCK: true,
-  MODE: 'mock',
-  BASE_URL: 'https://api.campuscircle.example.edu',
-  CLASS_NAME: '计算机 2024 级',
+  USE_MOCK: false,
+  MODE: 'http',
+  BASE_URL: 'https://campuscircle.example.com',
+  CLASS_NAME: '校园社区',
   TIMEOUTS: {
     DEFAULT: 10000,
     A1_POLISH: 8000,
     A2_TAGS: 6000,
-    A4_SEARCH: 3500,
+    A4_SEARCH: 5000,
     UPLOAD: 30000
   }
 };
@@ -48,6 +53,16 @@ var env = {
     return normalizeBaseUrl(env.BASE_URL);
   },
 
+  resolveMediaUrl: function (url) {
+    if (!url || typeof url !== 'string') return '';
+    var trimmed = url.trim();
+    if (!trimmed || trimmed.indexOf('data:image/svg+xml') === 0) return '';
+    if (trimmed.indexOf('/uploads/') === 0) {
+      return env.getBaseUrl() + trimmed;
+    }
+    return trimmed;
+  },
+
   setUseMock: function (flag, baseUrl) {
     env.USE_MOCK = Boolean(flag);
     env.MODE = env.USE_MOCK ? 'mock' : 'http';
@@ -59,25 +74,18 @@ var env = {
 
   setMode: function (mode, baseUrl) {
     var normalized = String(mode || '').trim().toLowerCase();
-    if (normalized === 'http') {
-      return env.setUseMock(false, baseUrl);
-    }
-    return env.setUseMock(true, baseUrl);
+    return env.setUseMock(normalized !== 'http', baseUrl);
   },
 
   setBaseUrl: function (url) {
     var clean = normalizeBaseUrl(url);
-    if (!clean) {
-      throw new Error('BASE_URL 不能为空');
-    }
+    if (!clean) throw new Error('BASE_URL 不能为空');
     env.BASE_URL = clean;
     return env.BASE_URL;
   },
 
   setConfig: function (partial) {
-    if (!partial || typeof partial !== 'object') {
-      return env.getConfig();
-    }
+    if (!partial || typeof partial !== 'object') return env.getConfig();
     if (Object.prototype.hasOwnProperty.call(partial, 'USE_MOCK')) {
       env.USE_MOCK = Boolean(partial.USE_MOCK);
       env.MODE = env.USE_MOCK ? 'mock' : 'http';
@@ -117,20 +125,13 @@ var env = {
   }
 };
 
-// Optional storage override on load (safe-guarded for Node v24 & Miniprogram)
 (function loadStorageOverride() {
   if (typeof wx !== 'undefined' && typeof wx.getStorageSync === 'function') {
     try {
       var stored = wx.getStorageSync('cc_env_override');
-      if (typeof stored === 'string' && stored.trim()) {
-        stored = JSON.parse(stored);
-      }
-      if (stored && typeof stored === 'object') {
-        env.setConfig(stored);
-      }
-    } catch (e) {
-      // Ignore storage override errors silently
-    }
+      if (typeof stored === 'string' && stored.trim()) stored = JSON.parse(stored);
+      if (stored && typeof stored === 'object') env.setConfig(stored);
+    } catch (e) {}
   }
 })();
 

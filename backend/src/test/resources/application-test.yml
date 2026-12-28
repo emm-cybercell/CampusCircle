@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:campus_test;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  jwt:
+    secret: test-only-super-secret-jwt-key-with-at-least-32-bytes-length
+  storage:
+    root: target/test-uploads
+  ratelimit:
+    enabled: false
+  admin:
+    username: admin
+    init-password: AdminTestPassword123
+  ai:
+    api-key: ""

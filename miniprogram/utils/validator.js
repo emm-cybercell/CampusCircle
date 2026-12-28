@@ -3,7 +3,10 @@
 var format = require('./format');
 
 var LIMITS = {
-  PASSWORD_MIN_LEN: 6,
+  PASSWORD_MIN_LEN: 8,
+  PASSWORD_MAX_LEN: 32,
+  TITLE_MAX_LEN: 40,
+  CONTENT_MAX_LEN: 1000,
   NICKNAME_MAX_LEN: 20,
   BIO_MAX_LEN: 120,
   AVATAR_MAX_BYTES: 5 * 1024 * 1024,
@@ -80,8 +83,9 @@ function validatePasswordChange(arg1, arg2, arg3) {
     return makeResult(false, '请输入原密码');
   }
   var trimmedNew = String(newPassword || '').trim();
-  if (trimmedNew.length < LIMITS.PASSWORD_MIN_LEN) {
-    return makeResult(false, '新密码长度至少 6 位');
+  if (trimmedNew.length < LIMITS.PASSWORD_MIN_LEN || trimmedNew.length > LIMITS.PASSWORD_MAX_LEN
+      || !/[A-Za-z]/.test(trimmedNew) || !/\d/.test(trimmedNew)) {
+    return makeResult(false, '新密码需为 8–32 位，且同时包含字母和数字');
   }
   if (String(newPassword) === String(oldPassword)) {
     return makeResult(false, '新密码不能与原密码相同');
@@ -165,7 +169,7 @@ function validatePostImageFile(file) {
     return makeResult(false, '仅支持 JPG/PNG/WEBP 图片格式');
   }
 
-  var isDataImageUri = typeof file === 'string' && /^data:image\/(jpeg|jpg|png|webp|svg\+xml);/i.test(file);
+  var isDataImageUri = typeof file === 'string' && /^data:image\/(jpeg|jpg|png|webp);/i.test(file);
   var isAllowed = isDataImageUri ||
     (ext && allowedExts.indexOf(ext) !== -1) ||
     (!ext && mime && allowedMimes.indexOf(mime) !== -1);
@@ -298,10 +302,23 @@ function validateDirectMessage(content) {
   return makeResult(true, '', { content: clean });
 }
 
+function validatePostContent(title, content) {
+  var t = String(title || '').trim();
+  var c = String(content || '').trim();
+  if (t.length > LIMITS.TITLE_MAX_LEN) {
+    return makeResult(false, '动态标题不能超过 40 个字符');
+  }
+  if (c.length > LIMITS.CONTENT_MAX_LEN) {
+    return makeResult(false, '动态正文不能超过 1000 个字符');
+  }
+  return makeResult(true, '', { title: t, content: c });
+}
+
 module.exports = {
   LIMITS: LIMITS,
   validateStudentNo: validateStudentNo,
   validatePasswordChange: validatePasswordChange,
+  validatePostContent: validatePostContent,
   validateNickname: validateNickname,
   validateProfile: validateProfile,
   validateAvatarFile: validateAvatarFile,

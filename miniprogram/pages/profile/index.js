@@ -38,8 +38,8 @@ var pageConfig = {
     bioDraft: '',
     profileError: '',
     avatarLoading: false,
+    pickingAvatar: false,
     savingProfile: false,
-    aiTimeoutSimulated: false,
     showPwdSheet: false,
     oldPassword: '',
     newPassword: '',
@@ -59,6 +59,10 @@ var pageConfig = {
       if (!res.ok) return;
     }
     this.syncThemeAndTabBar();
+    if (this.data.pickingAvatar) {
+      this.setData({ pickingAvatar: false });
+      return;
+    }
     this.syncProfileState();
   },
 
@@ -90,14 +94,6 @@ var pageConfig = {
       pendingAvatar: (user && (user.avatarUrl || user.avatar)) || '',
       profileError: ''
     });
-
-    api.getPresetAvatars().then(function (avatars) {
-      self.setData({ presetAvatars: avatars || [] });
-    }).catch(function () {});
-
-    api.getAiTimeoutSimulated().then(function (flag) {
-      self.setData({ aiTimeoutSimulated: Boolean(flag) });
-    }).catch(function () {});
 
     if (typeof api.getFollowList === 'function') {
       api.getFollowList('me', 'followers').then(function (res) {
@@ -240,6 +236,7 @@ var pageConfig = {
   onChooseAvatar: function () {
     var self = this;
     if (typeof wx === 'undefined') return;
+    this.setData({ pickingAvatar: true });
     if (typeof wx.chooseMedia === 'function') {
       wx.chooseMedia({
         count: 1,
@@ -250,6 +247,9 @@ var pageConfig = {
           if (f) {
             self.handlePickedAvatarFile(f);
           }
+        },
+        fail: function () {
+          self.setData({ pickingAvatar: false });
         }
       });
       return;
@@ -264,6 +264,9 @@ var pageConfig = {
           if (f) {
             self.handlePickedAvatarFile(f);
           }
+        },
+        fail: function () {
+          self.setData({ pickingAvatar: false });
         }
       });
     }
@@ -377,75 +380,16 @@ var pageConfig = {
     });
   },
 
-  onToggleAiTimeout: function (e) {
-    var self = this;
-    var enabled = Boolean(e && e.detail && e.detail.value);
-    return api.setAiTimeoutSimulated(enabled).then(function (flag) {
-      var app = getSafeApp();
-      if (app && app.globalData) {
-        app.globalData.aiTimeoutSimulated = Boolean(flag);
-      }
-      self.setData({ aiTimeoutSimulated: Boolean(flag) });
-      return flag;
-    });
-  },
-
-  performResetDemoData: function () {
-    var self = this;
-    return api.resetDemoData().then(function (res) {
-      var app = getSafeApp();
-      if (app) {
-        if (res && res.session) {
-          app.setSession(res.session);
-        } else {
-          app.bootstrapSession();
-        }
-        app.globalData.feedNeedsRefresh = true;
-      }
-      self.syncProfileState();
-      if (typeof wx !== 'undefined') {
-        if (typeof wx.showToast === 'function') {
-          wx.showToast({ title: '本地数据已恢复', icon: 'success' });
-        }
-        if (typeof wx.switchTab === 'function') {
-          wx.switchTab({ url: '/pages/feed/index' });
-        }
-      }
-      return res;
-    }).catch(function (err) {
-      if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
-        wx.showToast({ title: (err && err.message) || '恢复初始数据失败', icon: 'none' });
-      }
-    });
-  },
-
-  onResetDemoData: function () {
-    var self = this;
-    if (typeof wx !== 'undefined' && typeof wx.showModal === 'function') {
-      wx.showModal({
-        title: '恢复初始数据',
-        content: '将清空本地发布、评论与评分修改并恢复初始内容，确认继续？',
-        success: function (res) {
-          if (res && res.confirm) {
-            self.performResetDemoData();
-          }
-        }
-      });
-      return;
-    }
-    return this.performResetDemoData();
-  },
-
   onLogout: function () {
     var app = getSafeApp();
-    if (app && typeof app.clearSession === 'function') {
-      app.clearSession();
-    } else {
-      api.logout();
-    }
-    if (typeof wx !== 'undefined' && typeof wx.reLaunch === 'function') {
-      wx.reLaunch({ url: '/pages/login/index' });
-    }
+    api.logout().finally(function () {
+      if (app && typeof app.clearSession === 'function') {
+        app.clearSession();
+      }
+      if (typeof wx !== 'undefined' && typeof wx.reLaunch === 'function') {
+        wx.reLaunch({ url: '/pages/login/index' });
+      }
+    });
   }
 };
 

@@ -31,10 +31,10 @@ var pageConfig = {
     errorMsg: '',
     post: null,
     normalizedType: 'text',
+    videoUrl: '',
     videoPoster: '',
     videoDurationText: '00:00',
     transcodeStatus: 'READY',
-    isPlayingVideo: false,
     currentSlide: 0,
     aiSummaryExpanded: true,
     avgRatingText: '暂无评分',
@@ -55,7 +55,7 @@ var pageConfig = {
 
   onLoad: function (options) {
     var opts = options || {};
-    var id = opts.id || opts.postId || 'p1';
+    var id = opts.id || opts.postId || '';
     this.setData({ postId: id });
     theme.applyPageTheme(this);
   },
@@ -82,6 +82,7 @@ var pageConfig = {
     ).toUpperCase();
     if (transcodeStatus === 'TRANSCODING') transcodeStatus = 'PROCESSING';
 
+    var videoUrl = (video && video.url) || '';
     var videoPoster = p.coverUrl || (video && (video.posterUri || video.posterUrl || video.thumbUrl)) || '';
     var dur = (video && (video.durationSec !== undefined ? video.durationSec : video.duration)) || 0;
     var ratingCount = Number(p.ratingCount) || 0;
@@ -93,6 +94,7 @@ var pageConfig = {
     this.setData({
       post: p,
       normalizedType: normalizedType,
+      videoUrl: videoUrl,
       videoPoster: videoPoster,
       videoDurationText: format.formatDuration(dur),
       transcodeStatus: transcodeStatus,
@@ -105,23 +107,26 @@ var pageConfig = {
       favoriteCount: Number(p.favoriteCount) || 0,
       isMockMode: env.isMockMode()
     });
-    if (!isOwner && p.authorId && typeof api.getFollowList === 'function') {
-      var self = this;
-      api.getFollowList('me', 'following').then(function (res) {
-        var list = (res && Array.isArray(res.list)) ? res.list : [];
-        var following = list.some(function (u) { return u.id === p.authorId; });
-        self.setData({ isFollowingAuthor: following });
-      }).catch(function () {});
-    }
   },
 
   loadDetail: function () {
     var self = this;
-    var id = this.data.postId || 'p1';
+    var id = this.data.postId;
+    if (!id) {
+      this.setData({ loading: false, errorMsg: '缺少动态 ID 参数' });
+      return Promise.resolve(null);
+    }
     this.setData({ loading: true, errorMsg: '' });
     return api.getPostDetail(id).then(function (post) {
       self.setData({ loading: false });
       self.applyPostData(post);
+      if (post && post.authorId && !self.data.isOwner && typeof api.getClassmateDetail === 'function') {
+        api.getClassmateDetail(post.authorId, { page: 1, size: 1 }).then(function (prof) {
+          if (prof && prof.author) {
+            self.setData({ isFollowingAuthor: Boolean(prof.author.isFollowing) });
+          }
+        }).catch(function () {});
+      }
       return post;
     }).catch(function (err) {
       self.setData({
@@ -414,7 +419,12 @@ var pageConfig = {
           confirmColor: '#FF3B30',
           success: function (res) {
             if (res && res.confirm) {
-              performDelete().then(resolve).catch(resolve);
+              performDelete().then(resolve).catch(function (err) {
+                if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
+                  wx.showToast({ title: (err && err.message) || '删除失败', icon: 'none' });
+                }
+                resolve();
+              });
             } else {
               resolve();
             }

@@ -1,0 +1,90 @@
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  forward-headers-strategy: framework
+  servlet:
+    context-path: /
+  error:
+    include-stacktrace: never
+    include-message: never
+
+spring:
+  application:
+    name: campus-circle-server
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/campus_circle?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:20}
+      minimum-idle: 5
+      connection-timeout: 15000
+      idle-timeout: 300000
+      max-lifetime: 1200000
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+    encoding: UTF-8
+  sql:
+    init:
+      mode: never
+  servlet:
+    multipart:
+      max-file-size: 55MB
+      max-request-size: 60MB
+  jackson:
+    time-zone: Asia/Shanghai
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+app:
+  jwt:
+    # 至少 32 字节；生产环境（prod profile）必须通过 JWT_SECRET 环境变量覆盖
+    secret: ${JWT_SECRET:campus-circle-dev-secret-key-please-change-2026}
+    expire-days: 7
+  v1:
+    # 留空默认输出相对路径 /uploads/...，自动兼容同源 HTTPS/反向代理；如小程序需绝对地址可配 PUBLIC_BASE_URL
+    public-base: ${PUBLIC_BASE_URL:}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:}
+  admin:
+    username: ${ADMIN_USERNAME:admin}
+    # 生产环境建议显式配置强密码；未配置则首次启动生成随机强密码并打印日志，强制首次改密
+    init-password: ${ADMIN_INIT_PASSWORD:}
+  storage:
+    root: ${STORAGE_ROOT:./data/uploads}
+    public-prefix: /uploads
+    image-max-bytes: 10485760
+    video-max-bytes: 52428800
+  ai:
+    base-url: ${AI_BASE_URL:https://api.siliconflow.cn/v1}
+    api-key: ${AI_API_KEY:}
+    model: ${AI_MODEL:Qwen/Qwen2.5-7B-Instruct}
+    timeout-ms: 4000
+    enabled: true
+  sensitive:
+    file: classpath:sensitive-words.txt
+
+logging:
+  level:
+    com.campuscircle: info
+    org.flywaydb: info

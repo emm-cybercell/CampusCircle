@@ -38,6 +38,7 @@ var pageConfig = {
     hotTags: [],
     hotTagItems: [],
     submitting: false,
+    uploading: false,
     submitError: '',
     showAiSheet: false,
     aiSheetMode: 'a1',
@@ -52,6 +53,11 @@ var pageConfig = {
   },
 
   onLoad: function (options) {
+    var app = getSafeApp();
+    if (app && typeof app.ensureAuth === 'function') {
+      var authRes = app.ensureAuth();
+      if (!authRes.ok) return;
+    }
     var opts = options || {};
     var editId = opts.editId || opts.id || '';
     var draftId = editId ? '' : (opts.draftId || '');
@@ -101,24 +107,22 @@ var pageConfig = {
       var vid = null;
       if (mediaMode === 'image') {
         if (mediaList.length > 0) {
-          imgs = mediaList.filter(function (m) { return m.kind === 'IMAGE'; });
-        } else if (Array.isArray(draft.images)) {
-          imgs = draft.images.map(function (u, i) {
-            return { mediaId: 'draft_img_' + i, kind: 'IMAGE', url: u, aspectRatio: draft.aspectRatio || '3:4' };
-          });
+          imgs = mediaList.filter(function (m) { return m.kind === 'IMAGE' && m.mediaId; });
         }
       } else if (mediaMode === 'video') {
         var vm = mediaList[0];
         var dv = draft.video || {};
-        vid = {
-          mediaId: (vm && vm.mediaId) || 'draft_vid',
-          kind: 'VIDEO',
-          thumbUrl: (vm && vm.thumbUrl) || dv.posterUri || dv.posterUrl || draft.coverUrl || '',
-          title: dv.title || '校园短视频',
-          durationSec: dv.durationSec || dv.duration || 24,
-          transcodeStatus: dv.transcodeStatus || 'READY',
-          url: (vm && vm.url) || dv.url || ''
-        };
+        if (vm && vm.mediaId) {
+          vid = {
+            mediaId: vm.mediaId,
+            kind: 'VIDEO',
+            thumbUrl: vm.thumbUrl || dv.posterUri || dv.posterUrl || draft.coverUrl || '',
+            title: dv.title || '校园短视频',
+            durationSec: dv.durationSec || dv.duration || 0,
+            transcodeStatus: dv.transcodeStatus || 'READY',
+            url: vm.url || dv.url || ''
+          };
+        }
       }
       var tagList = Array.isArray(draft.tags) ? draft.tags.slice() : [];
       self.setData({
@@ -165,23 +169,21 @@ var pageConfig = {
 
       if (mediaMode === 'image') {
         if (mediaList.length > 0) {
-          imgs = mediaList.filter(function (m) { return m.kind === 'IMAGE'; });
-        } else if (Array.isArray(post.images)) {
-          imgs = post.images.map(function (u, i) {
-            return { mediaId: 'existing_img_' + i, kind: 'IMAGE', url: u, aspectRatio: post.aspectRatio || '3:4' };
-          });
+          imgs = mediaList.filter(function (m) { return m.kind === 'IMAGE' && m.mediaId; });
         }
       } else if (mediaMode === 'video') {
         var vm = mediaList[0];
         var pv = post.video || {};
-        vid = {
-          mediaId: (vm && vm.mediaId) || 'existing_vid',
-          kind: 'VIDEO',
-          thumbUrl: (vm && vm.thumbUrl) || pv.posterUri || pv.posterUrl || post.coverUrl || '',
-          title: pv.title || '校园短视频',
-          durationSec: pv.durationSec || pv.duration || 24,
-          transcodeStatus: post.transcodeStatus || pv.transcodeStatus || 'READY'
-        };
+        if (vm && vm.mediaId) {
+          vid = {
+            mediaId: vm.mediaId,
+            kind: 'VIDEO',
+            thumbUrl: vm.thumbUrl || pv.posterUri || pv.posterUrl || post.coverUrl || '',
+            title: pv.title || '校园短视频',
+            durationSec: pv.durationSec || pv.duration || 0,
+            transcodeStatus: post.transcodeStatus || pv.transcodeStatus || 'READY'
+          };
+        }
       }
 
       var tagList = Array.isArray(post.tags) ? post.tags.slice() : [];
@@ -220,15 +222,16 @@ var pageConfig = {
       this.setData({ submitError: check.message });
       return Promise.resolve({ ok: false, message: check.message });
     }
+    this.setData({ uploading: true, submitError: '' });
     var jobs = (files || []).map(function (f) {
       return api.uploadMedia(f, 'IMAGE');
     });
     return Promise.all(jobs).then(function (results) {
       var next = self.data.uploadedImages.concat(results);
-      self.setData({ uploadedImages: next, submitError: '' });
+      self.setData({ uploadedImages: next, uploading: false, submitError: '' });
       return { ok: true, images: next };
     }).catch(function (err) {
-      self.setData({ submitError: (err && err.message) || '图片上传失败' });
+      self.setData({ uploading: false, submitError: (err && err.message) || '图片上传失败' });
       return { ok: false, message: (err && err.message) || '图片上传失败' };
     });
   },
@@ -284,20 +287,22 @@ var pageConfig = {
       this.setData({ submitError: check.message });
       return Promise.resolve({ ok: false, message: check.message });
     }
+    this.setData({ uploading: true, submitError: '' });
     return api.uploadMedia(fileObj, 'VIDEO', {
       formData: {
         title: (fileObj && fileObj.title) || '校园短视频',
-        durationSec: (fileObj && (fileObj.durationSec || fileObj.duration)) || 28
+        durationSec: (fileObj && (fileObj.durationSec || fileObj.duration)) || 0
       }
     }).then(function (rec) {
       self.setData({
         uploadedVideo: rec,
-        videoDurationText: format.formatDuration(rec.durationSec || 28),
+        videoDurationText: format.formatDuration(rec.durationSec || 0),
+        uploading: false,
         submitError: ''
       });
       return { ok: true, video: rec };
     }).catch(function (err) {
-      self.setData({ submitError: (err && err.message) || '视频上传失败' });
+      self.setData({ uploading: false, submitError: (err && err.message) || '视频上传失败' });
       return { ok: false, message: (err && err.message) || '视频上传失败' };
     });
   },
@@ -535,9 +540,18 @@ var pageConfig = {
   onSubmitPost: function () {
     var self = this;
     if (this.data.submitting) return Promise.resolve();
+    if (this.data.uploading) {
+      this.setData({ submitError: '媒体文件正在上传中，请稍候再发布' });
+      return Promise.resolve({ ok: false });
+    }
 
-    var titleText = String(this.data.title || '').trim();
-    var text = String(this.data.content || '').trim();
+    var contentCheck = validator.validatePostContent(this.data.title, this.data.content);
+    if (!contentCheck.valid) {
+      this.setData({ submitError: contentCheck.message });
+      return Promise.resolve({ ok: false });
+    }
+    var titleText = contentCheck.title;
+    var text = contentCheck.content;
     var hasImages = this.data.mediaMode === 'image' && this.data.uploadedImages.length > 0;
     var hasVideo = this.data.mediaMode === 'video' && Boolean(this.data.uploadedVideo);
     if (!titleText && !text && !hasImages && !hasVideo) {
@@ -547,8 +561,8 @@ var pageConfig = {
 
     var mediaIds = [];
     if (hasImages) {
-      mediaIds = this.data.uploadedImages.map(function (m) { return m.mediaId; });
-    } else if (hasVideo) {
+      mediaIds = this.data.uploadedImages.map(function (m) { return m.mediaId; }).filter(Boolean);
+    } else if (hasVideo && this.data.uploadedVideo.mediaId) {
       mediaIds = [this.data.uploadedVideo.mediaId];
     }
 
@@ -578,13 +592,15 @@ var pageConfig = {
       }
       if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
         wx.showToast({
-          title: self.data.editPostId ? '修改已提交预审' : '动态已提交预审',
+          title: self.data.editPostId ? '修改已保存' : '动态已发布',
           icon: 'success'
         });
       }
-      if (typeof wx !== 'undefined' && typeof wx.switchTab === 'function') {
-        wx.switchTab({ url: '/pages/my-content/index' });
-      }
+      setTimeout(function () {
+        if (typeof wx !== 'undefined' && typeof wx.switchTab === 'function') {
+          wx.switchTab({ url: '/pages/my-content/index' });
+        }
+      }, 600);
       return { ok: true, data: res };
     }).catch(function (err) {
       self.setData({
@@ -597,11 +613,16 @@ var pageConfig = {
 
   onSaveDraft: function () {
     var self = this;
-    if (this.data.editPostId || this.data.savingDraft || this.data.submitting) {
+    if (this.data.editPostId || this.data.savingDraft || this.data.submitting || this.data.uploading) {
       return Promise.resolve({ ok: false });
     }
-    var titleText = String(this.data.title || '').trim();
-    var text = String(this.data.content || '').trim();
+    var contentCheck = validator.validatePostContent(this.data.title, this.data.content);
+    if (!contentCheck.valid) {
+      this.setData({ submitError: contentCheck.message });
+      return Promise.resolve({ ok: false });
+    }
+    var titleText = contentCheck.title;
+    var text = contentCheck.content;
     var hasImages = this.data.mediaMode === 'image' && this.data.uploadedImages.length > 0;
     var hasVideo = this.data.mediaMode === 'video' && Boolean(this.data.uploadedVideo);
     if (!titleText && !text && !hasImages && !hasVideo) {
@@ -609,42 +630,32 @@ var pageConfig = {
       return Promise.resolve({ ok: false });
     }
     var mediaIds = [];
-    var images = [];
-    var media = [];
-    var video = null;
     if (hasImages) {
-      media = this.data.uploadedImages.slice();
-      mediaIds = media.map(function (m) { return m.mediaId; }).filter(Boolean);
-      images = media.map(function (m) { return m.url; }).filter(Boolean);
-    } else if (hasVideo) {
-      media = [this.data.uploadedVideo];
-      if (this.data.uploadedVideo.mediaId) {
-        mediaIds = [this.data.uploadedVideo.mediaId];
-      }
-      video = Object.assign({}, this.data.uploadedVideo);
+      mediaIds = this.data.uploadedImages.map(function (m) { return m.mediaId; }).filter(Boolean);
+    } else if (hasVideo && this.data.uploadedVideo.mediaId) {
+      mediaIds = [this.data.uploadedVideo.mediaId];
     }
 
     var payload = {
-      draftId: this.data.draftId || undefined,
       title: titleText,
       content: text,
       tags: this.data.tags.slice(),
       mediaIds: mediaIds,
-      images: images,
-      video: video,
-      media: media,
-      aspectRatio: (hasImages && media[0] && media[0].aspectRatio) || (hasVideo ? '16:9' : '3:4')
+      aspectRatio: hasVideo ? '16:9' : '3:4'
     };
 
     this.setData({ savingDraft: true, submitError: '' });
-    return api.saveDraft(payload).then(function (res) {
+    var req = this.data.draftId
+      ? api.updateDraft(this.data.draftId, payload)
+      : api.saveDraft(payload);
+    return req.then(function (res) {
       var saved = (res && res.draft) || null;
       self.setData({
         savingDraft: false,
         draftId: (saved && saved.id) || self.data.draftId
       });
       if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
-        wx.showToast({ title: '已存入草稿箱', icon: 'success' });
+        wx.showToast({ title: '已存入云端草稿箱', icon: 'success' });
       }
       return { ok: true, draft: saved };
     }).catch(function (err) {

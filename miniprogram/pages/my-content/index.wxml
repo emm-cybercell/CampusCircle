@@ -80,9 +80,7 @@
           <text class="cc-mine-content cc-text-clamp-2">{{item.title || item.content || '（未命名草稿）'}}</text>
 
           <view class="cc-mine-meta-row" wx:if="{{!item.isDraft}}">
-            <text class="cc-muted cc-mine-stat-txt">♥ {{item.likeCount || 0}} · ★ {{item.avgRatingText || '暂无'}} ·</text>
-            <image class="cc-mine-cmt-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%2364748B'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M21%2015a2%202%200%200%201-2%202H7l-4%204V5a2%202%200%200%201%202-2h14a2%202%200%200%201%202%202z'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
-            <text class="cc-muted cc-mine-stat-txt">{{item.commentCount || 0}}</text>
+            <text class="cc-muted cc-mine-stat-txt">♥ {{item.likeCount || 0}} · ★ {{item.avgRatingText || '暂无'}} · 评 {{item.commentCount || 0}}</text>
           </view>
           <view class="cc-mine-meta-row" wx:else>
             <text class="cc-muted cc-mine-stat-txt">更新于 {{item.updatedAt}}</text>

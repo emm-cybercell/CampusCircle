@@ -1,8 +1,12 @@
 {
-  "desc": "CampusCircle 校园圈封闭班级圈小程序索引配置",
+  "desc": "校园圈隐私与索引策略：仅允许索引发现页，保护用户私信与个人中心隐私",
   "rules": [
     {
       "action": "allow",
+      "page": "pages/feed/index"
+    },
+    {
+      "action": "disallow",
       "page": "*"
     }
   ]

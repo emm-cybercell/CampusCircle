@@ -22,9 +22,9 @@
       <text class="cc-card-placeholder-txt">{{normalizedType === 'video' ? '视频处理中' : '校园动态'}}</text>
     </view>
 
-    <!-- Single subtle pure play icon only for video posts (zero text/black bars) -->
+    <!-- Single subtle pure play icon only for video posts -->
     <view wx:if="{{normalizedType === 'video'}}" class="cc-video-dot">
-      <image class="cc-video-dot-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'%23FFFFFF'%3E%3Cpolygon%20points%3D'7%204%2020%2012%207%2020%207%204'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
+      <text class="cc-video-dot-glyph">▶</text>
     </view>
   </view>
 

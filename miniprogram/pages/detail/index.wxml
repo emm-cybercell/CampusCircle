@@ -100,32 +100,22 @@
       </view>
     </view>
 
-    <!-- Video Card with Transcode State -->
+    <!-- Real Native Video Player -->
     <view class="cc-card cc-media-card" wx:elif="{{normalizedType === 'video'}}">
       <view class="cc-video-stage">
-        <image
-          wx:if="{{videoPoster}}"
-          class="cc-video-poster"
-          src="{{videoPoster}}"
-          mode="aspectFill"
+        <video
+          wx:if="{{transcodeStatus === 'READY' && videoUrl}}"
+          class="cc-video-native"
+          src="{{videoUrl}}"
+          poster="{{videoPoster}}"
+          controls="true"
+          show-center-play-btn="true"
+          object-fit="contain"
+          style="width:100%;height:440rpx;border-radius:16rpx;background:#000;"
         />
-        <view class="cc-video-overlay">
-          <view wx:if="{{transcodeStatus === 'READY'}}" class="cc-video-ready-bar">
-            <view class="cc-video-pill">
-              <text>{{isPlayingVideo ? '▶ 正在播放' : '▶ 视频已就绪'}} · {{videoDurationText}}</text>
-            </view>
-            <button class="cc-btn cc-btn-primary cc-video-play-btn" bindtap="onToggleVideoPlay">
-              {{isPlayingVideo ? '暂停播放' : '播放视频'}}
-            </button>
-          </view>
-          <view wx:elif="{{transcodeStatus === 'FAILED'}}" class="cc-video-state-box">
-            <text class="cc-video-state-title">视频暂时无法播放</text>
-            <text class="cc-video-state-sub">请稍后重试或重新上传视频</text>
-          </view>
-          <view wx:else class="cc-video-state-box">
-            <text class="cc-video-state-title">视频处理中</text>
-            <text class="cc-video-state-sub">处理完成后即可流畅播放</text>
-          </view>
+        <view wx:else class="cc-video-state-box">
+          <text class="cc-video-state-title">{{transcodeStatus === 'FAILED' ? '视频暂时无法播放' : '视频处理中'}}</text>
+          <text class="cc-video-state-sub">{{transcodeStatus === 'FAILED' ? '请稍后重试或重新上传视频' : '处理完成后即可流畅播放'}}</text>
         </view>
       </view>
     </view>
@@ -196,8 +186,7 @@
       </view>
 
       <view class="cc-interact-comments">
-        <image class="cc-cmt-icon-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%2352525B'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M21%2015a2%202%200%200%201-2%202H7l-4%204V5a2%202%200%200%201%202-2h14a2%202%200%200%201%202%202z'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
-        <text class="cc-interact-cmt-num">{{commentCount}}</text>
+        <text class="cc-interact-cmt-num">评 {{commentCount}}</text>
       </view>
     </view>
 

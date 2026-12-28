@@ -12,7 +12,7 @@ function getSafeApp() {
 var pageConfig = {
   data: {
     isDark: false,
-    peerId: 'u2',
+    peerId: '',
     currentUserId: '',
     loading: true,
     errorMsg: '',
@@ -26,7 +26,7 @@ var pageConfig = {
 
   onLoad: function (options) {
     var opts = options || {};
-    var peerId = opts.peerId || opts.userId || opts.id || 'u2';
+    var peerId = opts.peerId || opts.userId || opts.id || '';
     this.setData({ peerId: peerId });
     theme.applyPageTheme(this);
   },
@@ -43,9 +43,21 @@ var pageConfig = {
     this.loadMessages();
   },
 
+  onPullDownRefresh: function () {
+    this.loadMessages().finally(function () {
+      if (typeof wx !== 'undefined' && typeof wx.stopPullDownRefresh === 'function') {
+        wx.stopPullDownRefresh();
+      }
+    });
+  },
+
   loadMessages: function () {
     var self = this;
-    var peerId = this.data.peerId || 'u2';
+    var peerId = this.data.peerId;
+    if (!peerId) {
+      this.setData({ loading: false, errorMsg: '缺少对话对象参数' });
+      return Promise.resolve(null);
+    }
     this.setData({ loading: true, errorMsg: '' });
     return api.getConversationMessages(peerId).then(function (res) {
       var peer = (res && res.peer) || null;
@@ -101,7 +113,7 @@ var pageConfig = {
     }
     this.setData({ sending: true, sendError: '' });
     return api.sendDirectMessage(this.data.peerId, check.content).then(function (res) {
-      var msg = (res && res.message) || null;
+      var msg = (res && res.message) || (res && res.id ? res : null);
       var nextList = self.data.messages.slice();
       if (msg) {
         nextList.push(Object.assign({}, msg, { isSelf: true }));

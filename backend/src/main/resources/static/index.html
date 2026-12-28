@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>校园圈 · CampusCircle</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('campuscircle_theme');
+        if (t === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="appRoot" class="app-root">
+    <!-- Desktop Fixed Left Sidebar -->
+    <aside class="desktop-sidebar" aria-label="主导航">
+      <button type="button" id="brandHomeBtn" class="brand-btn" aria-label="返回校园圈发现页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+            <rect width="32" height="32" rx="9" fill="#0071E3"/>
+            <circle cx="16" cy="16" r="6.5" stroke="#FFFFFF" stroke-width="2.2"/>
+            <circle cx="23.5" cy="9" r="2" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">校园圈</span>
+      </button>
+
+      <nav class="side-nav" aria-label="桌面功能区">
+        <button type="button" class="side-nav-item is-active" data-view="feed" aria-current="page">
+          <svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-5.5a1.5 1.5 0 0 1 3 0V21H18a1 1 0 0 0 1-1V9.5"/>
+          </svg>
+          <span>发现</span>
+        </button>
+
+        <button type="button" class="side-nav-item" data-view="messages">
+          <svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>
+          </svg>
+          <span class="side-nav-label">消息</span>
+          <span id="sideMsgBadge" class="nav-badge tabular-nums" hidden>0</span>
+        </button>
+
+        <button type="button" class="side-nav-item" data-view="circle">
+          <svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="8.5" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9.5" r="2.5"/><path d="M16.5 20a5 5 0 0 1 5-4.8"/>
+          </svg>
+          <span>同学圈</span>
+        </button>
+
+        <button type="button" class="side-nav-item" data-view="mine">
+          <svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.5 9.5h7"/><path d="M8.5 13.5h7"/><path d="M8.5 17.5h4"/>
+          </svg>
+          <span>我的内容</span>
+        </button>
+
+        <button type="button" class="side-nav-item" data-view="profile">
+          <svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8.5" r="3.75"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>
+          </svg>
+          <span>个人中心</span>
+        </button>
+
+        <a id="sideAdminLink" href="/admin" class="side-nav-item admin-entry-link" hidden>
+          <svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/>
+          </svg>
+          <span>管理后台</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-pressed="false" aria-label="切换夜间模式">
+          <svg class="ic theme-ic-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <svg class="ic theme-ic-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <span id="themeToggleLabel">夜间模式</span>
+        </button>
+
+        <button type="button" id="desktopPublishBtn" class="btn-primary btn-sidebar-publish">
+          <svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"/><path d="M5 12h14"/>
+          </svg>
+          <span>发布动态</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="app-main">
+      <!-- Sticky Liquid-Glass Topbar -->
+      <header id="topBar" class="topbar glass-bar" role="banner">
+        <div class="topbar-inner">
+          <div class="mobile-brand-mini" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+              <rect width="32" height="32" rx="8" fill="#0071E3"/>
+              <circle cx="16" cy="16" r="6.5" stroke="#FFFFFF" stroke-width="2.2"/>
+              <circle cx="23.5" cy="9" r="2" fill="#FFFFFF"/>
+            </svg>
+          </div>
+
+          <form id="searchForm" class="search-pill" role="search">
+            <svg class="search-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input type="search" id="searchInput" class="search-input" aria-label="搜索动态" placeholder="搜索校园动态、话题或同学" autocomplete="off">
+            <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="清空搜索" hidden>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6L6 18"/><path d="M6 6l12 12"/>
+              </svg>
+            </button>
+          </form>
+
+          <div class="topbar-actions">
+            <button type="button" id="filterTriggerBtn" class="btn-pill-glass" aria-expanded="false" aria-controls="filterPanel">
+              <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6h16"/><path d="M7 12h10"/><path d="M10 18h4"/>
+              </svg>
+              <span class="filter-btn-label">筛选</span>
+              <span id="filterBadgeDot" class="filter-badge-dot tabular-nums" hidden>0</span>
+            </button>
+
+            <button type="button" id="mobileThemeToggleBtn" class="btn-icon-glass mobile-only-flex" aria-pressed="false" aria-label="切换夜间模式">
+              <svg class="ic theme-ic-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+              </svg>
+              <svg class="ic theme-ic-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+              </svg>
+            </button>
+
+            <button type="button" id="topUserBtn" class="user-pill-btn hide-sm" aria-label="个人中心" hidden>
+              <span id="topUserAvatarWrap"></span>
+              <span id="topUserName" class="user-pill-name"></span>
+            </button>
+            <button type="button" id="topLoginBtn" class="btn-primary btn-compact">登录 / 注册</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Global Feedback Toast -->
+      <div id="toastBanner" class="toast-pill" role="status" aria-live="polite" hidden></div>
+
+      <!-- Views Container -->
+      <main class="main-container">
+        <!-- 1. Feed Discovery View -->
+        <section id="viewFeed" class="view-section" aria-label="校园发现">
+          <div class="topic-bar-wrap">
+            <div id="topicBar" class="topic-bar" role="tablist" aria-label="话题分类"></div>
+          </div>
+
+          <div id="activeFilterStrip" class="active-filter-strip" hidden>
+            <span id="activeFilterSummary" class="active-filter-text"></span>
+            <button type="button" id="clearAllFiltersBtn" class="link-btn">清除筛选</button>
+          </div>
+
+          <div id="masonryGrid" class="masonry-grid"></div>
+
+          <div id="feedLoadMoreWrap" class="load-more-wrap" hidden>
+            <button type="button" id="feedLoadMoreBtn" class="btn-secondary">加载更多动态</button>
+          </div>
+
+          <div id="feedEmpty" class="empty-panel" hidden>
+            <h2 class="empty-title">广场还没有动态</h2>
+            <p class="empty-desc">成为第一个分享校园精彩时刻的人吧</p>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+              <button type="button" id="emptyClearBtn" class="btn-secondary" hidden>清除筛选</button>
+              <button type="button" id="emptyPublishBtn" class="btn-primary">发布第一条动态</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Messages View -->
+        <section id="viewMessages" class="view-section" aria-label="消息中心" hidden>
+          <div class="section-head section-head-row">
+            <div>
+              <h1 class="page-h1">消息中心</h1>
+              <p class="page-sub">查看私信对话、互动与审核通知、关注关系</p>
+            </div>
+            <button type="button" id="markAllReadBtn" class="btn-secondary btn-compact">通知全标已读</button>
+          </div>
+
+          <div class="seg-scroll">
+            <div id="messagesTabs" class="seg-control" role="tablist" aria-label="消息分类">
+              <button type="button" role="tab" class="seg-btn is-active" data-msg-tab="NOTIFY" aria-selected="true">互动与审核通知</button>
+              <button type="button" role="tab" class="seg-btn" data-msg-tab="DM" aria-selected="false">私信聊天</button>
+              <button type="button" role="tab" class="seg-btn" data-msg-tab="FOLLOW" aria-selected="false">关注与粉丝</button>
+            </div>
+          </div>
+
+          <div id="messagesContainer"></div>
+        </section>
+
+        <!-- 3. Circle View -->
+        <section id="viewCircle" class="view-section" aria-label="同学圈" hidden>
+          <div class="section-head">
+            <h1 class="page-h1">同学圈</h1>
+            <p class="page-sub">认识社区同学，浏览大家公开发布的校园日常</p>
+          </div>
+          <div id="circleMembersPanel" class="unified-panel"></div>
+        </section>
+
+        <!-- 4. Classmate Sub-View -->
+        <section id="viewClassmate" class="view-section" aria-label="同学主页" hidden>
+          <div class="subview-bar">
+            <button type="button" id="classmateBackBtn" class="btn-secondary btn-compact">← 返回</button>
+          </div>
+          <div id="classmateHeroPanel" class="unified-panel classmate-hero-panel"></div>
+          <div class="sub-grid-head">
+            <h2 class="section-h2">公开动态</h2>
+          </div>
+          <div id="classmateMasonryGrid" class="masonry-grid"></div>
+          <div id="classmateEmpty" class="empty-panel" hidden>
+            <h2 class="empty-title">暂无公开动态</h2>
+            <p class="empty-desc">该同学还没有公开发布的动态</p>
+          </div>
+        </section>
+
+        <!-- 5. My Content View -->
+        <section id="viewMine" class="view-section" aria-label="我的内容" hidden>
+          <div class="section-head section-head-row">
+            <div>
+              <h1 class="page-h1">我的内容</h1>
+              <p class="page-sub">管理动态状态、私密权限、申诉进度与草稿箱</p>
+            </div>
+            <button type="button" id="minePublishBtn" class="btn-primary btn-compact hide-sm">+ 发布动态</button>
+          </div>
+
+          <div class="seg-scroll">
+            <div id="mineStatusTabs" class="seg-control" role="tablist" aria-label="内容状态">
+              <button type="button" role="tab" class="seg-btn is-active" data-status="ALL" aria-selected="true">全部</button>
+              <button type="button" role="tab" class="seg-btn" data-status="PUBLISHED" aria-selected="false">已发布</button>
+              <button type="button" role="tab" class="seg-btn" data-status="PRIVATE" aria-selected="false">仅私密</button>
+              <button type="button" role="tab" class="seg-btn" data-status="PENDING_REVIEW" aria-selected="false">审核中</button>
+              <button type="button" role="tab" class="seg-btn" data-status="REJECTED" aria-selected="false">未通过</button>
+              <button type="button" role="tab" class="seg-btn" data-status="APPEALING" aria-selected="false">申诉中</button>
+              <button type="button" role="tab" class="seg-btn" data-status="DRAFT" aria-selected="false">草稿箱</button>
+              <button type="button" role="tab" class="seg-btn" data-status="DELETED" aria-selected="false">已删除</button>
+            </div>
+          </div>
+
+          <div id="mineSummaryBar" class="mine-summary-bar tabular-nums">共 0 条</div>
+          <div id="mineListPanel" class="unified-panel mine-list-panel"></div>
+          <div id="mineEmpty" class="empty-panel" hidden>
+            <h2 class="empty-title">当前分类暂无内容</h2>
+            <p class="empty-desc">发布一条动态，记录今天的校园时刻</p>
+            <button type="button" id="mineEmptyPublishBtn" class="btn-primary">去发布</button>
+          </div>
+        </section>
+
+        <!-- 6. Personal Profile View -->
+        <section id="viewProfile" class="view-section" aria-label="个人中心" hidden>
+          <div class="reading-col">
+            <div class="section-head">
+              <h1 class="page-h1">个人中心</h1>
+              <p class="page-sub">管理个人资料、外观模式、互动记录与账号安全</p>
+            </div>
+            <div id="profileContainer"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Fixed Bottom Tab Bar -->
+    <nav id="mobileTabBar" class="mobile-tabbar glass-bar" aria-label="底部导航">
+      <button type="button" class="tab-item is-active" data-tab="feed">
+        <svg class="ic tab-ic-line" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-5.5a1.5 1.5 0 0 1 3 0V21H18a1 1 0 0 0 1-1V9.5"/>
+        </svg>
+        <svg class="ic tab-ic-fill" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5H14.5V16a2 2 0 0 0-5 0v5.5H4.5A1.5 1.5 0 0 1 3 20z"/>
+        </svg>
+        <span>发现</span>
+      </button>
+
+      <button type="button" class="tab-item" data-tab="messages">
+        <span class="tab-ic-wrap">
+          <svg class="ic tab-ic-line" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>
+          </svg>
+          <svg class="ic tab-ic-fill" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>
+          </svg>
+          <span id="mobMsgBadge" class="tab-badge tabular-nums" hidden>0</span>
+        </span>
+        <span>消息</span>
+      </button>
+
+      <button type="button" class="tab-item tab-item-compose" data-tab="publish" aria-label="发布动态">
+        <span class="tab-plus-pill">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14"/><path d="M5 12h14"/>
+          </svg>
+        </span>
+      </button>
+
+      <button type="button" class="tab-item" data-tab="mine">
+        <svg class="ic tab-ic-line" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.5 9.5h7"/><path d="M8.5 13.5h7"/><path d="M8.5 17.5h4"/>
+        </svg>
+        <svg class="ic tab-ic-fill" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="3.5"/>
+          <path d="M8.5 9.5h7" stroke="#FFFFFF" stroke-width="1.8"/><path d="M8.5 13.5h7" stroke="#FFFFFF" stroke-width="1.8"/><path d="M8.5 17.5h4" stroke="#FFFFFF" stroke-width="1.8"/>
+        </svg>
+        <span>我的</span>
+      </button>
+
+      <button type="button" class="tab-item" data-tab="profile">
+        <svg class="ic tab-ic-line" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8.5" r="3.75"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>
+        </svg>
+        <svg class="ic tab-ic-fill" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0Z"/>
+        </svg>
+        <span>个人</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Filter Popover -->
+  <div id="filterScrim" class="sheet-scrim" hidden></div>
+  <div id="filterPanel" class="filter-popover glass-overlay" role="dialog" aria-label="筛选动态" hidden>
+    <div class="sheet-grabber mobile-only-block" aria-hidden="true"></div>
+    <div class="filter-pop-head">
+      <h2 class="filter-pop-title">筛选动态</h2>
+      <button type="button" id="filterCloseBtn" class="icon-close-btn" aria-label="关闭筛选">✕</button>
+    </div>
+    <div class="filter-pop-body">
+      <div class="filter-group">
+        <div class="filter-group-label">话题标签</div>
+        <div id="filterTagsGrid" class="filter-chips"></div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-group-label">发布时间</div>
+        <div id="filterDatePresets" class="filter-chips">
+          <button type="button" class="chip-pill is-active" data-preset="all">全部</button>
+          <button type="button" class="chip-pill" data-preset="today">今天</button>
+          <button type="button" class="chip-pill" data-preset="week">近 7 天</button>
+          <button type="button" class="chip-pill" data-preset="month">本月</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-group-label">自定义日期</div>
+        <div class="date-range-row">
+          <input type="date" id="filterStartDate" class="date-input" aria-label="开始日期">
+          <span class="date-sep">至</span>
+          <input type="date" id="filterEndDate" class="date-input" aria-label="结束日期">
+        </div>
+      </div>
+    </div>
+    <div class="filter-pop-footer">
+      <button type="button" id="filterResetBtn" class="btn-secondary btn-compact">重置</button>
+      <button type="button" id="filterApplyBtn" class="btn-primary btn-compact">应用筛选</button>
+    </div>
+  </div>
+
+  <!-- Post Detail Modal -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="动态详情" hidden>
+    <div id="detailDialog" class="modal-surface detail-surface"></div>
+  </div>
+
+  <!-- Compose / Edit Post Modal -->
+  <div id="composeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="发布动态" hidden>
+    <div class="modal-surface compose-surface">
+      <div class="modal-head">
+        <h2 id="composeHeading" class="modal-title">发布动态</h2>
+        <button type="button" class="icon-close-btn" data-close-modal="composeModal" aria-label="关闭">✕</button>
+      </div>
+      <form id="composeForm" class="compose-body" novalidate>
+        <div id="composeError" class="inline-alert inline-alert-error" hidden></div>
+        <div class="form-field">
+          <label for="composeTitle" class="field-lbl">标题</label>
+          <input type="text" id="composeTitle" class="input-field" maxlength="40" placeholder="写一句吸引人的标题（最多 40 字）">
+        </div>
+        <div class="form-field">
+          <div class="field-lbl-row">
+            <label for="composeContent" class="field-lbl">正文</label>
+            <span id="composeCount" class="field-counter tabular-nums">0 / 1000</span>
+          </div>
+          <textarea id="composeContent" class="textarea-field" rows="4" maxlength="1000" placeholder="分享此刻想法、经历或细节…"></textarea>
+        </div>
+        <div class="ai-strip-panel">
+          <div class="ai-strip-row">
+            <div class="seg-control seg-mini" role="group" aria-label="润色风格">
+              <button type="button" class="seg-btn is-active" data-tone="lively">轻松</button>
+              <button type="button" class="seg-btn" data-tone="minimal">简约</button>
+            </div>
+            <div class="ai-strip-actions">
+              <button type="button" id="aiPolishBtn" class="btn-chip-accent">AI 润色</button>
+              <button type="button" id="aiTagsBtn" class="btn-chip-accent">智能标签</button>
+            </div>
+          </div>
+          <div id="aiOutputCard" class="ai-result-card" hidden></div>
+        </div>
+        <div class="form-field">
+          <div class="field-lbl-row">
+            <span class="field-lbl">媒体内容</span>
+            <div id="composeMediaTabs" class="seg-control seg-mini" role="tablist">
+              <button type="button" class="seg-btn is-active" data-media="IMAGE">图片</button>
+              <button type="button" class="seg-btn" data-media="VIDEO">视频</button>
+              <button type="button" class="seg-btn" data-media="TEXT">纯文字</button>
+            </div>
+          </div>
+          <div id="composeMediaImagesBox" class="media-picker-box">
+            <div id="composeImagesPreview" class="thumb-grid"></div>
+            <label class="upload-tile" for="composeImageInput">
+              <input type="file" id="composeImageInput" accept="image/jpeg,image/png,image/webp" multiple hidden>
+              <span>+ 添加图片（最多 9 张，单张 ≤ 10MB）</span>
+            </label>
+          </div>
+          <div id="composeMediaVideoBox" class="media-picker-box" hidden>
+            <div id="composeVideoPreview" class="video-preview-row" hidden></div>
+            <label id="composeVideoLabel" class="upload-tile" for="composeVideoInput">
+              <input type="file" id="composeVideoInput" accept="video/mp4,video/quicktime" hidden>
+              <span>+ 上传视频（MP4 / MOV，≤ 50MB）</span>
+            </label>
+          </div>
+          <div id="composeMediaTextHint" class="text-only-hint" hidden>纯文字动态将以简洁卡片呈现</div>
+        </div>
+        <div class="form-field">
+          <div class="field-lbl-row">
+            <span class="field-lbl">可见范围</span>
+            <div id="composeVisTabs" class="seg-control seg-mini" role="group">
+              <button type="button" class="seg-btn is-active" data-vis="PUBLIC">公开可见</button>
+              <button type="button" class="seg-btn" data-vis="PRIVATE">仅自己可见</button>
+            </div>
+          </div>
+        </div>
+        <div class="form-field">
+          <div class="field-lbl-row">
+            <span class="field-lbl">话题标签</span>
+            <span id="composeTagCount" class="field-counter tabular-nums">0 / 5</span>
+          </div>
+          <div id="composeSelectedTags" class="selected-tags-row" hidden></div>
+          <div class="tag-input-row">
+            <input type="text" id="composeTagInput" class="input-field" maxlength="16" placeholder="输入自定义标签（如 期中打卡）">
+            <button type="button" id="composeAddTagBtn" class="btn-secondary btn-compact">添加</button>
+          </div>
+          <div id="composeHotTags" class="filter-chips"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-secondary" data-close-modal="composeModal">取消</button>
+          <button type="button" id="composeSaveDraftBtn" class="btn-secondary">存草稿</button>
+          <button type="submit" id="composeSubmitBtn" class="btn-primary">发布</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Appeal Modal -->
+  <div id="appealModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="发起申诉" hidden>
+    <div class="modal-surface small-surface">
+      <div class="modal-head">
+        <h2 class="modal-title">发起复核申诉</h2>
+        <button type="button" class="icon-close-btn" data-close-modal="appealModal" aria-label="关闭">✕</button>
+      </div>
+      <form id="appealForm" class="compose-body" novalidate>
+        <div id="appealReasonHint" class="inline-alert inline-alert-warn" hidden></div>
+        <div id="appealError" class="inline-alert inline-alert-error" hidden></div>
+        <div class="form-field">
+          <label for="appealTextarea" class="field-lbl">申诉说明（10–300 字）</label>
+          <textarea id="appealTextarea" class="textarea-field" rows="4" maxlength="300" placeholder="请补充说明发布背景与内容用途…"></textarea>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-secondary" data-close-modal="appealModal">取消</button>
+          <button type="submit" class="btn-primary">提交申诉</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="editProfileModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="编辑个人资料" hidden>
+    <div class="modal-surface small-surface">
+      <div class="modal-head">
+        <h2 class="modal-title">编辑个人资料</h2>
+        <button type="button" class="icon-close-btn" data-close-modal="editProfileModal" aria-label="关闭">✕</button>
+      </div>
+      <form id="editProfileForm" class="compose-body" novalidate>
+        <div id="editProfileError" class="inline-alert inline-alert-error" hidden></div>
+        <div class="avatar-edit-row">
+          <span id="modalAvatarWrap"></span>
+          <label class="btn-secondary btn-compact" for="modalAvatarFile">
+            <input type="file" id="modalAvatarFile" accept="image/jpeg,image/png,image/webp" hidden>
+            <span>上传新头像</span>
+          </label>
+        </div>
+        <div class="form-field">
+          <label for="modalNickname" class="field-lbl">昵称</label>
+          <input type="text" id="modalNickname" class="input-field" maxlength="20" placeholder="请输入昵称">
+        </div>
+        <div class="form-field">
+          <label for="modalClassName" class="field-lbl">院系 / 班级</label>
+          <input type="text" id="modalClassName" class="input-field" maxlength="40" placeholder="例如：计算机 2024 级">
+        </div>
+        <div class="form-field">
+          <label for="modalBio" class="field-lbl">个人简介</label>
+          <textarea id="modalBio" class="textarea-field" rows="3" maxlength="120" placeholder="介绍一下自己…"></textarea>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-secondary" data-close-modal="editProfileModal">取消</button>
+          <button type="submit" class="btn-primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Password Change Modal -->
+  <div id="pwdModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="修改密码" hidden>
+    <div class="modal-surface small-surface">
+      <div class="modal-head">
+        <h2 id="pwdModalHeading" class="modal-title">修改登录密码</h2>
+        <button type="button" id="pwdCloseBtn" class="icon-close-btn" data-close-modal="pwdModal" aria-label="关闭">✕</button>
+      </div>
+      <form id="pwdForm" class="compose-body" novalidate>
+        <div id="pwdForceNotice" class="inline-alert inline-alert-warn" hidden>为了您的账号安全，首次登录或密码被重置后请先设置新密码。</div>
+        <div id="pwdError" class="inline-alert inline-alert-error" hidden></div>
+        <div class="form-field">
+          <label for="oldPwdInput" class="field-lbl">原密码</label>
+          <input type="password" id="oldPwdInput" class="input-field" placeholder="请输入当前密码" autocomplete="current-password">
+        </div>
+        <div class="form-field">
+          <label for="newPwdInput" class="field-lbl">新密码</label>
+          <input type="password" id="newPwdInput" class="input-field" placeholder="8–32 位，需同时包含字母和数字" autocomplete="new-password">
+        </div>
+        <div class="form-field">
+          <label for="confirmPwdInput" class="field-lbl">确认新密码</label>
+          <input type="password" id="confirmPwdInput" class="input-field" placeholder="请再次输入新密码" autocomplete="new-password">
+        </div>
+        <div class="modal-foot">
+          <button type="button" id="pwdCancelBtn" class="btn-secondary" data-close-modal="pwdModal">取消</button>
+          <button type="submit" class="btn-primary">保存新密码</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Login / Register Modal -->
+  <div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="登录或注册校园圈" hidden>
+    <div class="modal-surface small-surface">
+      <div class="modal-head">
+        <h2 id="authModalTitle" class="modal-title">欢迎来到校园圈</h2>
+        <button type="button" class="icon-close-btn" data-close-modal="loginModal" aria-label="关闭">✕</button>
+      </div>
+      <form id="loginForm" class="compose-body" novalidate>
+        <div class="seg-control auth-mode-tabs" role="tablist">
+          <button type="button" class="seg-btn is-active" data-auth-mode="login">账号登录</button>
+          <button type="button" class="seg-btn" data-auth-mode="register">新用户注册</button>
+        </div>
+        <div id="loginError" class="inline-alert inline-alert-error" hidden></div>
+        <div class="form-field">
+          <label for="loginStudentNo" class="field-lbl">账号 / 学号</label>
+          <input type="text" id="loginStudentNo" class="input-field" maxlength="32" placeholder="4–32 位字母、数字、下划线" autocomplete="username">
+        </div>
+        <div id="regExtraFields" hidden>
+          <div class="form-field">
+            <label for="regNickname" class="field-lbl">昵称</label>
+            <input type="text" id="regNickname" class="input-field" maxlength="20" placeholder="大家怎么称呼你">
+          </div>
+          <div class="form-field">
+            <label for="regClassName" class="field-lbl">院系 / 班级（选填）</label>
+            <input type="text" id="regClassName" class="input-field" maxlength="40" placeholder="例如：计算机 2024 级">
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="loginPassword" class="field-lbl">密码</label>
+          <input type="password" id="loginPassword" class="input-field" maxlength="32" placeholder="请输入密码（注册需 ≥8 位含字母与数字）" autocomplete="current-password">
+        </div>
+        <div id="regConfirmField" class="form-field" hidden>
+          <label for="regConfirmPassword" class="field-lbl">确认密码</label>
+          <input type="password" id="regConfirmPassword" class="input-field" maxlength="32" placeholder="再次输入密码" autocomplete="new-password">
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-secondary" data-close-modal="loginModal">先逛逛</button>
+          <button type="submit" id="authSubmitBtn" class="btn-primary">登录</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/api.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

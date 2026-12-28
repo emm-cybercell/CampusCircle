@@ -12,14 +12,43 @@ desktop.ini
 .classpath
 .settings/
 
-# Build outputs and temporary artifacts (keep campus-admin.war, *.zip, *.pptx, docs/, tests/)
+# Build outputs & packaged binaries
 **/target/
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.exe
+*.dll
+
+# Local runtime & database artifacts
+runtime/
+mysql/
+mysql-data/
+**/tomcat/
+data/
+uploads/
+**/logs/
+**/work/
+**/temp/
+tmp/
+.temp/
+*.log
+
+# Node & front-end tooling
 node_modules/
 npm-debug.log*
 .mimosa/
-*.log
-tmp/
-.temp/
+
+# Secrets & environment config (use .env.example instead)
+.env
+.env.*
+!.env.example
+**/db.properties
+application-local.yml
 
 # WeChat DevTools local private config
 project.private.config.json
+**/project.private.config.json
+env.mock.backup.js

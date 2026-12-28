@@ -1,0 +1,45 @@
+# 统一敏感词库（DFA 前缀树加载），格式：级别|词
+# BLOCK: 直接拦截（不落库/不可发布）
+# REVIEW: 降权进入人工复核队列（PENDING）
+# TIP: 提示级（正常发布但记录提示）
+
+# ---- BLOCK 级（严禁发布）----
+BLOCK|赌博
+BLOCK|博彩
+BLOCK|毒品
+BLOCK|枪支
+BLOCK|诈骗
+BLOCK|作弊
+BLOCK|代考
+BLOCK|替考
+BLOCK|代抢
+BLOCK|刷单
+BLOCK|代写论文
+BLOCK|包过
+BLOCK|保过
+BLOCK|涉黄
+BLOCK|约炮
+BLOCK|裸聊
+BLOCK|违规广告
+BLOCK|违禁广告
+BLOCK|违禁
+
+# ---- REVIEW 级（降权进入人工审核）----
+REVIEW|兼职
+REVIEW|代拿
+REVIEW|加微信
+REVIEW|私聊我
+REVIEW|私聊
+REVIEW|详聊
+REVIEW|转让
+REVIEW|二手
+REVIEW|引流
+REVIEW|二维码
+
+# ---- TIP 级（轻量提示）----
+TIP|拼单
+TIP|拼车
+TIP|求购
+TIP|出闲置
+TIP|互助
+TIP|急出

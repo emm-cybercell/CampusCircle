@@ -94,24 +94,8 @@
     </view>
 
     <button class="cc-btn cc-btn-outline cc-avatar-upload-btn" loading="{{avatarLoading}}" bindtap="onChooseAvatar">
-      更换本地头像（≤5MB）
+      上传新头像（JPG/PNG/WEBP，≤5MB）
     </button>
-
-    <text class="cc-sub-label">或选择校园预设头像</text>
-    <view class="cc-preset-grid">
-      <view
-        wx:for="{{presetAvatars}}"
-        wx:key="id"
-        class="cc-preset-item cc-pressable {{pendingAvatar === item.dataUri ? 'is-selected' : ''}}"
-        hover-class="cc-press-active"
-        hover-stay-time="120"
-        data-uri="{{item.dataUri}}"
-        bindtap="onSelectPresetAvatar"
-      >
-        <image class="cc-preset-img" src="{{item.dataUri}}" mode="aspectFill" />
-        <text class="cc-preset-label">{{item.label}}</text>
-      </view>
-    </view>
 
     <view class="cc-field">
       <text class="cc-sub-label">昵称（1–20 字）</text>
@@ -174,7 +158,7 @@
       </view>
       <view class="cc-field">
         <text class="cc-sub-label">新密码</text>
-        <input class="cc-input" value="{{newPassword}}" password="true" placeholder="至少 6 位，不能与原密码相同" bindinput="onNewPwdInput" />
+        <input class="cc-input" value="{{newPassword}}" password="true" placeholder="8–32 位，需同时包含字母和数字" bindinput="onNewPwdInput" />
       </view>
       <view class="cc-field">
         <text class="cc-sub-label">确认新密码</text>
@@ -187,4 +171,5 @@
       </view>
     </view>
   </view>
+  <cc-privacy-modal />
 </view>

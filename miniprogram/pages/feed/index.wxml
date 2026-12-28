@@ -3,7 +3,7 @@
   <view class="cc-feed-sticky">
     <view class="cc-feed-topbar">
       <view class="cc-search-wrap">
-        <image class="cc-search-svg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'24'%20height%3D'24'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%2364748B'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Ccircle%20cx%3D'11'%20cy%3D'11'%20r%3D'7'%2F%3E%3Cpath%20d%3D'm20%2020-3.5-3.5'%2F%3E%3C%2Fsvg%3E" mode="aspectFit" />
+        <text class="cc-search-glyph">⌕</text>
         <input
           class="cc-search-input"
           value="{{semanticInput}}"

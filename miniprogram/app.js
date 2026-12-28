@@ -150,6 +150,9 @@ var appConfig = {
     this.globalData.accessToken = '';
     this.globalData.refreshToken = '';
     this.globalData.mustChangePwd = false;
+    this.globalData.unreadCount = 0;
+    this.globalData.feedNeedsRefresh = false;
+    this.globalData.pendingMessagesTab = null;
   },
 
   ensureAuth: function (options) {

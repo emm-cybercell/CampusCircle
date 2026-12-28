@@ -1,0 +1,18 @@
+<view class="cc-privacy-mask" wx:if="{{visible}}" catchtouchmove="noop">
+  <view class="cc-privacy-card">
+    <text class="cc-privacy-title">用户隐私保护指引</text>
+    <text class="cc-privacy-body">在您使用上传头像、选择相册照片或视频等功能前，请先阅读并同意《校园圈用户隐私保护指引》。我们仅在必要范围内使用您授权的相册与相机权限。</text>
+    <view class="cc-privacy-link" bindtap="onOpenContract">
+      <text>查看《用户隐私保护指引》详情</text>
+    </view>
+    <view class="cc-privacy-actions">
+      <button class="cc-btn cc-btn-ghost cc-privacy-btn" bindtap="onDisagree">暂不同意</button>
+      <button
+        class="cc-btn cc-btn-primary cc-privacy-btn"
+        id="agree-privacy-btn"
+        open-type="agreePrivacyAuthorization"
+        bindagreeprivacyauthorization="onAgree"
+      >同意并继续</button>
+    </view>
+  </view>
+</view>

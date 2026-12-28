@@ -50,6 +50,11 @@
       }
     ]
   },
+  "usingComponents": {
+    "cc-privacy-modal": "/components/cc-privacy-modal/index"
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "__usePrivacyCheck__": true,
   "style": "v2",
   "sitemapLocation": "sitemap.json"
 }

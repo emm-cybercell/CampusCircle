@@ -1,16 +1,16 @@
 {
-  "description": "CampusCircle 校园圈原生微信小程序（开发 B）",
+  "description": "CampusCircle 校园圈微信小程序（生产发布版）",
   "packOptions": {
     "ignore": [
-      {
-        "value": "docs",
-        "type": "folder"
-      }
+      { "value": "docs", "type": "folder" },
+      { "value": "mock", "type": "folder" },
+      { "value": "project.private.config.json", "type": "file" },
+      { "value": "config/env.mock.backup.js", "type": "file" }
     ],
     "include": []
   },
   "setting": {
-    "urlCheck": false,
+    "urlCheck": true,
     "es6": true,
     "enhance": true,
     "postcss": true,

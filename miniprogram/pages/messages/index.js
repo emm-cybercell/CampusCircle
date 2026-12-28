@@ -93,12 +93,15 @@ var pageConfig = {
   loadAllData: function () {
     var self = this;
     this.setData({ loading: true, errorMsg: '' });
+    var safe = function (p, fallback) {
+      return Promise.resolve(p).catch(function () { return fallback; });
+    };
     return Promise.all([
-      api.getUnreadSummary(),
-      api.getConversations(),
-      api.getNotifications({ type: 'ALL' }),
-      api.getFollowList('me', 'followers'),
-      api.getFollowList('me', 'following')
+      safe(api.getUnreadSummary(), { unreadNotifications: 0, unreadMessages: 0, totalUnread: 0 }),
+      safe(api.getConversations(), { list: [] }),
+      safe(api.getNotifications({ type: 'ALL' }), { list: [] }),
+      safe(api.getFollowList('me', 'followers'), { list: [] }),
+      safe(api.getFollowList('me', 'following'), { list: [] })
     ]).then(function (results) {
       var unread = results[0] || { unreadNotifications: 0, unreadMessages: 0, totalUnread: 0 };
       var convRes = results[1] || {};
@@ -115,12 +118,6 @@ var pageConfig = {
       });
       self.syncUnreadBadge(unread);
       return results;
-    }).catch(function (err) {
-      self.setData({
-        loading: false,
-        errorMsg: (err && err.message) || '加载消息中心失败'
-      });
-      return null;
     });
   },
 

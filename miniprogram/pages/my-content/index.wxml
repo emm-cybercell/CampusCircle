@@ -102,7 +102,7 @@
           <text>立即发布</text>
         </view>
         <view class="cc-mine-act-btn is-danger cc-pressable" hover-class="cc-press-active" hover-stay-time="120" data-draft-id="{{item.id}}" bindtap="onDeleteDraft">
-          <text>删除草稿</text>
+          <text>彻底删除</text>
         </view>
       </view>
 
@@ -141,16 +141,6 @@
           bindtap="onOpenAppealSheet"
         >
           <text>发起申诉</text>
-        </view>
-        <view
-          wx:if="{{item.canRestore}}"
-          class="cc-mine-act-btn is-indigo cc-pressable"
-          hover-class="cc-press-active"
-          hover-stay-time="120"
-          data-post-id="{{item.id}}"
-          bindtap="onRestorePost"
-        >
-          <text>恢复动态</text>
         </view>
         <view
           wx:if="{{!item.isDeleted}}"
@@ -217,7 +207,7 @@
     <view class="cc-sheet-panel cc-appeal-panel" catchtap="noop">
       <view class="cc-sheet-handle"></view>
       <text class="cc-h2">确认删除动态</text>
-      <text class="cc-muted">删除后该动态将移入回收站并从发现页隐藏，可在“已删除”中随时恢复。</text>
+      <text class="cc-muted">删除后该动态将从校园圈下架并自动放回草稿箱，可在草稿箱继续编辑或彻底删除。</text>
       <view class="cc-appeal-footer">
         <button class="cc-btn cc-btn-ghost cc-appeal-btn-half" bindtap="onCancelDeleteModal">取消</button>
         <button class="cc-btn cc-btn-danger-soft cc-appeal-btn-half" bindtap="onConfirmDeleteModal">确认删除</button>

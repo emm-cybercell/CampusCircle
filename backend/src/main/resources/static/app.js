@@ -287,16 +287,74 @@
 
     API.getPost(postId).then(function (r) {
       state.detail.post = r.data;
-      renderDetailModal();
+      renderDetailModal(false);
     }).catch(function (err) {
       $('detailModal').hidden = true;
       toast(err.message || '动态加载失败');
     });
   }
 
-  function renderDetailModal() {
+  function refreshPostDetailPreserveScroll(postId) {
+    var scrollEl = $('detailDialog').querySelector('.detail-scroll');
+    var prevTop = scrollEl ? scrollEl.scrollTop : 0;
+    API.getPost(postId).then(function (r) {
+      state.detail.post = r.data;
+      renderDetailModal(false);
+      var nextScroll = $('detailDialog').querySelector('.detail-scroll');
+      if (nextScroll) nextScroll.scrollTop = prevTop;
+    }).catch(function (err) {
+      toast(err.message || '刷新动态详情失败');
+    });
+  }
+
+  function updateDetailActionsInPlace() {
     var p = state.detail.post;
     if (!p) return;
+    var likeBtn = $('detailLikeBtn');
+    if (likeBtn) {
+      likeBtn.classList.toggle('is-active', Boolean(p.isLiked));
+      likeBtn.textContent = (p.isLiked ? '♥ 已赞' : '♡ 点赞') + ' (' + (p.likeCount || 0) + ')';
+    }
+    var favBtn = $('detailFavBtn');
+    if (favBtn) {
+      favBtn.classList.toggle('is-active', Boolean(p.isFavorited));
+      favBtn.textContent = (p.isFavorited ? '★ 已收藏' : '☆ 收藏') + ' (' + (p.favoriteCount || 0) + ')';
+    }
+    var ratingWrap = $('detailDialog').querySelector('.rating-inline');
+    if (ratingWrap) {
+      var note = ratingWrap.querySelector('.muted-note');
+      if (note) note.textContent = '评分 ' + (p.avgRating || 0) + ' (' + (p.ratingCount || 0) + ')';
+      ratingWrap.querySelectorAll('.star-btn').forEach(function (btn) {
+        var s = Number(btn.dataset.rateScore);
+        btn.classList.toggle('is-active', (p.myScore || 0) >= s);
+      });
+    }
+    // Sync matching feed card like state without resetting feed scroll
+    var cardLike = document.querySelector('[data-card-like="' + p.id + '"]');
+    if (cardLike) {
+      cardLike.classList.toggle('is-liked', Boolean(p.isLiked));
+      cardLike.innerHTML = '<span>' + (p.isLiked ? '♥' : '♡') + '</span> <span class="tabular-nums">' + (p.likeCount || 0) + '</span>';
+    }
+  }
+
+  function updateReplyBannerInPlace() {
+    var form = $('detailCommentForm');
+    if (!form) return;
+    var old = form.querySelector('.reply-banner');
+    if (old) old.remove();
+    if (state.detail.replyParentId) {
+      var banner = document.createElement('div');
+      banner.className = 'reply-banner';
+      banner.innerHTML = '正在回复 @' + esc(state.detail.replyToName) + ' <button type="button" id="cancelReplyBtn" class="link-btn">取消</button>';
+      form.insertBefore(banner, form.firstChild);
+    }
+  }
+
+  function renderDetailModal(preserveScroll) {
+    var p = state.detail.post;
+    if (!p) return;
+    var prevScrollEl = $('detailDialog').querySelector('.detail-scroll');
+    var savedScrollTop = (preserveScroll !== false && prevScrollEl) ? prevScrollEl.scrollTop : 0;
     var me = API.getUser();
     var isOwner = me && Number(me.id) === Number(p.authorId);
 
@@ -403,6 +461,10 @@
           '</div>' +
         '</form>' +
       '</div>';
+    if (savedScrollTop > 0) {
+      var nextScrollEl = $('detailDialog').querySelector('.detail-scroll');
+      if (nextScrollEl) nextScrollEl.scrollTop = savedScrollTop;
+    }
   }
 
   // ---------------- Compose / Upload / AI ----------------
@@ -538,7 +600,7 @@
           '</div>' +
           '<div class="mine-row-actions">' +
             '<button type="button" class="btn-primary btn-compact" data-edit-draft="' + d.id + '">继续编辑</button>' +
-            '<button type="button" class="btn-secondary btn-compact" data-del-draft="' + d.id + '">删除</button>' +
+            '<button type="button" class="btn-secondary btn-compact danger-link" data-del-draft="' + d.id + '">彻底删除</button>' +
           '</div>' +
         '</div>';
       }).join('');
@@ -565,7 +627,6 @@
           (p.canEdit ? '<button type="button" class="btn-secondary btn-compact" data-mine-edit="' + p.id + '">编辑</button>' : '') +
           (p.canToggleVisibility ? '<button type="button" class="btn-secondary btn-compact" data-mine-vis="' + p.id + '" data-next-vis="' + (p.isPrivate ? 'PUBLIC' : 'PRIVATE') + '">' + (p.isPrivate ? '设为公开' : '设为私密') + '</button>' : '') +
           (p.canAppeal ? '<button type="button" class="btn-primary btn-compact" data-mine-appeal="' + p.id + '">发起申诉</button>' : '') +
-          (p.canRestore ? '<button type="button" class="btn-primary btn-compact" data-mine-restore="' + p.id + '">恢复</button>' : '') +
           (!p.isDeleted ? '<button type="button" class="btn-secondary btn-compact danger-link" data-mine-del="' + p.id + '">删除</button>' : '') +
         '</div>' +
       '</div>';
@@ -1027,7 +1088,7 @@
           API.setLike(p.id, !p.isLiked).then(function (r) {
             p.isLiked = r.data.isLiked;
             p.likeCount = r.data.likeCount;
-            renderDetailModal();
+            updateDetailActionsInPlace();
           }).catch(function (err) { toast(err.message); });
         });
         return;
@@ -1039,7 +1100,7 @@
           API.setFavorite(p.id, !p.isFavorited).then(function (r) {
             p.isFavorited = r.data.isFavorited;
             p.favoriteCount = r.data.favoriteCount;
-            renderDetailModal();
+            updateDetailActionsInPlace();
           }).catch(function (err) { toast(err.message); });
         });
         return;
@@ -1053,7 +1114,7 @@
             state.detail.post.avgRating = r.data.avgRating;
             state.detail.post.ratingCount = r.data.ratingCount;
             state.detail.post.myScore = r.data.myScore;
-            renderDetailModal();
+            updateDetailActionsInPlace();
             toast('已打 ' + score + ' 分');
           }).catch(function (err) { toast(err.message); });
         });
@@ -1064,7 +1125,7 @@
       if (replyBtn) {
         state.detail.replyParentId = Number(replyBtn.dataset.replyId);
         state.detail.replyToName = replyBtn.dataset.replyName;
-        renderDetailModal();
+        updateReplyBannerInPlace();
         var inp = $('detailCommentInput');
         if (inp) inp.focus();
         return;
@@ -1072,7 +1133,7 @@
       if (e.target.id === 'cancelReplyBtn') {
         state.detail.replyParentId = null;
         state.detail.replyToName = '';
-        renderDetailModal();
+        updateReplyBannerInPlace();
         return;
       }
 
@@ -1081,7 +1142,7 @@
         var cid = Number(delComment.dataset.delComment);
         API.deleteComment(cid).then(function () {
           toast('评论已删除');
-          openPostDetail(state.detail.post.id);
+          refreshPostDetailPreserveScroll(state.detail.post.id);
         }).catch(function (err) { toast(err.message); });
         return;
       }
@@ -1182,9 +1243,9 @@
       }
       var mineDel = e.target.closest('[data-mine-del]');
       if (mineDel) {
-        if (!window.confirm('确认删除这条动态吗？（可在“已删除”中恢复）')) return;
-        API.deletePost(Number(mineDel.dataset.mineDel)).then(function () {
-          toast('已移入已删除');
+        if (!window.confirm('确认删除这条动态吗？删除后将自动移回草稿箱，可在草稿箱继续编辑或彻底删除。')) return;
+        API.deletePost(Number(mineDel.dataset.mineDel)).then(function (r) {
+          toast((r && r.message) || '已删除并移回草稿箱，可在草稿箱继续编辑或彻底删除');
           loadMine();
         }).catch(function (err) { toast(err.message); });
         return;
@@ -1197,8 +1258,9 @@
       }
       var delDraft = e.target.closest('[data-del-draft]');
       if (delDraft) {
+        if (!window.confirm('确认彻底删除这份草稿吗？删除后无法恢复。')) return;
         API.deleteDraft(Number(delDraft.dataset.delDraft)).then(function () {
-          toast('草稿已删除');
+          toast('草稿已彻底删除');
           loadMine();
         }).catch(function (err) { toast(err.message); });
         return;
@@ -1274,7 +1336,7 @@
             state.detail.replyParentId = null;
             state.detail.replyToName = '';
             toast('评论已发布');
-            openPostDetail(state.detail.post.id);
+            refreshPostDetailPreserveScroll(state.detail.post.id);
           }).catch(function (err) { toast(err.message); });
         });
         return;

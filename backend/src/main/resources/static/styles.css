@@ -16,6 +16,9 @@
   --track: #e8e8ed;
   --hairline: rgba(0, 0, 0, 0.07);
   --hairline-strong: rgba(0, 0, 0, 0.12);
+  --surface-muted: #eef0f4;
+  --text-secondary: var(--text-2);
+  --border-subtle: var(--hairline);
 
   /* Accents */
   --accent: #0071e3;
@@ -67,6 +70,9 @@ body.is-dark {
   --track: #2c2c2e;
   --hairline: rgba(255, 255, 255, 0.12);
   --hairline-strong: rgba(255, 255, 255, 0.18);
+  --surface-muted: #2c2c2e;
+  --text-secondary: var(--text-2);
+  --border-subtle: var(--hairline);
 
   --accent: #0a84ff;
   --accent-hover: #409cff;
@@ -3649,8 +3655,9 @@ html[data-embed="mobile"] *::-webkit-scrollbar {
 .dm-bubble-row { display: flex; flex-direction: column; max-width: 78%; }
 .dm-bubble-row.is-mine { align-self: flex-end; align-items: flex-end; }
 .dm-bubble-row.is-peer { align-self: flex-start; align-items: flex-start; }
-.dm-bubble { padding: 9px 13px; border-radius: 14px; font-size: 14px; line-height: 1.5; background: var(--surface-muted, #f2f2f7); }
-.dm-bubble-row.is-mine .dm-bubble { background: #0071e3; color: #fff; }
+.dm-bubble { padding: 9px 13px; border-radius: 14px; font-size: 14px; line-height: 1.5; background: var(--surface-muted); color: var(--text); border: 1px solid var(--hairline); }
+[data-theme="dark"] .dm-bubble, body.is-dark .dm-bubble { background: #2c2c2e; color: #f5f5f7; border-color: rgba(255, 255, 255, 0.12); }
+.dm-bubble-row.is-mine .dm-bubble { background: var(--accent); color: #ffffff; border-color: transparent; }
 .dm-time { font-size: 11px; color: var(--text-secondary, #6e6e73); margin-top: 2px; }
 .msg-row.is-unread { background: rgba(0, 113, 227, 0.04); }
 .msg-row-body { flex: 1; min-width: 0; }

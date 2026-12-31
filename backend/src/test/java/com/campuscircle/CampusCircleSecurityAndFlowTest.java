@@ -295,6 +295,57 @@ class CampusCircleSecurityAndFlowTest {
 
     @Test
     @Order(6)
+    void deleteOwnPostMovesToDraftAndPermanentDeleteWorks() throws Exception {
+        // Alice publishes a post with tags
+        MvcResult createRes = mvc.perform(post("/api/v1/posts")
+                        .header("Authorization", "Bearer " + aliceAccess)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(om.writeValueAsString(Map.of(
+                                "title", "待删除并转回草稿的校园动态",
+                                "content", "测试删除后自动进入草稿箱并且保留正文与标签。",
+                                "tags", List.of("#校园生活", "#学习打卡")))))
+                .andExpect(jsonPath("$.code").value(0))
+                .andReturn();
+        long postId = om.readTree(createRes.getResponse().getContentAsString()).path("data").path("postId").asLong();
+
+        // Alice deletes her own post -> moves into Drafts box
+        MvcResult delRes = mvc.perform(delete("/api/v1/posts/" + postId)
+                        .header("Authorization", "Bearer " + aliceAccess))
+                .andExpect(jsonPath("$.code").value(0))
+                .andExpect(jsonPath("$.data.movedToDraft").value(true))
+                .andExpect(jsonPath("$.message").value(containsString("草稿箱")))
+                .andReturn();
+        long draftId = om.readTree(delRes.getResponse().getContentAsString()).path("data").path("draftId").asLong();
+        assertTrue(draftId > 0);
+
+        // Deleted post is hidden from My Content ALL tab
+        MvcResult mineRes = mvc.perform(get("/api/v1/posts/mine?status=ALL")
+                        .header("Authorization", "Bearer " + aliceAccess))
+                .andExpect(jsonPath("$.code").value(0))
+                .andReturn();
+        assertFalse(mineRes.getResponse().getContentAsString().contains("待删除并转回草稿的校园动态"));
+
+        // Draft exists in Drafts box with preserved title/content/tags
+        mvc.perform(get("/api/v1/drafts")
+                        .header("Authorization", "Bearer " + aliceAccess))
+                .andExpect(jsonPath("$.code").value(0))
+                .andExpect(content().string(containsString("待删除并转回草稿的校园动态")))
+                .andExpect(content().string(containsString("#校园生活")));
+
+        // Permanent delete in Drafts removes it completely
+        mvc.perform(delete("/api/v1/drafts/" + draftId)
+                        .header("Authorization", "Bearer " + aliceAccess))
+                .andExpect(jsonPath("$.code").value(0));
+
+        MvcResult draftsAfter = mvc.perform(get("/api/v1/drafts")
+                        .header("Authorization", "Bearer " + aliceAccess))
+                .andExpect(jsonPath("$.code").value(0))
+                .andReturn();
+        assertFalse(draftsAfter.getResponse().getContentAsString().contains("待删除并转回草稿的校园动态"));
+    }
+
+    @Test
+    @Order(7)
     void adminBanAndLogoutRevokeTokensImmediately() throws Exception {
         // Security headers present on responses
         mvc.perform(get("/api/health"))

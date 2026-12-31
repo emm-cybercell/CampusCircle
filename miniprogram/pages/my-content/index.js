@@ -16,8 +16,7 @@ var STATUS_TABS = [
   { key: 'PENDING_REVIEW', label: '待复核' },
   { key: 'REJECTED', label: '未通过' },
   { key: 'APPEAL_PENDING', label: '申诉中' },
-  { key: 'DRAFT', label: '草稿箱' },
-  { key: 'DELETED', label: '已删除' }
+  { key: 'DRAFT', label: '草稿箱' }
 ];
 
 function decorateMyPost(raw, isMockMode) {
@@ -82,7 +81,7 @@ function decorateDraft(raw) {
     isDeleted: false,
     thumbUrl: thumbUrl,
     createdDate: (d.updatedAt || '').slice(0, 10) || '草稿',
-    noticeLine: '草稿仅保存在本地草稿箱，支持继续编辑或立即发布'
+    noticeLine: '草稿已保存至云端草稿箱，支持继续编辑、发布或彻底删除'
   });
 }
 
@@ -312,18 +311,37 @@ var pageConfig = {
     var self = this;
     var draftId = e && e.currentTarget && e.currentTarget.dataset && e.currentTarget.dataset.draftId;
     if (!draftId) return Promise.resolve();
-    return api.deleteDraft(draftId).then(function (res) {
-      if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
-        wx.showToast({ title: '草稿已删除', icon: 'success' });
-      }
-      return self.loadMyPosts().then(function () {
-        return res;
+    var doRemove = function () {
+      return api.deleteDraft(draftId).then(function (res) {
+        if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
+          wx.showToast({ title: '草稿已彻底删除', icon: 'success' });
+        }
+        return self.loadMyPosts().then(function () {
+          return res;
+        });
+      }).catch(function (err) {
+        if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
+          wx.showToast({ title: (err && err.message) || '删除草稿失败', icon: 'none' });
+        }
       });
-    }).catch(function (err) {
-      if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
-        wx.showToast({ title: (err && err.message) || '删除草稿失败', icon: 'none' });
-      }
-    });
+    };
+    if (typeof wx !== 'undefined' && typeof wx.showModal === 'function') {
+      return new Promise(function (resolve) {
+        wx.showModal({
+          title: '确认彻底删除',
+          content: '确认彻底删除这份草稿吗？删除后无法恢复。',
+          confirmColor: '#FF3B30',
+          success: function (res) {
+            if (res && res.confirm) {
+              doRemove().then(resolve).catch(resolve);
+            } else {
+              resolve();
+            }
+          }
+        });
+      });
+    }
+    return doRemove();
   },
 
   onDeletePost: function (e) {
@@ -338,7 +356,7 @@ var pageConfig = {
           app.globalData.feedNeedsRefresh = true;
         }
         if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
-          wx.showToast({ title: '已移入回收站', icon: 'success' });
+          wx.showToast({ title: '已移回草稿箱', icon: 'success' });
         }
         return self.loadMyPosts();
       });
@@ -348,7 +366,7 @@ var pageConfig = {
       return new Promise(function (resolve) {
         wx.showModal({
           title: '确认删除',
-          content: '删除后该动态将不在校园圈展示，确认删除吗？',
+          content: '删除后该动态将下架并自动放回草稿箱，可在草稿箱继续编辑或彻底删除，确认吗？',
           confirmColor: '#FF3B30',
           success: function (res) {
             if (res && res.confirm) {
@@ -376,6 +394,9 @@ var pageConfig = {
       var app = getSafeApp();
       if (app && app.globalData) {
         app.globalData.feedNeedsRefresh = true;
+      }
+      if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
+        wx.showToast({ title: '已移回草稿箱', icon: 'success' });
       }
       return self.loadMyPosts();
     });

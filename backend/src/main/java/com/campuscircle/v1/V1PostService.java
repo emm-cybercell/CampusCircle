@@ -159,7 +159,7 @@ public class V1PostService {
         List<Object> args = new ArrayList<>();
         args.add(uid);
         switch (statusFilter) {
-            case "ALL" -> {}
+            case "ALL" -> where.append(" AND deleted_at IS NULL");
             case "DELETED", "SOFT_DELETED" -> where.append(" AND deleted_at IS NOT NULL");
             case "PRIVATE" -> where.append(" AND deleted_at IS NULL AND visibility='PRIVATE'");
             case "APPEAL_PENDING", "APPEALING" -> where.append(" AND deleted_at IS NULL AND appeal_status='PENDING'");
@@ -433,12 +433,92 @@ public class V1PostService {
         if (post == null) throw new V1Exception(404, "动态不存在");
         if (V1Common.lng(post.get("user_id")) != uid) throw new V1Exception(40301, "仅作者本人可删除此动态");
         if (V1Common.ldt(post.get("deleted_at")) != null) throw new V1Exception(400, "该动态已删除");
+
+        List<Map<String, Object>> postMedia = common.postMediaRows(postId);
+        List<Map<String, Object>> draftMedia = new ArrayList<>();
+        String mediaType = "TEXT";
+        for (Map<String, Object> pm : postMedia) {
+            String rawUrl = UrlSanitizer.normalizeUploadUrl(V1Common.str(pm.get("url")));
+            if (rawUrl == null) continue;
+            String kind = "VIDEO".equalsIgnoreCase(V1Common.str(pm.get("media_type"))) ? "VIDEO" : "IMAGE";
+            String thumb = "VIDEO".equals(kind) ? UrlSanitizer.normalizeUploadUrl(V1Common.str(pm.get("cover_url"))) : rawUrl;
+            long dur = V1Common.lng(pm.get("duration_s"));
+            long sizeBytes = V1Common.lng(pm.get("size_bytes"));
+            String ratio = "VIDEO".equals(kind) ? "16:9" : "3:4";
+            long assetId = ensureUserMediaAsset(uid, kind, rawUrl, thumb, dur, sizeBytes, ratio);
+
+            Map<String, Object> dm = new LinkedHashMap<>();
+            dm.put("mediaId", "m" + assetId);
+            dm.put("kind", kind);
+            dm.put("url", rawUrl);
+            dm.put("thumbUrl", thumb == null ? "" : thumb);
+            dm.put("transcodeStatus", "READY");
+            dm.put("durationSec", dur);
+            dm.put("sizeBytes", sizeBytes);
+            dm.put("aspectRatio", ratio);
+            draftMedia.add(dm);
+            if ("VIDEO".equals(kind)) {
+                mediaType = "VIDEO";
+            } else if (!"VIDEO".equals(mediaType)) {
+                mediaType = "IMAGE";
+            }
+        }
+        List<String> tags = common.postTags(postId);
+        String fTitle = V1Common.str(post.get("title"));
+        String fContent = V1Common.str(post.get("content"));
+        String fMediaType = mediaType;
+        String fMediaJson = common.json(draftMedia);
+        String fRatio = "VIDEO".equals(fMediaType) ? "16:9" : "3:4";
+        String fTagsJson = common.json(tags);
+
+        KeyHolder kh = new GeneratedKeyHolder();
+        jdbc.update(con -> {
+            PreparedStatement ps = con.prepareStatement(
+                    "INSERT INTO draft(user_id,title,content,media_type,media_json,aspect_ratio,tags_json,created_at,updated_at) VALUES(?,?,?,?,?,?,?,NOW(),NOW())",
+                    Statement.RETURN_GENERATED_KEYS);
+            ps.setLong(1, uid);
+            ps.setString(2, fTitle);
+            ps.setString(3, fContent);
+            ps.setString(4, fMediaType);
+            ps.setString(5, fMediaJson);
+            ps.setString(6, fRatio);
+            ps.setString(7, fTagsJson);
+            return ps;
+        }, kh);
+        long draftId = V1Common.keyId(kh);
+
         jdbc.update("UPDATE post SET deleted_at=NOW(), deleted_by_admin=0 WHERE id=?", postId);
         common.refreshTagCounts();
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("postId", postId);
         data.put("isDeleted", true);
-        return V1Resp.ok(data, "已移入已删除");
+        data.put("movedToDraft", true);
+        data.put("draftId", draftId);
+        return V1Resp.ok(data, "已删除并移回草稿箱，可在草稿箱继续编辑或彻底删除");
+    }
+
+    private long ensureUserMediaAsset(long uid, String kind, String url, String thumbUrl, long durationSec, long sizeBytes, String ratio) {
+        List<Long> existing = jdbc.query(
+                "SELECT id FROM media_asset WHERE uploader_id=? AND url=? ORDER BY id DESC LIMIT 1",
+                (rs, i) -> rs.getLong("id"), uid, url);
+        if (!existing.isEmpty()) {
+            return existing.get(0);
+        }
+        KeyHolder kh = new GeneratedKeyHolder();
+        jdbc.update(con -> {
+            PreparedStatement ps = con.prepareStatement(
+                    "INSERT INTO media_asset(uploader_id,kind,url,thumb_url,transcode_status,duration_sec,size_bytes,aspect_ratio,created_at) VALUES(?,?,?,?,'READY',?,?,?,NOW())",
+                    Statement.RETURN_GENERATED_KEYS);
+            ps.setLong(1, uid);
+            ps.setString(2, kind);
+            ps.setString(3, url);
+            ps.setString(4, thumbUrl);
+            ps.setInt(5, (int) durationSec);
+            ps.setLong(6, sizeBytes);
+            ps.setString(7, ratio);
+            return ps;
+        }, kh);
+        return V1Common.keyId(kh);
     }
 
     @Transactional
